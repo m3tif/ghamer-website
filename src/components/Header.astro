@@ -17,6 +17,7 @@ const isActive = (href: string) => href === current;
     </a>
 
     <ul class="links">
+      <span class="nav-pill" aria-hidden="true"></span>
       {site.nav.map((item) =>
         item.dropdown ? (
           <li class="has-menu">
@@ -90,8 +91,15 @@ const isActive = (href: string) => href === current;
     transition: background-color .2s;
   }
   .link::-webkit-details-marker { display: none; }
-  .link:hover, .menu[open] > .link { background: rgba(172, 38, 65, .15); }
-  .link.active { background: rgba(172, 38, 65, .18); font-weight: 700; }
+  .link { position: relative; z-index: 1; }
+  .menu[open] > .link { background: rgba(172, 38, 65, .15); }
+  .link.active { font-weight: 700; }
+  .links { position: relative; }
+  .nav-pill { position: absolute; left: 0; top: 50%; height: 48px; margin-top: -24px; width: 0; border-radius: 34px; background: rgba(172, 38, 65, .22); opacity: 0; pointer-events: none; }
+  :global(html:not(.js)) .link.active, :global(html.reduced) .link.active { background: rgba(172, 38, 65, .18); }
+  .header { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  .header:global(.is-hidden) { transform: translateY(-140%); }
+  .header:global(.is-scrolled) .nav { background: rgba(14, 5, 8, .78); }
   .has-menu { position: relative; }
   .menu[open] :global(svg) { transform: rotate(180deg); }
   .dropdown {

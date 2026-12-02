@@ -34,10 +34,15 @@ const fullTitle = title ? `${title} | ${site.name} للتسويق` : `${site.nam
   </head>
   <body>
     <a class="sr-only" href="#main">تخطّ إلى المحتوى</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-light" aria-hidden="true"></div>
     <Header current={current} />
     <main id="main">
       <slot />
     </main>
     <Footer />
+    <script>
+      import '../scripts/motion.ts';
+    </script>
   </body>
 </html>
