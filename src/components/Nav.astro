@@ -18,17 +18,30 @@ const items = [
 
 <header class="nav-wrap" id="navWrap">
   <nav class="nav" aria-label="القائمة الرئيسية">
-    <span class="nav__blob" aria-hidden="true"></span>
+    <span class="nav__bg" aria-hidden="true"><span class="nav__blob"></span></span>
     <a class="nav__logo" href={home ? '#top' : '/'} aria-label="غامر — الرئيسية">
       <Image src={logo} alt="غامر GHAMER" height={27} densities={[1, 2]} loading="eager" />
     </a>
     <ul class="nav__links">
       <span class="nav__pill" aria-hidden="true"></span>
       {items.map((i) => (
-        <li>
-          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-haspopup={i.drop ? 'true' : undefined} aria-current={i.active ? 'page' : undefined}>
+        <li class:list={{ 'has-drop': i.drop }}>
+          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-haspopup={i.drop ? 'true' : undefined} aria-expanded={i.drop ? 'false' : undefined} aria-current={i.active ? 'page' : undefined}>
             {i.label}{i.drop && <Icon name="chevron" />}
           </a>
+          {i.drop && (
+            <div class="nav__drop" id="navDrop">
+              <div class="nav__drop-grid">
+                {menuServices.map((s, n) => (
+                  <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}><b>{String(n + 1).padStart(2, '0')}</b>{s.name}</a>
+                ))}
+              </div>
+              <div class="nav__drop-foot">
+                <span>مو متأكد وش تحتاج؟ نساعدك تختار</span>
+                <a class="btn btn--burg" href={site.contact.whatsapp} target="_blank" rel="noopener">كلّمنا</a>
+              </div>
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -38,17 +51,6 @@ const items = [
     </a>
     <button class="nav__burger" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
   </nav>
-  <div class="nav__drop" id="navDrop" aria-label="خدماتنا">
-    <div class="nav__drop-grid">
-      {menuServices.map((s, i) => (
-        <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}><b>{String(i + 1).padStart(2, '0')}</b>{s.name}</a>
-      ))}
-    </div>
-    <div class="nav__drop-foot">
-      <span>مو متأكد وش تحتاج؟ نساعدك تختار</span>
-      <a class="btn btn--burg" href={site.contact.whatsapp} target="_blank" rel="noopener">كلّمنا</a>
-    </div>
-  </div>
 </header>
 
 <div class="mmenu" id="mmenu" aria-hidden="true">
@@ -59,10 +61,12 @@ const items = [
       <a href={home ? '#works' : '/#works'}>أعمالنا</a>
       <a href="/blog/" aria-current={current === '/blog/' ? 'page' : undefined}>المدونة</a>
     </nav>
-    <div>
-      <div class="mmenu__label">خدماتنا</div>
-      <div class="mmenu__svc">
-        {menuServices.map((s) => <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>)}
+    <div class="mmenu__acc" style="margin-top:-18px">
+      <button class="mmenu__toggle" type="button" aria-expanded="false" aria-controls="mmSvc">خدماتنا <Icon name="chevron" /></button>
+      <div class="mmenu__panel" id="mmSvc">
+        <div class="mmenu__svc">
+          {menuServices.map((s) => <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>)}
+        </div>
       </div>
     </div>
     <div class="mmenu__cta">

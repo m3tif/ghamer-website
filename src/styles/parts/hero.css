@@ -39,19 +39,18 @@
   .hero__text{left:6%;right:6%;width:auto;top:auto;bottom:8%;text-align:center}
 }
 
-/* ---------- mobile hero (تصميم خاص للجوال) ---------- */
+/* ---------- mobile hero: نفس تكوين نسخة الكمبيوتر بس بمقاس الجوال ---------- */
 @media (max-width:700px){
-  .hero{padding-top:112px}
-  .hero__mark{display:none}
+  .hero{padding-top:118px}
+  .hero__mark{display:block;width:240px;left:-140px;top:300px;opacity:.35}
   .hero__head{min-height:0;z-index:3}
-  .hero__title{width:100%;font-size:clamp(42px,12.6vw,60px);line-height:1.22}
-  .hero__cubes{left:-6px;top:auto;bottom:-132px;width:100px;opacity:1}
-  .hero__card{aspect-ratio:3/4;height:auto;max-height:560px;min-height:0;margin-top:30px;width:calc(100% - 28px);border-radius:34px}
-  .hero__img{object-position:58% 40%}
-  .hero__shade{background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.45) 34%,transparent 58%)}
-  .hero__logo{width:72%;top:36%}
-  .hero__text{left:20px;right:20px;top:auto;bottom:22px;width:auto;font-size:15px;line-height:1.65;text-align:right}
-  .platforms{padding-block:44px 10px}
-  .platforms .marquee__group{--gap:52px}
-  .platforms .marquee__group img{height:40px}
+  .hero__title{width:auto;margin-inline-start:auto;max-width:80%;font-size:clamp(27px,8.4vw,40px);line-height:1.25}
+  .hero__cubes{left:-16px;top:-14px;bottom:auto;width:clamp(92px,27vw,124px);opacity:1}
+  .hero__card{aspect-ratio:1345/780;height:auto;min-height:0;margin-top:26px;width:calc(100% - 24px);border-radius:clamp(28px,9vw,44px)}
+  .hero__img{object-position:60% 50%}
+  .hero__logo{width:44%;top:44%}
+  .hero__text{left:5%;right:auto;top:auto;bottom:7%;width:58%;font-size:clamp(10.5px,2.9vw,13px);line-height:1.5;text-align:right}
+  .platforms{padding-block:40px 6px}
+  .platforms .marquee__group{--gap:48px}
+  .platforms .marquee__group img{height:38px}
 }

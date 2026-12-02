@@ -60,7 +60,7 @@
   .icards{grid-template-columns:1fr 1fr;gap:14px}
   .icards .wcard{min-height:200px;padding:56px 12px 20px;border-radius:26px}
   .icards .wcard h3{font-size:19px}
-  .icards .wcard__num{font-size:56px;top:-30px}
+  .icards .wcard__num{font-size:44px;top:0}
 }
 @media (max-width:420px){ .icards{grid-template-columns:1fr} }
 @keyframes spin{to{transform:rotate(360deg)}}

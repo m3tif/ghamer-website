@@ -24,22 +24,23 @@ export function initNav() {
   requestAnimationFrame(() => move(active));
   addEventListener('resize', () => move(active));
 
-  /* dropdown: يفتح تحت "خدماتنا" بالظبط */
-  const btn = $('[data-drop]'), drop = $('#navDrop');
-  if (btn && drop) {
+  /* dropdown: تحت "خدماتنا" — يفتح بالماوس أو بالضغط، ويقفل بالضغط برّه أو Esc */
+  const li = $('.has-drop');
+  const btn = li ? $<HTMLAnchorElement>('[data-drop]', li) : null;
+  if (li && btn) {
     let t: number | undefined;
-    const place = () => {
-      const r = btn.getBoundingClientRect(), w = wrap.getBoundingClientRect();
-      const half = drop.offsetWidth / 2, x = r.left + r.width / 2 - w.left;
-      wrap.style.setProperty('--drop-x', Math.min(Math.max(x, half + 12), w.width - half - 12) + 'px');
-      drop.style.setProperty('--caret', x + 'px');
-    };
-    const open = () => { clearTimeout(t); place(); wrap.classList.add('drop-open'); btn.setAttribute('aria-expanded', 'true'); };
-    const close = () => { t = window.setTimeout(() => { wrap.classList.remove('drop-open'); btn.setAttribute('aria-expanded', 'false'); }, 160); };
-    [btn, drop].forEach((el) => { el.addEventListener('mouseenter', open); el.addEventListener('mouseleave', close); });
-    btn.addEventListener('focus', open);
-    drop.addEventListener('focusout', (e) => { if (!drop.contains(e.relatedTarget as Node)) close(); });
-    addEventListener('keydown', (e) => { if (e.key === 'Escape') wrap.classList.remove('drop-open'); });
+    const set = (open: boolean) => { clearTimeout(t); li.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    let byHover = false; // لو فتحت بالماوس، أول ضغطة ما تقفلها
+    li.addEventListener('mouseenter', () => { if (!li.classList.contains('is-open')) byHover = true; set(true); });
+    li.addEventListener('mouseleave', () => { byHover = false; t = window.setTimeout(() => set(false), 180); });
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (byHover) { byHover = false; set(true); return; }
+      set(!li.classList.contains('is-open'));
+    });
+    li.addEventListener('focusout', (e) => { if (!li.contains(e.relatedTarget as Node)) set(false); });
+    document.addEventListener('click', (e) => { if (!li.contains(e.target as Node)) set(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
   }
 
   /* mobile sheet */
@@ -54,6 +55,13 @@ export function initNav() {
   if (sheet) document.documentElement.style.setProperty('--nav-h', $('.nav')!.getBoundingClientRect().bottom + 'px');
   burger?.addEventListener('click', () => setOpen(!document.body.classList.contains('nav-open')));
   sheet?.addEventListener('click', (e) => { if ((e.target as HTMLElement).closest('a')) setOpen(false); });
+  /* خدماتنا في الجوال: تفتح وتقفل */
+  const acc = $('.mmenu__acc'), tog = acc ? $('.mmenu__toggle', acc) : null;
+  tog?.addEventListener('click', () => {
+    const open = !acc!.classList.contains('is-open');
+    acc!.classList.toggle('is-open', open);
+    tog.setAttribute('aria-expanded', String(open));
+  });
   document.addEventListener('menu:close', () => setOpen(false));
 
   /* scroll state + active section on home */

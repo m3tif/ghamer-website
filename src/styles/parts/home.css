@@ -6,7 +6,7 @@
 .numbers__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-items:center;row-gap:0;column-gap:clamp(20px,5vw,90px);direction:ltr;width:min(760px,100%)}
 .stat{text-align:center;direction:rtl}
 .stat:nth-child(3){grid-column:1 / -1;translate:-14% 0}
-.stat__num{display:inline-block;padding:.24em .08em .02em;margin-top:-.24em;font-family:"Palestine","Cairo";font-size:clamp(64px,9vw,130px);line-height:1.25;direction:ltr;background:linear-gradient(173deg,#fff 48%,#1a1a1a 74%,#000 82%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 16px rgba(255,255,255,.08))}
+.stat__num{display:inline-block;padding:.24em .08em .3em;margin-block:-.24em -.3em;font-family:"Palestine","Cairo";font-size:clamp(64px,9vw,130px);line-height:1.25;direction:ltr;background:linear-gradient(176deg,#fff 45%,rgba(255,255,255,.55) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 16px rgba(255,255,255,.08))}
 .stat__plus{font-family:"Cairo";font-weight:800;font-size:.82em}
 .stat__label{font-size:clamp(17px,2.08vw,30px);margin-top:-.3em;font-weight:500}
 
@@ -56,18 +56,18 @@
    WHY GHAMER
    ========================================================= */
 .why{overflow-x:clip;overflow-y:visible}
-.why__glow{position:absolute;right:-480px;top:-200px;width:820px;height:421px}
+.why__glow{position:absolute;right:-480px;top:0;width:820px;height:min(421px,70%)}
 .why__grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(30px,6vw,100px);align-items:start}
 .why__intro{text-align:right;max-width:537px;justify-self:end;grid-column:1}
 .why__intro .lead{margin-top:clamp(18px,2.6vw,36px);line-height:1.3}
 .why__cards{grid-column:2;display:grid;grid-template-columns:repeat(2,298px);column-gap:47px;row-gap:30px;direction:ltr}
 .why__cards .wcard:nth-child(2),.why__cards .wcard:nth-child(4){translate:0 62px}
-.wcard{position:relative;height:273px;border-radius:36px;background:#000;border:1px solid rgba(255,255,255,.22);overflow:hidden;direction:rtl;text-align:center;padding:78px 12px 24px;transition:border-color .5s,box-shadow .6s var(--ease)}
+.wcard{position:relative;min-height:273px;border-radius:36px;background:#000;border:1px solid rgba(255,255,255,.22);overflow:hidden;direction:rtl;text-align:center;padding:78px 12px 24px;transition:border-color .5s,box-shadow .6s var(--ease)}
 .wcard__in{transition:transform .6s var(--ease)}
 .wcard::before{content:"";position:absolute;left:-150px;right:-150px;top:150px;height:164px;border-radius:50%;background:radial-gradient(closest-side,var(--burg) 0%,rgba(172,38,65,.75) 45%,transparent 100%);opacity:.85;transition:opacity .6s,transform .8s var(--ease)}
 .wcard:hover{border-color:rgba(224,54,90,.5);box-shadow:0 20px 60px rgba(172,38,65,.35)}
 .wcard:hover::before{opacity:1;transform:translateY(-14px)}
-.wcard__num{position:absolute;top:-39px;padding-top:.2em;right:16px;font-family:"Palestine";font-size:75px;line-height:1;background:linear-gradient(152deg,#9f243d 40%,#000 84%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wcard__num{position:absolute;top:2px;padding:.2em .06em .3em;right:18px;font-family:"Palestine";font-size:56px;line-height:1;background:linear-gradient(160deg,#e0365a 20%,rgba(172,38,65,.45) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wcard h3{position:relative;font-family:"Palestine";font-weight:400;font-size:30px;line-height:1.08;margin:0 auto 14px;max-width:247px}
 .wcard p{position:relative;font-size:18px;line-height:1.3;margin:0 auto;max-width:273px}
 

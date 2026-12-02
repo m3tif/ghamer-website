@@ -9,6 +9,8 @@ export function initGrowth() {
     .from('.growth__icon-wrap', { scale: 0, rotation: -90, opacity: 0, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.5')
     .from('.growth__text-in', { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.5');
 
+  // الجوال: قسم عادي بدون تثبيت/زووم (أوضح وأخف)
+  if (!matchMedia('(min-width: 901px)').matches) return;
   let S = 8, dx = 0, dy = 0, drop = 800;
   const measure = () => {
     const wrap = zoom.parentElement!;
