@@ -37,9 +37,6 @@
   .footer__big{transform:translateY(8%)}
 }
 @media (max-width:900px){
-  .growth__pin{height:auto;min-height:0;padding:70px 0 40px}
-  .growth__center{padding:40px var(--gutter)}
-  .growth__bg{opacity:.7}
   .works__title-wrap{margin-bottom:18px}
   .works__ring{width:96px;height:96px;left:-18px}
 }

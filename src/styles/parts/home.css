@@ -117,10 +117,11 @@
 .step{position:absolute;inset:0;pointer-events:none}
 .step__dot{position:absolute;width:4.65cqw;height:4.65cqw;border-radius:50%;border:2px solid #d21c46;background:#000;display:flex;align-items:center;justify-content:center;font-family:"Palestine";font-size:2.5cqw;line-height:1;opacity:.4;transition:opacity .6s}
 .step__dot span{display:block;line-height:1;transform:translateY(-.19em)}
-.step__txt{position:absolute;text-align:right;transform:translateY(20px);opacity:0;transition:transform .9s var(--ease),opacity .7s}
+.step__txt{position:absolute;text-align:right;transform:translateY(14px);opacity:0;transition:transform .5s var(--ease),opacity .4s}
 .step__txt h4{font-family:"Palestine";font-weight:400;font-size:1.87cqw;line-height:1.08;margin:0 0 .45cqw}
 .step__txt p{margin:0;font-size:1.37cqw;line-height:1.32;width:18.8cqw;font-weight:500}
-.step.is-on .step__dot{opacity:1}
+.step.is-on .step__dot{opacity:1;box-shadow:0 0 0 6px rgba(210,28,70,.18),0 0 24px rgba(210,28,70,.6)}
+.step__dot{transition:opacity .4s,box-shadow .4s}
 .step.is-on .step__txt{transform:none;opacity:1}
 .road-m{display:none}
 

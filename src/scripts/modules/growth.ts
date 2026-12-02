@@ -5,12 +5,10 @@ export function initGrowth() {
   const pin = $('.growth__pin'), zoom = $('.growth__zoom');
   if (!pin || !zoom) return;
   gsap.timeline({ scrollTrigger: { trigger: '.growth', start: 'top 70%' } })
-    .from($$('.growth__title .w'), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out' })
+    .from($$('.growth__title .w'), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity' })
     .from('.growth__icon-wrap', { scale: 0, rotation: -90, opacity: 0, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.5')
     .from('.growth__text-in', { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.5');
 
-  // الجوال: قسم عادي بدون تثبيت/زووم (أوضح وأخف)
-  if (!matchMedia('(min-width: 901px)').matches) return;
   let S = 8, dx = 0, dy = 0, drop = 800;
   const measure = () => {
     const wrap = zoom.parentElement!;
@@ -32,7 +30,7 @@ export function initGrowth() {
   measure();
   ScrollTrigger.addEventListener('refreshInit', () => { zoom.style.transform = 'none'; });
   ScrollTrigger.addEventListener('refresh', () => { measure(); paint(); });
-  gsap.timeline({ scrollTrigger: { trigger: '.growth', start: 'top top', end: () => '+=' + innerHeight * 1.4, pin, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } })
+  gsap.timeline({ scrollTrigger: { trigger: '.growth', start: 'top top', end: () => '+=' + innerHeight * (innerWidth < 901 ? 1.1 : 1.4), pin, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } })
     .to('.growth__title', { y: -60, opacity: 0, ease: 'power1.in', duration: 0.25 }, 0)
     .to('.growth__text', { y: 60, opacity: 0, ease: 'power1.in', duration: 0.25 }, 0)
     .to('.growth__bg', { scale: 1.1, ease: 'none', duration: 1 }, 0)

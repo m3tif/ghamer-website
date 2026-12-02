@@ -9,7 +9,7 @@ export function initIntro(onDone: () => void) {
   const heroTitle = $('.hero__title');
   if (heroTitle) {
     gsap.set('.hero__sweep', { xPercent: -120 });
-    tl.from($$('.w', heroTitle), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9 }, '-=0.6')
+    tl.from($$('.w', heroTitle), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9, clearProps: 'transform,opacity' }, '-=0.6')
       .from('.hero__cubes', { x: -160, y: 50, rotation: -30, scale: 0.7, opacity: 0, duration: 1.2 }, '<')
       .fromTo('.hero__card', { clipPath: 'inset(40% 38% 40% 38% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut' }, '-=1')
       .from('.hero__img', { scale: 1.25, duration: 1.6 }, '<0.15')
@@ -22,7 +22,7 @@ export function initIntro(onDone: () => void) {
 
   const pTitle = $('.phero__title');
   if (pTitle) {
-    tl.from($$('.w', pTitle), { yPercent: 70, opacity: 0, stagger: 0.05, duration: 0.9 }, '-=0.6')
+    tl.from($$('.w', pTitle), { yPercent: 70, opacity: 0, stagger: 0.05, duration: 0.9, clearProps: 'transform,opacity' }, '-=0.6')
       .from('.phero__text', { y: 18, opacity: 0, duration: 0.8 }, '-=0.7')
       .fromTo('.phero__card', { clipPath: 'inset(40% 38% 40% 38% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut' }, '-=0.8')
       .from('.phero__card img', { scale: 1.25, duration: 1.6 }, '<0.15')

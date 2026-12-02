@@ -1,11 +1,11 @@
 /* القائمة: pill متحرك، قائمة الخدمات المنسدلة، قائمة الجوال، حالة السكرول */
-import { $, $$, lenis, ScrollTrigger } from '../core';
+import { $, $$, ScrollTrigger } from '../core';
 
 export function initNav() {
   const wrap = $('#navWrap');
   if (!wrap) return { setActive: () => {} };
   const pill = $('.nav__pill');
-  const links = $$<HTMLAnchorElement>('.nav__links a');
+  const links = $$<HTMLAnchorElement>('.nav__links > li > a');
   let active = links.find((l) => l.classList.contains('is-active')) || links[0];
   const move = (a?: HTMLElement) => {
     if (!a || !pill) return;
@@ -49,7 +49,6 @@ export function initNav() {
     document.body.classList.toggle('nav-open', open);
     burger?.setAttribute('aria-expanded', String(open));
     sheet?.setAttribute('aria-hidden', String(!open));
-    if (lenis) open ? lenis.stop() : lenis.start();
     document.documentElement.style.overflow = open ? 'hidden' : '';
   };
   if (sheet) document.documentElement.style.setProperty('--nav-h', $('.nav')!.getBoundingClientRect().bottom + 'px');

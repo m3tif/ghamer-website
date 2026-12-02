@@ -1,40 +1,54 @@
-/* رحلتنا معك: الخط ينرسم مع السكرول والخطوات تنوّر */
-import { ScrollTrigger, $, $$ } from '../core';
+/* رحلتنا معك: رأس الخط يمشي مع منتصف الشاشة، وكل خطوة تنوّر أول ما الخط يوصلها */
+import { gsap, ScrollTrigger, $, $$ } from '../core';
+
+const LINE = 0.62; // مكان رأس الخط على الشاشة (62% من فوق)
 
 export function initRoad() {
   const path = document.querySelector<SVGPathElement>('#roadPath');
   const stage = $('#roadStage');
   if (path && stage && stage.offsetParent !== null) {
+    const svg = path.ownerSVGElement!;
     const L = path.getTotalLength();
     path.style.strokeDasharray = String(L);
     path.style.strokeDashoffset = String(L);
-    const samples: [number, number, number][] = [];
-    for (let i = 0; i <= 400; i++) { const l = (L * i) / 400; const p = path.getPointAtLength(l); samples.push([l, p.x, p.y]); }
-    const steps = $$('.step', stage);
-    const at = steps.map((el) => {
-      const x = +el.dataset.cx! + 33.5 - 311, y = +el.dataset.cy! + 33.5 - 33;
-      let best = 0, bd = Infinity;
-      samples.forEach(([l, px, py]) => { const d = (px - x) ** 2 + (py - y) ** 2; if (d < bd) { bd = d; best = l; } });
+    // عيّنات على المسار: [الطول, y]
+    const N = 500;
+    const samples: [number, number][] = [];
+    for (let i = 0; i <= N; i++) { const l = (L * i) / N; samples.push([l, path.getPointAtLength(l).y]); }
+    // أبعد طول وصل له المسار قبل ما ينزل تحت y معيّن (المسار فيه لفّة فنمشي بالترتيب)
+    const lengthAtY = (y: number) => {
+      let best = 0;
+      for (const [l, py] of samples) { if (py <= y) best = l; else if (py > y + 60) break; }
       return best;
-    });
-    ScrollTrigger.create({
-      trigger: stage, start: 'top 62%', end: 'bottom 78%', scrub: 0.5,
-      onUpdate: (st) => {
-        const len = L * st.progress;
-        path.style.strokeDashoffset = String(L - len);
-        steps.forEach((el, i) => el.classList.toggle('is-on', len >= at[i] - 30));
-      },
-    });
+    };
+    const steps = $$('.step', stage).map((el) => ({ el, dot: $('.step__dot', el)! }));
+    const state = { len: 0 };
+    const draw = () => { path.style.strokeDashoffset = String(L - state.len); };
+    const update = () => {
+      const r = svg.getBoundingClientRect();
+      const scale = r.width / 876;
+      const yInPath = (innerHeight * LINE - r.top) / scale;
+      const target = yInPath <= 0 ? 0 : lengthAtY(yInPath);
+      gsap.to(state, { len: target, duration: 0.35, ease: 'power2.out', overwrite: true, onUpdate: draw });
+      steps.forEach(({ el, dot }) => {
+        const d = dot.getBoundingClientRect();
+        el.classList.toggle('is-on', d.top + d.height / 2 <= innerHeight * LINE + 10);
+      });
+    };
+    ScrollTrigger.create({ trigger: stage, start: 'top bottom', end: 'bottom top', onUpdate: update, onRefresh: update });
+    update();
   }
+
+  // نسخة الجوال: خط عمودي
   const m = $('#roadMobile');
   if (!m || m.offsetParent === null) return;
   const fill = $('.road-m__fill', m)!, ms = $$('.mstep', m);
-  ScrollTrigger.create({
-    trigger: m, start: 'top 70%', end: 'bottom 60%', scrub: 0.5,
-    onUpdate: (st) => {
-      const h = m.clientHeight * st.progress;
-      fill.style.height = h + 'px';
-      ms.forEach((el) => el.classList.toggle('is-on', h >= el.offsetTop + 10));
-    },
-  });
+  const upd = () => {
+    const r = m.getBoundingClientRect();
+    const h = Math.max(0, Math.min(m.clientHeight, innerHeight * LINE - r.top));
+    fill.style.height = h + 'px';
+    ms.forEach((el) => el.classList.toggle('is-on', h >= el.offsetTop + 10));
+  };
+  ScrollTrigger.create({ trigger: m, start: 'top bottom', end: 'bottom top', onUpdate: upd, onRefresh: upd });
+  upd();
 }

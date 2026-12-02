@@ -4,12 +4,12 @@ import { gsap, ScrollTrigger, $$ } from '../core';
 export function initReveals() {
   $$('[data-split]').forEach((h) => {
     if (h.matches('.hero__title, .phero__title') || h.closest('.growth__pin')) return;
-    gsap.from($$('.w', h), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+    gsap.from($$('.w', h), { yPercent: 70, opacity: 0, stagger: 0.06, duration: 0.9, ease: 'expo.out', clearProps: 'transform,opacity', scrollTrigger: { trigger: h, start: 'top 88%' } });
   });
   $$('[data-reveal]').forEach((el) => {
     const p = el.parentElement;
     const delay = p?.classList.contains('numbers__list') ? Array.from(p.children).indexOf(el) * 0.12 : 0;
-    gsap.fromTo(el, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, delay, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 92%' } });
+    gsap.fromTo(el, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, delay, ease: 'expo.out', clearProps: 'transform', scrollTrigger: { trigger: el, start: 'top 92%' } });
   });
   $$('.why__cards, .icards').forEach((wrap) => {
     gsap.from($$('.wcard', wrap), { y: 40, opacity: 0, stagger: 0.1, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: wrap, start: 'top 82%' } });

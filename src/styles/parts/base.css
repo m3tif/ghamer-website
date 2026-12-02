@@ -45,7 +45,10 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .accent{color:var(--burg)}
 .lead{font-size:clamp(17px,2.08vw,30px);line-height:1.3;margin:0;font-weight:500}
 .section{position:relative;padding-block:clamp(70px,9vw,140px)}
-.w{display:inline-block}
+/* كلمات العناوين: مساحة إضافية فوق/تحت لأن حروف Palestine أطول من السطر (سفاري يقص الحروف خارج الصندوق) */
+.w{display:inline-block;padding:.18em .04em .32em;margin:-.18em -.04em -.32em}
+/* سفاري: الصور المتحركة تطلع برا الإطار الدائري — هذا يجبره يقص صح */
+.hero__card,.phero__card,.split__media,.svc-card,.cta__card,.wcard,.footer__box,.qa{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 
 /* ---------- global light ---------- */
 /* توهج بدون filter:blur (أخف بكثير على المعالج والجوال) */
@@ -68,3 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 /* reveal defaults (JS adds .js) */
 .js [data-reveal]{opacity:0}
+
+/* خط Palestine: إطار رفيع بنفس لون النص يغطي الشقوق بين قطع الكشيدة (ـــ) */
+.display,.svc-card__title,.svc-card__num,.wcard h3,.cta__title,.footer__slogan,.footer h5,.step__txt h4,.mstep h4,.mmenu a,.nav__drop b{
+  -webkit-text-stroke:.9px currentColor;paint-order:stroke fill}
