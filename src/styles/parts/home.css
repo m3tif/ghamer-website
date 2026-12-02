@@ -128,7 +128,7 @@
 /* =========================================================
    CLIENTS
    ========================================================= */
-.clients .marquee{margin-top:clamp(40px,6vw,90px)}
+.clients .marquee{margin-top:clamp(40px,6vw,90px);padding-block:18px}
 .clients .marquee__group img{height:clamp(46px,6vw,90px);width:auto;opacity:.85;transition:opacity .4s,transform .5s var(--ease)}
 .clients .marquee__group img.is-wide{height:clamp(28px,3.4vw,50px)}
 .clients .marquee__group img:hover{opacity:1;transform:scale(1.08)}
