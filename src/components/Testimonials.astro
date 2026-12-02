@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import { testimonials } from '../data/content';
+// صفين يتحركون باتجاهين عكس بعض (CSS فقط) — يوقف عند الـ hover ومع reduced-motion
+const rows = [testimonials, [...testimonials].reverse()];
+---
+
+<section class="section" id="testimonials">
+  <div class="container">
+    <h2 class="display display-lg title">آراء عملائنا</h2>
+  </div>
+  <div class="rows">
+    {rows.map((row, r) => (
+      <div class:list={['marquee', { reverse: r === 1 }]}>
+        <ul class="track">
+          {[...row, ...row, ...row, ...row].map((t, i) => (
+            <li class="card" aria-hidden={i >= row.length ? 'true' : undefined}>
+              <div class="top">
+                <span class="stars" aria-label="5 نجوم">{[1,2,3,4,5].map(() => <Icon name="star" size={13} />)}</span>
+                <Icon name="quote" size={30} class="q" />
+              </div>
+              <blockquote>{t.quote}</blockquote>
+              <div class="who">
+                <span class="avatar">{t.initial}</span>
+                <span><strong>{t.name}</strong><small>{t.brand}</small></span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .title { margin-bottom: clamp(40px, 5vw, 80px); }
+  .rows { display: grid; gap: 34px; }
+  .marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .track { display: flex; gap: 24px; width: max-content; animation: scroll 50s linear infinite; }
+  .reverse .track { animation-direction: reverse; margin-inline-start: -200px; }
+  .marquee:hover .track { animation-play-state: paused; }
+  @keyframes scroll { to { transform: translateX(50%); } }
+  .card {
+    width: min(389px, 82vw); padding: 32px; border-radius: 28px; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, #2d0612, #0a0204 60%);
+    border: 1px solid rgba(172, 38, 65, .35);
+  }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .stars { display: flex; gap: 3px; color: #f5a623; }
+  .top :global(.q) { color: var(--brand-bright); }
+  blockquote { margin: 40px 0 30px; font-size: 16px; line-height: 1.9; min-height: 60px; }
+  .who { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); margin-top: auto; }
+  .avatar {
+    width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; flex: none;
+    background: radial-gradient(circle at 30% 30%, #ff4d72, var(--brand)); font-weight: 700;
+  }
+  .who strong { display: block; font-size: 15px; }
+  .who small { color: var(--muted); font-size: 12px; }
+  @media (prefers-reduced-motion: reduce) { .marquee { overflow-x: auto; } }
+</style>

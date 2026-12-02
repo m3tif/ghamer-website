@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import gmark from '../assets/brand/gmark.png';
+
+interface Props { title: string; text: string; image?: ImageMetadata; alt?: string }
+const { title, text, image, alt = '' } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container head">
+    <h1 class="display display-lg">{title}</h1>
+    <p>{text}</p>
+  </div>
+  <div class="media-wrap">
+    {image ? (
+      <Image class="media" src={image} alt={alt} widths={[640, 960, 1345, 2000]} sizes="(max-width: 1440px) 94vw, 1345px" loading="eager" fetchpriority="high" />
+    ) : (
+      <div class="media placeholder" aria-hidden="true">
+        <Image src={gmark} alt="" width={420} class="mark" />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; z-index: 1; padding-top: clamp(50px, 7vw, 80px); }
+  .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  h1 { max-width: 760px; }
+  .head p { max-width: 420px; font-size: clamp(15px, 1.4vw, 18px); line-height: 1.55; color: var(--muted); }
+  .media-wrap { width: min(100% - 2 * clamp(14px, 3.3vw, 48px), 1345px); margin: clamp(32px, 4vw, 48px) auto 0; }
+  .media {
+    width: 100%; aspect-ratio: 1345 / 549; object-fit: cover;
+    border-radius: var(--radius-lg); border: 1px solid #eae0e0;
+  }
+  .placeholder {
+    display: grid; place-items: center; overflow: hidden;
+    background: radial-gradient(60% 90% at 70% 50%, #c52b4a, #5c1022 55%, #120306);
+  }
+  .placeholder :global(.mark) { height: 80%; width: auto; opacity: .09; }
+  @media (max-width: 700px) { .media { aspect-ratio: 4 / 3; } }
+</style>

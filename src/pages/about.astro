@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Intro from '../components/Intro.astro';
+import NumberedCards from '../components/NumberedCards.astro';
+import Clients from '../components/Clients.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Faq from '../components/Faq.astro';
+import heroImg from '../assets/about/about-hero.png';
+import sideImg from '../assets/about/about-side.png';
+import { whyAbout, whyIntro } from '../data/content';
+---
+
+<Base title="عن غامر" current="/about/" description="غامر... دليلك للتطوير. نؤمن إن كل علامة تجارية لها رحلة تستاهل تخوضها، وإن الوصول للقمة يبدأ بخطوات مدروسة ومغامرة محسوبة.">
+  <PageHero
+    title="عـن غامـــــــــر"
+    text="غامر... دليلك للتطوير. في غامر نؤمن إن كل علامة تجارية لها رحلة تستاهل تخوضها، وإن الوصول للقمة يبدأ بخطوات مدروسة ومغامرة محسوبة. ما نشتغل بالتخمين، ولا نؤمن بالحلول الجاهزة اللي تنفع للكل"
+    image={heroImg}
+    alt="فريق غامر في مقر الشركة"
+  />
+  <Intro
+    title="نحــوّل طموحك"
+    accent="لنتائج"
+    body="في غامر، نؤمن إن كل علامة تجارية لها قصة تستاهل تنحكى، ورحلة تستاهل تنخاض بثقة. عشان كذا ما نتعامل مع مشروعك كطلب خدمة، نتعامل معه كشراكة هدفها الوحيد نجاحك."
+    image={sideImg}
+  />
+  <section class="section why">
+    <div class="container why-grid">
+      <div class="why-text">
+        <h2 class="display display-lg">ليش <span class="accent">غامر؟</span></h2>
+        <p class="lead">{whyIntro}</p>
+      </div>
+      <NumberedCards items={whyAbout} layout="stagger" />
+    </div>
+  </section>
+  <Clients />
+  <Testimonials />
+  <CtaBanner title="مشروعك يستاهل يوصل أبعد خلنا نبدأ الرحلة سوا" body="احجز اجتماعك مع فريق غامر، نجلس معك، نفهم مشروعك، ونرسم لك أول خطوة نحو النمو" />
+  <Faq />
+</Base>
+
+<style>
+  .why-grid { display: grid; grid-template-columns: 1fr auto; gap: 60px; align-items: start; }
+  .why-text { display: grid; gap: 40px; max-width: 540px; padding-top: 40px; }
+  @media (max-width: 1000px) { .why-grid { grid-template-columns: 1fr; } }
+</style>

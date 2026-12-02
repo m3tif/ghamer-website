@@ -1,0 +1,20 @@
+---
+// المدونة: جاهزة للتوسعة — أضف مقالات كـ Markdown في src/pages/blog/ أو اربطها بـ CMS لاحقاً
+import Base from '../../layouts/Base.astro';
+import { site } from '../../data/site';
+---
+
+<Base title="المدونة" current="/blog/">
+  <section class="section soon">
+    <div class="container">
+      <h1 class="display display-lg">المدونـــة</h1>
+      <p class="lead">قريباً… نشارك فيها تجاربنا ونصايحنا في التسويق الرقمي والنمو.</p>
+      <a class="btn btn-brand" href={site.contact.whatsapp} target="_blank" rel="noopener">تواصل معنا</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .soon { min-height: 60vh; display: grid; align-items: center; text-align: center; }
+  .soon .container { display: grid; gap: 24px; justify-items: center; }
+</style>

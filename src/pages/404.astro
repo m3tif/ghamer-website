@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="الصفحة غير موجودة">
+  <section class="section nf">
+    <div class="container">
+      <p class="code">404</p>
+      <h1 class="display display-md">الصفحة اللي تدورها <span class="accent">مو موجودة</span></h1>
+      <a class="btn btn-brand" href="/">ارجع للرئيسية</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { min-height: 60vh; display: grid; align-items: center; text-align: center; }
+  .nf .container { display: grid; gap: 20px; justify-items: center; }
+  .code { font: 900 clamp(90px, 16vw, 200px)/1 var(--font-numbers); color: var(--brand); }
+</style>

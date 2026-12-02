@@ -1,0 +1,39 @@
+---
+// قالب صفحة الخدمة — كل خدمة فيها page: true في src/data/services.ts تنبني لها صفحة تلقائياً
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Intro from '../../components/Intro.astro';
+import NumberedCards from '../../components/NumberedCards.astro';
+import Testimonials from '../../components/Testimonials.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Faq from '../../components/Faq.astro';
+import { servicePages, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return servicePages.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props as { service: Service };
+const { hero, intro, includes = [], cta } = service;
+---
+
+<Base title={service.name} current={`/services/${service.slug}/`} description={`${hero!.title} — ${hero!.tagline}`}>
+  <PageHero title={hero!.title} text={hero!.tagline} image={hero!.image} alt={hero!.title} />
+  {intro && <Intro {...intro} alt={service.name} />}
+
+  {includes.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <h2 class="display display-lg title">وش تشمل <span class="accent">الخدمة؟</span></h2>
+        <NumberedCards items={includes.map((title) => ({ title }))} />
+      </div>
+    </section>
+  )}
+
+  {cta && <CtaBanner title={cta.title} body={cta.body} button={cta.button} whatsapp={false} />}
+  <Testimonials />
+  <Faq />
+</Base>
+
+<style>
+  .title { margin-bottom: clamp(40px, 6vw, 90px); }
+</style>
