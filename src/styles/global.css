@@ -1,16 +1,11 @@
 /* ========= Ghamer design tokens ========= */
-/*
-  خط العناوين في التصميم هو "Palestine". لو عندكم ملف الخط:
-  1) حطوه في public/fonts/palestine.woff2
-  2) فعّلوا الـ @font-face اللي تحت — ويتغير في كل الموقع تلقائياً.
-
+/* خط العناوين الأصلي من الهوية */
 @font-face {
   font-family: 'Palestine';
-  src: url('/fonts/palestine.woff2') format('woff2');
+  src: url('../assets/fonts/palestine.ttf') format('truetype');
   font-weight: 400;
   font-display: swap;
 }
-*/
 
 :root {
   --bg: #000;

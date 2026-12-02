@@ -11,17 +11,17 @@ for (const file of walk(root)) {
     const up = depth ? '../'.repeat(depth) : './';
     let html = readFileSync(file, 'utf8');
     html = html.replace(/(href|src|srcset|content)="\/(?!\/)([^"]*)"/g, (m, attr, rest) => {
-      if (attr === 'content' && !rest.startsWith('assets')) return m;
+      if (attr === 'content' && !rest.startsWith('build')) return m;
       let target = rest.split('#')[0];
       const hash = rest.includes('#') ? '#' + rest.split('#').slice(1).join('#') : '';
       if (attr === 'href' && (target === '' || target.endsWith('/'))) target += 'index.html';
       return `${attr}="${up}${target}${hash}"`;
     });
-    html = html.replace(/(srcset="[^"]*")/g, (m) => m.replace(/(^|, ?)\/assets\//g, `$1${up}assets/`).replace(/srcset="\/assets\//, `srcset="${up}assets/`));
-    html = html.replace(/url\(\/assets\//g, `url(${up}assets/`);
+    html = html.replace(/(srcset="[^"]*")/g, (m) => m.replace(/(^|, ?)\/build\//g, `$1${up}build/`).replace(/srcset="\/build\//, `srcset="${up}build/`));
+    html = html.replace(/url\(\/build\//g, `url(${up}build/`);
     writeFileSync(file, html);
   } else if (file.endsWith('.css')) {
-    writeFileSync(file, readFileSync(file, 'utf8').replace(/url\(\/assets\//g, 'url(./'));
+    writeFileSync(file, readFileSync(file, 'utf8').replace(/url\(\/build\//g, 'url(./'));
   }
 }
 console.log('✓ links made relative');

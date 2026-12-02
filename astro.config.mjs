@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
   site: 'https://ghameragency.com',
   trailingSlash: 'always',
-  build: { inlineStylesheets: 'auto', assets: 'assets' },
+  build: { inlineStylesheets: 'auto', assets: 'build' },
   compressHTML: true,
   prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
 });
