@@ -9,26 +9,29 @@ export function initGrowth() {
     .from('.growth__icon-wrap', { scale: 0, rotation: -90, opacity: 0, duration: 0.8, ease: 'back.out(1.7)' }, '-=0.5')
     .from('.growth__text-in', { y: 24, opacity: 0, duration: 0.8, ease: 'expo.out' }, '-=0.5');
 
-  let S = 8, dx = 0, dy = 0, drop = 800;
+  const wrap = zoom.parentElement!;
+  // الحجم النهائي = 46% من أصغر بُعد للشاشة. بنغيّر العرض نفسه (مش scale) عشان الـ SVG يترسم حاد
+  let big = 400, small = 44, dx = 0, dy = 0, drop = 800;
   const measure = () => {
-    const wrap = zoom.parentElement!;
-    const prev = zoom.style.transform, prevW = wrap.style.transform;
-    zoom.style.transform = 'none'; wrap.style.transform = 'none';
-    const r = zoom.getBoundingClientRect(), p = pin.getBoundingClientRect();
-    zoom.style.transform = prev; wrap.style.transform = prevW;
+    const prevW = wrap.style.transform;
+    wrap.style.transform = 'none';
+    const r = wrap.getBoundingClientRect(), p = pin.getBoundingClientRect();
+    wrap.style.transform = prevW;
     if (!r.width) return;
     const vw = pin.clientWidth, vh = pin.clientHeight;
+    big = Math.round(Math.min(vw, vh) * 0.46);
+    small = r.width;
     dx = vw / 2 - (r.left - p.left + r.width / 2);
     dy = vh / 2 - (r.top - p.top + r.height / 2);
-    S = (Math.min(vw, vh) * 0.46) / r.width;
-    drop = vh / 2 + (r.height * S) / 2 + 80;
+    drop = vh / 2 + (big * 99 / 106) / 2 + 80;
   };
   const g = { p: 0 }, d = { p: 0 }, rr = { p: 0 };
   const paint = () => {
-    zoom.style.transform = `translate3d(${dx * g.p}px, ${dy * g.p + drop * d.p}px, 0) scale(${1 + (S - 1) * g.p}) rotate(${135 * rr.p}deg)`;
+    zoom.style.setProperty('--w', (small + (big - small) * g.p).toFixed(1) + 'px');
+    zoom.style.transform = `translate3d(${dx * g.p}px, ${dy * g.p + drop * d.p}px, 0) rotate(${135 * rr.p}deg)`;
   };
   measure();
-  ScrollTrigger.addEventListener('refreshInit', () => { zoom.style.transform = 'none'; });
+  paint();
   ScrollTrigger.addEventListener('refresh', () => { measure(); paint(); });
   gsap.timeline({ scrollTrigger: { trigger: '.growth', start: 'top top', end: () => '+=' + innerHeight * (innerWidth < 901 ? 1.1 : 1.4), pin, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 } })
     .to('.growth__title', { y: -60, opacity: 0, ease: 'power1.in', duration: 0.25 }, 0)
