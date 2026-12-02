@@ -9,7 +9,8 @@ npm run dev        # تطوير على http://localhost:4321
 npm run build      # بناء للإنتاج في dist/
 npm run build:portable  # نفس البناء بروابط نسبية (يشتغل من أي مجلد)
 ```
-ارفع مجلد `dist/` على أي استضافة: Vercel / Netlify / Cloudflare Pages / Hostinger.
+**النشر تلقائي:** أي push على `main` ينشر الموقع على GitHub Pages عبر `.github/workflows/deploy.yml`.
+وتقدر ترفع `dist/` على أي استضافة ثانية: Vercel / Netlify / Cloudflare Pages / Hostinger.
 
 ## وين أعدّل؟
 | أبي أعدّل | الملف |
