@@ -9,7 +9,7 @@
 .hero__cubes img{width:100%;filter:drop-shadow(0 30px 40px rgba(172,38,65,.35))}
 .hero__mark{position:absolute;left:-242px;top:clamp(360px,50vw,726px);width:509px;opacity:.45;pointer-events:none;z-index:0}
 .hero__card{position:relative;z-index:2;width:min(1345px,calc(100% - 2*clamp(12px,3.3vw,47px)));margin:clamp(30px,3.6vw,52px) auto 0;aspect-ratio:1345/549;min-height:340px;border-radius:clamp(36px,8.4vw,121px);overflow:hidden;border:1px solid rgba(234,224,224,.85);will-change:clip-path;background:#1a0307}
-.hero__img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;object-position:60% 50%;will-change:transform}
+.hero__img{position:absolute;left:-4%;top:-4%;right:auto;bottom:auto;width:108%;height:108%;max-width:none;object-fit:cover;object-position:60% 50%;will-change:transform}
 .hero__shade{position:absolute;inset:0;background:radial-gradient(60% 80% at 50% 50%,transparent 40%,rgba(0,0,0,.35));pointer-events:none}
 .hero__logo{position:absolute;left:50%;top:50%;width:36.9%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 18px rgba(255,255,255,.35));animation:logoPulse 4s ease-in-out infinite alternate}
 @keyframes logoPulse{to{filter:drop-shadow(0 0 34px rgba(255,255,255,.55)) drop-shadow(0 0 60px rgba(224,54,90,.5))}}

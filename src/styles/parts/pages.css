@@ -12,7 +12,7 @@
 .phero__title{grid-column:1;justify-self:start;max-width:860px;line-height:1.12}
 .phero__text{grid-column:2;margin:0;font-size:clamp(15px,1.35vw,19px);line-height:1.6;opacity:.85;text-align:right}
 .phero__card{position:relative;z-index:2;width:min(1345px,calc(100% - 2*clamp(12px,3.3vw,47px)));margin:clamp(30px,3.6vw,52px) auto 0;aspect-ratio:1345/549;min-height:300px;border-radius:clamp(36px,8.4vw,121px);overflow:hidden;border:1px solid rgba(234,224,224,.85);background:#1a0307}
-.phero__card img{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover}
+.phero__card img{position:absolute;left:-4%;top:-4%;right:auto;bottom:auto;width:108%;height:108%;max-width:none;object-fit:cover}
 .phero__ph{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(60% 90% at 70% 50%,var(--burg-2),#5c1022 55%,#120306)}
 .phero__ph img{position:relative;inset:auto;width:auto;height:78%;opacity:.14}
 

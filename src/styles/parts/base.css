@@ -72,6 +72,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* reveal defaults (JS adds .js) */
 .js [data-reveal]{opacity:0}
 
-/* خط Palestine: إطار رفيع بنفس لون النص يغطي الشقوق بين قطع الكشيدة (ـــ) */
-.display,.svc-card__title,.svc-card__num,.wcard h3,.cta__title,.footer__slogan,.footer h5,.step__txt h4,.mstep h4,.mmenu a,.nav__drop b{
-  -webkit-text-stroke:.9px currentColor;paint-order:stroke fill}
+/* خط Palestine: نسختين من النص مزاحتين 0.6px تحت النص الأصلي يقفلوا الشقوق بين الحروف الموصولة
+   (سفاري/الآيفون يرسم كل حرف لوحده فيبان خط رفيع غامق بين الحروف) */
+.display,.svc-card__title,.svc-card__num,.wcard h3,.cta__title,.footer__slogan,.footer h5,.step__txt h4,.mstep h4,.nav__drop b{
+  text-shadow:.6px 0 0 currentColor,-.6px 0 0 currentColor}
