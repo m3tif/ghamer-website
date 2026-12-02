@@ -1,0 +1,181 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import WhyCards from '../components/WhyCards.astro';
+import Clients from '../components/Clients.astro';
+import Reviews from '../components/Reviews.astro';
+import Cta from '../components/Cta.astro';
+import Faq from '../components/Faq.astro';
+import heroImg from '../assets/ref/hero.webp';
+import cubes from '../assets/ref/cubes.webp';
+import gmark from '../assets/ref/g-mark.webp';
+import logo from '../assets/ref/logo.png';
+import growthBg from '../assets/ref/growth-bg.webp';
+import work1 from '../assets/ref/work1.webp';
+import work2 from '../assets/ref/work2.webp';
+import work3 from '../assets/ref/work3.webp';
+import { platforms, stats, whyHome, journey } from '../data/content';
+import { services, serviceHref } from '../data/services';
+import { roadPath } from '../data/roadPath';
+
+// صورة الهيرو: نسخ متجاوبة + preload لأسرع ظهور
+const hero = await getImage({ src: heroImg, width: 1323, format: 'webp', quality: 80 });
+const works = [
+  { src: work1, alt: 'أعمال غامر — حملة معتق' },
+  { src: work2, alt: 'أعمال غامر — حملة BearbrickAE' },
+  { src: work3, alt: 'أعمال غامر — حملة طيف' },
+];
+const W = 1440, H = 1760;
+---
+
+<Base current="/" preload={hero.src}>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="hero">
+    <div class="hero__top-glow" aria-hidden="true"></div>
+    <Image class="hero__mark" src={gmark} alt="" width={509} densities={[1, 2]} aria-hidden="true" />
+    <div class="container hero__head">
+      <div class="hero__cubes" aria-hidden="true"><Image src={cubes} alt="" width={436} densities={[1]} loading="eager" /></div>
+      <h1 class="display hero__title" data-split>غامر بعلامتــك لآفــــــــاق <span class="accent">أبعد</span></h1>
+    </div>
+    <div class="hero__card">
+      <img class="hero__img" src={hero.src} width="1323" height="527" alt="" fetchpriority="high" decoding="async" />
+      <div class="hero__shade"></div>
+      <div class="hero__logo-wrap"><Image class="hero__logo" src={logo} alt="غامر GHAMER" width={500} densities={[1, 2]} loading="eager" /></div>
+      <div class="hero__sweep" aria-hidden="true"></div>
+      <p class="hero__text">شريكك في النمو الرقمي داخل السعودية والخليج. نجمع لك الاستراتيجية والإبداع والتنفيذ تحت سقف واحد، ونحوّل طموح مشروعك إلى نتائج تقدر تقيسها</p>
+    </div>
+
+    <div class="platforms" aria-label="المنصات اللي نشتغل عليها">
+      <div class="marquee" style="--dur:28s">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            {[...platforms, ...platforms].map((p) => <Image src={p.logo} alt={p.name} height={92} densities={[1, 2]} />)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= NUMBERS ================= -->
+  <section class="section numbers" id="numbers">
+    <div class="glow" style="right:-480px;top:-40px;width:963px;height:495px" aria-hidden="true"></div>
+    <div class="glow" style="left:-760px;top:40%;width:963px;height:495px;animation-delay:-6s" aria-hidden="true"></div>
+    <div class="container numbers__grid">
+      <h2 class="display" data-split>ارقامنـــا</h2>
+      <div class="numbers__list">
+        {stats.map((s) => (
+          <div class="stat" data-reveal>
+            <div class="stat__num"><span class="stat__plus">+</span><span data-count={s.value}>{s.value}</span></div>
+            <div class="stat__label">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GROWTH PARTNER ================= -->
+  <section class="growth" id="about">
+    <div class="growth__pin">
+      <div class="growth__bg" aria-hidden="true"><Image src={growthBg} alt="" widths={[720, 1080, 1454]} sizes="100vw" /></div>
+      <div class="growth__center">
+        <h2 class="display growth__title" data-split>شريـــــك نمو<br />مو مجرد <span class="accent">وكالة</span></h2>
+        <div class="growth__icon-wrap"><div class="growth__zoom"><svg class="growth__icon" viewBox="0 0 106 99" aria-hidden="true"><path fill="#ac2641" d="M105 5L55 0L1 42L49 50L46 97L100 55Z" /></svg></div></div>
+        <p class="growth__text"><span class="growth__text-in">في غامر، نؤمن إن كل علامة تجارية لها قصة تستاهل تنحكى، ورحلة تستاهل تنخاض بثقة. عشان كذا ما نتعامل مع مشروعك كطلب خدمة، نتعامل معه كشراكة هدفها الوحيد نجاحك.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES ================= -->
+  <section class="section services" id="services">
+    <div class="container services__head">
+      <h2 class="display" data-split>خدماتنـــا</h2>
+      <div class="services__side">
+        <p class="services__sub" data-reveal>كل اللي يحتاجه مشروعك<br />تحت سقف واحد</p>
+        <div class="arrows svc-arrows">
+          <button class="arrow svc-arrow" data-dir="next" aria-label="الخدمة التالية"><Icon name="next" /></button>
+          <button class="arrow svc-arrow" data-dir="prev" aria-label="الخدمة السابقة"><Icon name="prev" /></button>
+        </div>
+      </div>
+    </div>
+    <div class="svc-track" id="svcTrack" aria-label="خدماتنا">
+      {services.map((s, i) => (
+        <article class="svc-card">
+          <Icon name="mark" />
+          <div class="svc-card__num">{String(i + 1).padStart(2, '0')}</div>
+          <div class="svc-card__body">
+            <h3 class="svc-card__title">{s.cardTitle}</h3>
+            <p class="svc-card__desc">{s.cardText}</p>
+            <a class="btn" href={serviceHref(s)} aria-label={`اكتشف: ${s.name}`}>اكتشف</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ================= WHY ================= -->
+  <WhyCards title="ليه تختار" accent="غــــامر؟" items={whyHome} />
+
+  <!-- ================= WORKS ================= -->
+  <section class="section works" id="works">
+    <div class="container works__head">
+      <div class="works__title-wrap">
+        <div class="works__ring" aria-hidden="true">
+          <svg viewBox="0 0 172 172" fill="none"><circle cx="86" cy="86" r="84" stroke="#fff" stroke-width="2" stroke-dasharray="60 26" stroke-linecap="round" opacity=".9" /></svg>
+        </div>
+        <h2 class="display" data-split>أعمالنـــا</h2>
+      </div>
+      <div class="works__intro" data-reveal>
+        <p class="lead">كل مشروع له تحدياته، وكل نجاح وراه قصة مختلفة. استكشف تجاربنا مع علامات تجارية من مجالات متنوعة، وشوف كيف حوّلنا التحديات إلى فرص نمو حقيقية</p>
+        <a class="btn btn--burg" href="#contact">شاهد جميع الأعمال</a>
+      </div>
+    </div>
+    <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="نماذج من أعمالنا">
+      <div class="carousel__light carousel__light--l" aria-hidden="true"></div>
+      <div class="carousel__light carousel__light--r" aria-hidden="true"></div>
+      <div class="carousel__stage">
+        {works.map((w) => <div class="slide"><Image src={w.src} alt={w.alt} height={520} densities={[1, 1.75]} /></div>)}
+      </div>
+      <div class="carousel__fade carousel__fade--l" aria-hidden="true"></div>
+      <div class="carousel__fade carousel__fade--r" aria-hidden="true"></div>
+    </div>
+    <div class="carousel__ui">
+      <div class="dots" role="tablist">{works.map((_, i) => <button aria-label={`العمل ${i + 1}`}></button>)}</div>
+      <div class="arrows">
+        <button class="arrow" data-dir="next" aria-label="التالي"><Icon name="next" /></button>
+        <button class="arrow" data-dir="prev" aria-label="السابق"><Icon name="prev" /></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ROADMAP ================= -->
+  <section class="section road" id="journey">
+    <div class="container road__head">
+      <h2 class="display" data-split>رحلتنا معك</h2>
+      <p class="lead" data-reveal>في غامر، ما نبدأ بالتنفيذ على طول؛ نبدأ بفهم مشروعك وطموحك، ثم نرسم لك رحلة تسويقية بخطوات واضحة. من التخطيط والإبداع إلى التنفيذ وقياس النتائج، نكون معك في كل مرحلة</p>
+    </div>
+    <div class="road__stage" id="roadStage">
+      <Image class="road__mark" src={gmark} alt="" width={840} aria-hidden="true" />
+      <div class="road__spot" aria-hidden="true"></div>
+      <svg class="road__svg" viewBox="0 0 876 1626" aria-hidden="true">
+        <path class="road__track" d={roadPath} />
+        <path class="road__progress" id="roadPath" d={roadPath} />
+      </svg>
+      {journey.map((s) => (
+        <div class="step" data-cx={s.c[0]} data-cy={s.c[1]}>
+          <div class="step__dot" style={`left:${(s.c[0] / W) * 100}%;top:${(s.c[1] / H) * 100}%`}><span>{s.n}</span></div>
+          <div class="step__txt" style={`right:${((W - s.r) / W) * 100}%;top:${(s.top / H) * 100}%`}><h4>{s.t}</h4><p>{s.d}</p></div>
+        </div>
+      ))}
+    </div>
+    <div class="container road-m" id="roadMobile">
+      <div class="road-m__line"><div class="road-m__fill"></div></div>
+      {journey.map((s) => <div class="mstep"><div class="mstep__dot"><span>{s.n}</span></div><h4>{s.t}</h4><p>{s.d}</p></div>)}
+    </div>
+  </section>
+
+  <Clients />
+  <Reviews />
+  <Cta />
+  <Faq />
+</Base>

@@ -1,27 +1,21 @@
 ---
-import '@fontsource/cairo/400.css';
-import '@fontsource/cairo/500.css';
-import '@fontsource/cairo/700.css';
-import '@fontsource/lalezar/400.css';
-import '../styles/global.css';
-import Header from '../components/Header.astro';
+import '../styles/ghamer.css';
+import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
+import palestine from '../assets/fonts/palestine.woff2?url';
+import cairo500 from '../assets/fonts/cairo-arabic-500-normal.woff2?url';
 
-interface Props {
-  title?: string;
-  description?: string;
-  current?: string;
-}
-const { title, description = site.description, current = '/' } = Astro.props;
-const fullTitle = title ? `${title} | ${site.name} للتسويق` : `${site.name} للتسويق | ${site.tagline}`;
+interface Props { title?: string; description?: string; current?: string; preload?: string }
+const { title, description = site.description, current = '/', preload } = Astro.props;
+const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
 ---
 
 <!doctype html>
 <html lang="ar" dir="rtl">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#000000" />
@@ -31,18 +25,25 @@ const fullTitle = title ? `${title} | ${site.name} للتسويق` : `${site.nam
     <meta property="og:locale" content="ar_SA" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={palestine} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={cairo500} as="font" type="font/woff2" crossorigin />
+    {preload && <link rel="preload" href={preload} as="image" fetchpriority="high" />}
+    <script is:inline>
+      // يخفي العناصر اللي لها أنيميشن دخول لين يجهز السكربت (ومهلة احتياطية 3 ثواني)
+      document.documentElement.classList.add('js');
+      setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 3000);
+    </script>
   </head>
   <body>
-    <a class="sr-only" href="#main">تخطّ إلى المحتوى</a>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor-light" aria-hidden="true"></div>
-    <Header current={current} />
-    <main id="main">
+    <Nav current={current} />
+    <main id="top">
       <slot />
     </main>
     <Footer />
     <script>
-      import '../scripts/motion.ts';
+      import '../scripts/main.ts';
     </script>
   </body>
 </html>

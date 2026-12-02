@@ -1,0 +1,30 @@
+---
+import Icon from './Icon.astro';
+import { reviews, reviewInitials } from '../data/content';
+const rows = [reviews.slice(0, 4), reviews.slice(4)];
+---
+
+<section class="section reviews" id="reviews">
+  <div class="container"><h2 class="display" data-split>آراء عملائنا</h2></div>
+  <div class="reviews__rows">
+    {rows.map((row, r) => (
+      <div class:list={['marquee', { 'marquee--rev': r === 1 }]} style="--dur:46s">
+        <div class="marquee__track">
+          <div class="marquee__group">
+            {row.map((t, i) => (
+              <figure class="rcard">
+                <Icon name="quote" />
+                <div class="rcard__stars" aria-label="5 نجوم">★★★★★</div>
+                <blockquote class="rcard__text">{t}</blockquote>
+                <figcaption class="rcard__who">
+                  <span class="rcard__avatar">{reviewInitials[(i + r * 4) % 8]}</span>
+                  <span><div class="rcard__name">اسم العميل</div><div class="rcard__role">اسم العلامة التجارية</div></span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

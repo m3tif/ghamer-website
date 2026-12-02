@@ -11,6 +11,8 @@ import socialSide from '../assets/services/social-side.png';
 export interface Service {
   slug: string;
   page: boolean;
+  /** رابط بديل للكرت لو الخدمة صفحتها مشتركة مع خدمة ثانية */
+  link?: string;
   /** الاسم في القوائم والفوتر */
   name: string;
   /** عنوان كرت الخدمة في الرئيسية */
@@ -94,7 +96,7 @@ export const services: Service[] = [
     page: true,
     name: 'صناعة المحتوى الإبداعي',
     cardTitle: 'صناعة المحتوى الإبداعي',
-    cardText: 'محتوى يشد جمهورك ويخليه يتفاعل',
+    cardText: 'أفكار وسكريبتات ونصوص بنبرة تشبه علامتك، توقّف السكرول وتوصل رسالتك',
     hero: { title: 'صناعة المحتوى الإبداعي', tagline: 'محتوى يشد جمهورك ويخليه يتفاعل' },
     intro: {
       title: 'أفكار توقّف',
@@ -120,7 +122,7 @@ export const services: Service[] = [
     page: true,
     name: 'الإعلانات الممولة',
     cardTitle: 'الإعلانات الممولة',
-    cardText: 'من إعلانك تبدأ فرص النمو',
+    cardText: 'حملات مدروسة على سناب شات وتيك توك وإنستقرام وقوقل، تركّز على العائد مو بس الوصول',
     hero: { title: 'الحملات الإعلانية الممولة', tagline: 'من إعلانك تبدأ فرص النمو' },
     intro: {
       title: 'حوّل ميزانيتك التسويقية',
@@ -146,7 +148,7 @@ export const services: Service[] = [
     page: true,
     name: 'الإنتاج المرئي والتصوير',
     cardTitle: 'الإنتاج المرئي والتصوير',
-    cardText: 'صور ومشاهد تبيّن تميّز مشروعك',
+    cardText: 'تصوير احترافي، ريلز، موشن جرافيك، وفيديوهات تعريفية بجودة تليق بعلامتك',
     hero: { title: 'الإنتاج المرئي والتصوير التجاري', tagline: 'صور ومشاهد تبيّن تميّز مشروعك' },
     intro: {
       title: 'خلّ منتجاتك تحكي',
@@ -174,7 +176,7 @@ export const services: Service[] = [
     page: true,
     name: 'التسويق عبر المؤثرين',
     cardTitle: 'التسويق عبر المؤثرين',
-    cardText: 'وصّل لجمهورك عن طريق ناس يثق فيهم',
+    cardText: 'نختار المؤثر الأنسب لجمهورك، وندير التعاون، ونقيس أثره',
     hero: {
       title: 'إدارة المؤثرين والمشاهير والشراكات التسويقية',
       tagline: 'وصّل لجمهورك عن طريق ناس يثق فيهم',
@@ -204,8 +206,8 @@ export const services: Service[] = [
     slug: 'web-ecommerce',
     page: true,
     name: 'المتاجر الإلكترونية',
-    cardTitle: 'تصميم وتطوير المواقع والمتاجر',
-    cardText: 'واجهة رقمية على قد طموح علامتك',
+    cardTitle: 'المتاجر الإلكترونية',
+    cardText: 'إنشاء وتطوير متجرك على سلة وزد، وتحسين تجربة الشراء لرفع نسبة التحويل',
     hero: {
       title: 'تصميم وتطوير المواقع والمتاجر الإلكترونية',
       tagline: 'واجهة رقمية على قد طموح علامتك',
@@ -235,7 +237,7 @@ export const services: Service[] = [
     page: true,
     name: 'السيو وتحسين محركات البحث',
     cardTitle: 'تحسين محركات البحث SEO',
-    cardText: 'خلّ عمليات البحث تجيب لك عملاء',
+    cardText: 'نخلي عملاءك يلقونك أول ما يبحثون عنك في قوقل',
     hero: { title: 'تحسين محركات البحث SEO', tagline: 'خلّ عمليات البحث تجيب لك عملاء' },
     intro: {
       title: 'عملاؤك يدوّرونك',
@@ -259,13 +261,34 @@ export const services: Service[] = [
     },
   },
   {
+    slug: 'ui-dev',
+    page: false,
+    link: '/services/web-ecommerce/',
+    name: 'تصميم الواجهات والبرمجة',
+    cardTitle: 'تصميم الواجهات والبرمجة',
+    cardText: 'مواقع وتطبيقات وأنظمة SaaS بتجربة استخدام سلسة وتصميم عصري',
+  },
+  {
+    slug: 'dropshipping',
+    page: false,
+    name: 'حلول الدروبشيبينق',
+    cardTitle: 'حلول الدروبشيبينق',
+    cardText: 'نربطك بموردين داخل السعودية وخارجها، ونجهّز متجرك للبيع بدون مخزون وبشحن أسرع لعملائك',
+  },
+  {
     slug: 'ai-visibility',
     page: false,
     name: 'الظهور في الذكاء الاصطناعي',
     cardTitle: 'الظهور في محركات الذكاء الاصطناعي',
-    cardText: 'نجهز علامتك تنذكر في إجابات أدوات الذكاء الاصطناعي اللي يسألها عملاؤك',
+    cardText: 'جهّز علامتك لتظهر في إجابات ChatGPT وGemini وأدوات البحث الذكي قبل منافسيك.',
   },
 ];
 
 export const servicePages = services.filter((s) => s.page);
-export const serviceHref = (s: Service) => (s.page ? `/services/${s.slug}/` : '/#contact');
+export const serviceHref = (s: Service) => s.link ?? (s.page ? `/services/${s.slug}/` : '#contact');
+
+// ترتيب الكروت في الرئيسية (نفس ترتيب التصميم)
+const order = ['strategy','branding','social-media','content','paid-ads','production','influencers','web-ecommerce','ui-dev','seo','dropshipping','ai-visibility'];
+services.sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));
+// القوائم (الفوتر/المينيو): بدون التكرار
+export const menuServices = services.filter((s) => s.slug !== 'ui-dev');

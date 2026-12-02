@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import ribbon1 from '../assets/ref/ribbon1.webp';
+import ribbon2 from '../assets/ref/ribbon2.webp';
+import { site } from '../data/site';
+interface Props { title?: string; text?: string; button?: string; id?: string }
+const {
+  title = 'مشروعك يستاهل يوصل أبعد خلنا نبدأ الرحلة سوا',
+  text = 'احجز اجتماعك مع فريق غامر، نجلس معك، نفهم مشروعك، ونرسم لك أول خطوة نحو النمو',
+  button = 'احجز اجتماعك',
+  id = 'contact',
+} = Astro.props;
+---
+
+<section class="section cta" id={id}>
+  <div class="cta__card">
+    <div class="cta__spot" aria-hidden="true"></div>
+    <div class="cta__ribbon cta__ribbon--a" aria-hidden="true"><div class="cta__wheel"><Image src={ribbon1} alt="" width={256} densities={[1, 2]} /></div></div>
+    <div class="cta__ribbon cta__ribbon--b" aria-hidden="true"><div class="cta__wheel"><Image src={ribbon2} alt="" width={357} densities={[1, 2]} /></div></div>
+    <h2 class="cta__title">{title}</h2>
+    <p class="cta__text">{text}</p>
+    <div class="cta__btns">
+      <a class="btn btn--glass" href={site.contact.booking} target="_blank" rel="noopener">{button}</a>
+      <a class="btn btn--white" href={site.contact.whatsapp} target="_blank" rel="noopener">تواصل عبر واتساب</a>
+    </div>
+  </div>
+</section>

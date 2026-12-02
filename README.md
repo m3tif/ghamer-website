@@ -1,6 +1,6 @@
 # موقع غامر — Ghamer Website
 
-موقع ثابت (Static) مبني بـ **Astro**: سريع جداً، بدون JavaScript تقريباً (2KB)، صور WebP متجاوبة تلقائياً، وخطوط مستضافة محلياً.
+موقع ثابت (Static) مبني بـ **Astro**: المحتوى كله HTML جاهز، الحركة بـ GSAP + ScrollTrigger + Lenis في ملف واحد، صور WebP متجاوبة تلقائياً، وخطوط مستضافة محلياً (Palestine + Cairo).
 
 ## التشغيل
 ```bash
@@ -18,7 +18,8 @@ npm run build:portable  # نفس البناء بروابط نسبية (يشتغ�
 | رقم الجوال، الإيميل، روابط السوشيال، القائمة | `src/data/site.ts` |
 | الخدمات (إضافة/تعديل/حذف) + صفحاتها | `src/data/services.ts` |
 | الآراء، الأسئلة الشائعة، العملاء، الأرقام، رحلتنا | `src/data/content.ts` |
-| الألوان والخطوط | `src/styles/global.css` |
+| الألوان والخطوط والستايل | `src/styles/ghamer.css` |
+| الحركة (GSAP + Lenis) | `src/scripts/main.ts` |
 
 **إضافة خدمة جديدة:** أضف كائن في `services.ts` مع `page: true` → تنبني صفحتها تلقائياً على `/services/<slug>/` وتظهر في القائمة والفوتر وكاروسيل الرئيسية.
 
@@ -28,12 +29,11 @@ npm run build:portable  # نفس البناء بروابط نسبية (يشتغ�
 ```
 src/
   data/         ← كل المحتوى (بدون ما تلمس الكود)
-  components/   ← Header, Footer, ServicesCarousel, NumberedCards, Journey, Testimonials, Faq, CtaBanner, PageHero, Intro, Clients
+  components/   ← Nav, Footer, Cta, Faq, Reviews, Clients, WhyCards, PageHero, Split, Icon
   layouts/Base.astro
   pages/        ← index, about, services/[slug], blog, 404
   assets/       ← الصور (تتحول WebP تلقائياً)
 ```
 
 ## ملاحظات
-- خط العناوين في التصميم "Palestine". حالياً مستخدم Lalezar بديل؛ حط ملف الخط في `public/fonts/` وفعّل الـ @font-face في `global.css`.
 - المدونة جاهزة كصفحة "قريباً" — ممكن تتوسع بمقالات Markdown أو CMS (مثل Sanity / Decap).

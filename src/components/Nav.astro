@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../assets/ref/logo.png';
+import { site } from '../data/site';
+import { menuServices, serviceHref } from '../data/services';
+
+const { current = '/' } = Astro.props as { current?: string };
+const home = current === '/';
+const items = [
+  { label: 'الرئيسية', href: home ? '#top' : '/', sec: 'hero', active: home },
+  { label: 'عن غامر', href: '/about/', active: current === '/about/' },
+  { label: 'خدماتنا', href: home ? '#services' : '/#services', sec: 'services', drop: true, active: current.startsWith('/services/') },
+  { label: 'أعمالنا', href: home ? '#works' : '/#works', sec: 'works' },
+  { label: 'المدونة', href: '/blog/', active: current === '/blog/' },
+];
+---
+
+<header class="nav-wrap" id="navWrap">
+  <nav class="nav" aria-label="القائمة الرئيسية">
+    <span class="nav__blob" aria-hidden="true"></span>
+    <a class="nav__logo" href={home ? '#top' : '/'} aria-label="غامر — الرئيسية">
+      <Image src={logo} alt="غامر GHAMER" height={27} densities={[1, 2]} loading="eager" />
+    </a>
+    <ul class="nav__links">
+      <span class="nav__pill" aria-hidden="true"></span>
+      {items.map((i) => (
+        <li>
+          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-current={i.active ? 'page' : undefined}>
+            {i.label}{i.drop && <Icon name="chevron" />}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a class="btn nav__cta" href={home ? '#contact' : '#contact'}>
+      <Icon name="phone" />
+      تواصل معنا
+    </a>
+    <button class="nav__burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+  </nav>
+  <div class="nav__drop" role="menu" aria-label="خدماتنا">
+    {menuServices.map((s) => (
+      <a href={serviceHref(s)} role="menuitem" aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>
+    ))}
+  </div>
+</header>
+<div class="mobile-menu">
+  <a href={home ? '#top' : '/'}>الرئيسية</a>
+  <a href="/about/">عن غامر</a>
+  <a href={home ? '#works' : '/#works'}>أعمالنا</a>
+  <a href="/blog/">المدونة</a>
+  <a href="#contact">تواصل معنا</a>
+  <span class="mm-label">خدماتنا</span>
+  {menuServices.map((s) => <a class="mm-sub" href={serviceHref(s)}>{s.name}</a>)}
+  <a class="btn btn--burg" href={site.contact.whatsapp} target="_blank" rel="noopener">واتساب</a>
+</div>

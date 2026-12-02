@@ -3,22 +3,13 @@ import { Image } from 'astro:assets';
 import { clients } from '../data/content';
 ---
 
-<section class="section" id="clients">
-  <div class="container">
-    <h2 class="display display-lg title">شركاء<br />النجـــــاح</h2>
-    <ul class="logos">
-      {clients.map((c) => (
-        <li><Image src={c.logo} alt={c.name} height={c.logo.width > 2.5 * c.logo.height ? 60 : c.logo.height > 120 ? 130 : 100} densities={[1, 2]} /></li>
-      ))}
-    </ul>
+<section class="section clients" id="clients">
+  <div class="container"><h2 class="display" data-split>شركاء<br />النجـــــاح</h2></div>
+  <div class="marquee marquee--rev" style="--dur:30s">
+    <div class="marquee__track">
+      <div class="marquee__group">
+        {clients.map((c) => <Image class:list={{ 'is-wide': c.wide }} src={c.logo} alt={c.name} height={c.wide ? 50 : 90} densities={[1, 2]} />)}
+      </div>
+    </div>
   </div>
 </section>
-
-<style>
-  .title { margin-bottom: clamp(48px, 7vw, 120px); }
-  .logos { display: flex; align-items: center; justify-content: space-between; gap: clamp(24px, 4vw, 60px); flex-wrap: wrap; }
-  .logos li { flex: 1 1 120px; display: flex; justify-content: center; }
-  .logos img { max-height: clamp(56px, 9vw, 130px); width: auto; opacity: .92; transition: opacity .2s, transform .2s; }
-  .logos img:hover { opacity: 1; transform: scale(1.04); }
-  @media (max-width: 640px) { .logos li { flex-basis: 40%; } }
-</style>

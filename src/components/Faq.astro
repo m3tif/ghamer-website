@@ -1,5 +1,4 @@
 ---
-import Icon from './Icon.astro';
 import { faqs } from '../data/content';
 const ld = {
   '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -7,40 +6,17 @@ const ld = {
 };
 ---
 
-<section class="section" id="faq">
+<section class="section faq" id="faq">
+  <div class="container"><h2 class="display" data-split>الأسئلة<br />الشائعـــة</h2></div>
   <div class="container">
-    <h2 class="display display-lg title">الأسئلة<br />الشائعـــة</h2>
-    <div class="list">
+    <div class="faq__list">
       {faqs.map((f) => (
-        <details class="item">
-          <summary>
-            <span>{f.q}</span>
-            <Icon name="close" size={40} class="x" />
-          </summary>
-          <p>{f.a}</p>
-        </details>
+        <div class="qa" data-reveal>
+          <button class="qa__q" aria-expanded="false"><span>{f.q}</span><i class="qa__icon" aria-hidden="true"><i></i><i></i></i></button>
+          <div class="qa__a"><div><p>{f.a}</p></div></div>
+        </div>
       ))}
     </div>
   </div>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 </section>
-
-<style>
-  .title { margin-bottom: clamp(48px, 7vw, 140px); }
-  .list { width: min(100%, 911px); margin-inline: auto; display: grid; gap: 18px; }
-  .item {
-    border-radius: 56px; border: 1px solid rgba(172, 38, 65, .65);
-    background: linear-gradient(270deg, #000 55%, #2a0710 80%, #8c1f37);
-    transition: background-color .3s;
-  }
-  summary {
-    list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 20px;
-    min-height: 108px; padding: 16px clamp(24px, 5vw, 50px);
-    font-size: clamp(18px, 2.6vw, 36px); line-height: 1.3;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary :global(.x) { flex: none; transform: rotate(45deg); transition: transform .3s ease; }
-  .item[open] summary :global(.x) { transform: rotate(0); }
-  .item p { padding: 0 clamp(24px, 5vw, 50px) 30px; color: var(--muted); font-size: clamp(15px, 1.6vw, 20px); line-height: 1.8; max-width: 760px; }
-  @media (max-width: 600px) { summary { min-height: 76px; } summary :global(.x) { width: 26px; height: 26px; } }
-</style>

@@ -1,0 +1,22 @@
+---
+// كروت "ليش غامر" — نفس شكل التصميم (عمودين متزحزحين)
+import { whyIntro } from '../data/content';
+interface Props { title: string; accent: string; items: { t: string; d?: string }[]; intro?: string }
+const { title, accent, items, intro = whyIntro } = Astro.props;
+const titlesOnly = items.every((i) => !i.d);
+---
+
+<section class="section why" id="why">
+  <div class="glow why__glow" aria-hidden="true"></div>
+  <div class="container why__grid">
+    <div class="why__intro">
+      <h2 class="display" data-split>{title} <span class="accent">{accent}</span></h2>
+      <p class="lead" data-reveal>{intro}</p>
+    </div>
+    <div class:list={['why__cards', { 'why__cards--titles': titlesOnly }]}>
+      {items.map((it, i) => (
+        <article class="wcard"><div class="wcard__in"><span class="wcard__num">{String(i + 1).padStart(2, '0')}</span><h3>{it.t}</h3>{it.d && <p>{it.d}</p>}</div></article>
+      ))}
+    </div>
+  </div>
+</section>
