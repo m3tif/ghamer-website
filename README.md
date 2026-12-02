@@ -18,8 +18,10 @@ npm run build:portable  # نفس البناء بروابط نسبية (يشتغ�
 | رقم الجوال، الإيميل، روابط السوشيال، القائمة | `src/data/site.ts` |
 | الخدمات (إضافة/تعديل/حذف) + صفحاتها | `src/data/services.ts` |
 | الآراء، الأسئلة الشائعة، العملاء، الأرقام، رحلتنا | `src/data/content.ts` |
-| الألوان والخطوط والستايل | `src/styles/ghamer.css` |
-| الحركة (GSAP + Lenis) | `src/scripts/main.ts` |
+| الألوان والخطوط والأزرار | `src/styles/parts/base.css` |
+| القائمة + قائمة الجوال | `src/styles/parts/nav.css` |
+| ستايل كل جزء | `src/styles/parts/*.css` (hero, home, pages, footer, responsive) |
+| الحركة | `src/scripts/modules/*.ts` — كل ميزة في ملف، و`main.ts` يشغّلهم |
 
 **إضافة خدمة جديدة:** أضف كائن في `services.ts` مع `page: true` → تنبني صفحتها تلقائياً على `/services/<slug>/` وتظهر في القائمة والفوتر وكاروسيل الرئيسية.
 
@@ -30,6 +32,8 @@ npm run build:portable  # نفس البناء بروابط نسبية (يشتغ�
 src/
   data/         ← كل المحتوى (بدون ما تلمس الكود)
   components/   ← Nav, Footer, Cta, Faq, Reviews, Clients, WhyCards, PageHero, Split, Icon
+  scripts/      ← core.ts (GSAP + Lenis) + modules/ (nav, intro, reveal, growth, services, carousel, road, faq, marquee, pointer)
+  styles/       ← index.css يجمع parts/
   layouts/Base.astro
   pages/        ← index, about, services/[slug], blog, 404
   assets/       ← الصور (تتحول WebP تلقائياً)

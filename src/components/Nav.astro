@@ -26,7 +26,7 @@ const items = [
       <span class="nav__pill" aria-hidden="true"></span>
       {items.map((i) => (
         <li>
-          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-current={i.active ? 'page' : undefined}>
+          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-haspopup={i.drop ? 'true' : undefined} aria-current={i.active ? 'page' : undefined}>
             {i.label}{i.drop && <Icon name="chevron" />}
           </a>
         </li>
@@ -36,21 +36,41 @@ const items = [
       <Icon name="phone" />
       تواصل معنا
     </a>
-    <button class="nav__burger" aria-label="فتح القائمة" aria-expanded="false"><span></span><span></span><span></span></button>
+    <button class="nav__burger" aria-label="القائمة" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
   </nav>
-  <div class="nav__drop" role="menu" aria-label="خدماتنا">
-    {menuServices.map((s) => (
-      <a href={serviceHref(s)} role="menuitem" aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>
-    ))}
+  <div class="nav__drop" id="navDrop" aria-label="خدماتنا">
+    <div class="nav__drop-grid">
+      {menuServices.map((s, i) => (
+        <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}><b>{String(i + 1).padStart(2, '0')}</b>{s.name}</a>
+      ))}
+    </div>
+    <div class="nav__drop-foot">
+      <span>مو متأكد وش تحتاج؟ نساعدك تختار</span>
+      <a class="btn btn--burg" href={site.contact.whatsapp} target="_blank" rel="noopener">كلّمنا</a>
+    </div>
   </div>
 </header>
-<div class="mobile-menu">
-  <a href={home ? '#top' : '/'}>الرئيسية</a>
-  <a href="/about/">عن غامر</a>
-  <a href={home ? '#works' : '/#works'}>أعمالنا</a>
-  <a href="/blog/">المدونة</a>
-  <a href="#contact">تواصل معنا</a>
-  <span class="mm-label">خدماتنا</span>
-  {menuServices.map((s) => <a class="mm-sub" href={serviceHref(s)}>{s.name}</a>)}
-  <a class="btn btn--burg" href={site.contact.whatsapp} target="_blank" rel="noopener">واتساب</a>
+
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu__in">
+    <nav class="mmenu__links" aria-label="القائمة">
+      <a href={home ? '#top' : '/'} aria-current={home ? 'page' : undefined}>الرئيسية</a>
+      <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>عن غامر</a>
+      <a href={home ? '#works' : '/#works'}>أعمالنا</a>
+      <a href="/blog/" aria-current={current === '/blog/' ? 'page' : undefined}>المدونة</a>
+    </nav>
+    <div>
+      <div class="mmenu__label">خدماتنا</div>
+      <div class="mmenu__svc">
+        {menuServices.map((s) => <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>)}
+      </div>
+    </div>
+    <div class="mmenu__cta">
+      <a class="btn btn--burg" href={site.contact.booking} target="_blank" rel="noopener">احجز اجتماعك</a>
+      <a class="btn btn--white" href={site.contact.whatsapp} target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <div class="mmenu__social">
+      {site.socials.map((x) => <a href={x.href} target="_blank" rel="noopener" aria-label={x.name}><Icon name={x.icon} /></a>)}
+    </div>
+  </div>
 </div>
