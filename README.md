@@ -20,6 +20,7 @@ npm run build:portable  # نفس البناء بروابط نسبية (يشتغ�
 | الآراء، الأسئلة الشائعة، العملاء، الأرقام، رحلتنا | `src/data/content.ts` |
 | الألوان والخطوط والأزرار | `src/styles/parts/base.css` |
 | القائمة + قائمة الجوال | `src/styles/parts/nav.css` |
+| الوضع الفاتح (ألوانه) | `src/styles/parts/light.css` — كل الألوان في أول الملف |
 | ستايل كل جزء | `src/styles/parts/*.css` (hero, home, pages, footer, responsive) |
 | الحركة | `src/scripts/modules/*.ts` — كل ميزة في ملف، و`main.ts` يشغّلهم |
 

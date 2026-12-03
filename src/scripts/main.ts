@@ -15,9 +15,11 @@ import { initCarousel } from './modules/carousel';
 import { initRoad } from './modules/road';
 import { initFaq } from './modules/faq';
 import { initPointer } from './modules/pointer';
+import { initTheme } from './modules/theme';
 
 const root = document.documentElement;
 initLinks();
+initTheme();
 const nav = initNav();
 initFaq();
 initServices();

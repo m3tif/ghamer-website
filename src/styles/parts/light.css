@@ -1,0 +1,145 @@
+/* =========================================================
+   LIGHT MODE — نفس التصميم بألوان فاتحة (عاجي + عنابي)
+   يتفعّل بـ <html data-theme="light"> — الزرار في القائمة
+   ========================================================= */
+[data-theme="light"]{
+  --bg:#f9f1ea;
+  --ink:#3a0f19;          /* النص الأساسي */
+  --ink-head:#71172a;     /* العناوين */
+  --muted:#6e5a5f;        /* النص الثانوي */
+  --card:#ffffff;
+  --line:rgba(113,23,42,.12);
+  --maroon-deep:#71172a;
+  color-scheme:light;
+}
+
+/* ---------- base ---------- */
+[data-theme="light"] .accent{color:#c52b4a}
+[data-theme="light"] body{color:var(--ink)}
+[data-theme="light"] .display,[data-theme="light"] .cta__title,[data-theme="light"] .wcard h3,
+[data-theme="light"] .step__txt h4,[data-theme="light"] .mstep h4{color:var(--ink-head)}
+[data-theme="light"] .lead,[data-theme="light"] .growth__text,[data-theme="light"] .cta__text,
+[data-theme="light"] .wcard p,[data-theme="light"] .step__txt p,[data-theme="light"] .mstep p,
+[data-theme="light"] .phero__text,[data-theme="light"] .qa__a p,[data-theme="light"] .rcard__text{color:var(--muted)}
+[data-theme="light"] .grain{opacity:.025}
+[data-theme="light"] .glow{opacity:.22}
+[data-theme="light"] .cursor-light{background:radial-gradient(closest-side,rgba(172,38,65,.08),transparent 70%)}
+/* اللوجوهات البيضاء تصير عنابي على الخلفية الفاتحة */
+[data-theme="light"] .nav__logo img,
+[data-theme="light"] .platforms .marquee__group img,
+[data-theme="light"] .clients .marquee__group img{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%)}
+[data-theme="light"] .platforms .marquee__group img,[data-theme="light"] .clients .marquee__group img{opacity:.7}
+[data-theme="light"] .platforms .marquee__group img:hover{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%) drop-shadow(0 0 12px rgba(172,38,65,.35))}
+
+/* buttons */
+[data-theme="light"] .btn--white{background:var(--maroon-deep);color:#fff;border-color:var(--maroon-deep)}
+[data-theme="light"] .btn--white:hover{box-shadow:0 0 24px rgba(113,23,42,.35)}
+[data-theme="light"] .btn--glass{color:#fff;background:var(--burg);border-color:var(--burg);box-shadow:none}
+[data-theme="light"] .btn--dark{background:var(--maroon-deep)}
+
+/* ---------- nav ---------- */
+[data-theme="light"] .nav{background:rgba(255,255,255,.72);border-color:var(--line);box-shadow:0 10px 40px rgba(113,23,42,.08)}
+[data-theme="light"] .nav-wrap.is-scrolled .nav{background:rgba(255,255,255,.9)}
+[data-theme="light"] .nav__blob{background:radial-gradient(closest-side,rgba(197,43,74,.35),rgba(197,43,74,0))}
+[data-theme="light"] .nav__links a{color:var(--ink)}
+[data-theme="light"] .nav__links svg path{stroke:var(--ink)}
+[data-theme="light"] .nav__pill{background:rgba(172,38,65,.1);border-color:rgba(172,38,65,.12)}
+[data-theme="light"] .nav__burger span{background:var(--ink)}
+[data-theme="light"] .nav__drop,[data-theme="light"] .nav__drop::before{background:#fff}
+[data-theme="light"] .nav__drop{box-shadow:0 30px 70px rgba(113,23,42,.16);border-color:rgba(172,38,65,.25)}
+[data-theme="light"] .nav__drop a{color:var(--ink)}
+[data-theme="light"] .nav__drop a:hover,[data-theme="light"] .nav__drop a[aria-current]{background:rgba(172,38,65,.09)}
+[data-theme="light"] .nav__drop-foot{border-color:var(--line)}
+[data-theme="light"] .mmenu{background:var(--bg)}
+[data-theme="light"] .mmenu::before{background:radial-gradient(closest-side,rgba(172,38,65,.18),transparent)}
+[data-theme="light"] .mmenu__links a,[data-theme="light"] .mmenu__toggle{border-color:var(--line)}
+[data-theme="light"] .mmenu__toggle svg path{stroke:var(--ink)}
+[data-theme="light"] .mmenu__svc a{background:#fff;border-color:rgba(172,38,65,.18)}
+[data-theme="light"] .mmenu__svc a[aria-current]{background:var(--burg);color:#fff}
+[data-theme="light"] .mmenu__social a{border-color:var(--line);background:#fff}
+[data-theme="light"] .mmenu__social svg *{stroke:var(--ink)}
+[data-theme="light"] .mmenu__social svg [fill="#fff"]{fill:var(--ink)}
+[data-theme="light"] .nav-open .nav{background:#fff}
+
+/* ---------- hero ---------- */
+[data-theme="light"] .hero__top-glow{opacity:.32}
+[data-theme="light"] .hero__mark{opacity:.12;filter:brightness(0)}
+[data-theme="light"] .hero__card{color:#fff;border-color:rgba(113,23,42,.15);box-shadow:0 30px 80px rgba(113,23,42,.18)}
+[data-theme="light"] .hero__cubes img{filter:drop-shadow(0 30px 40px rgba(172,38,65,.25))}
+
+/* ---------- numbers ---------- */
+[data-theme="light"] .stat__num{background:linear-gradient(176deg,var(--maroon-deep) 45%,rgba(113,23,42,.55) 100%);-webkit-background-clip:text;background-clip:text;filter:none}
+[data-theme="light"] .stat__label{color:var(--muted)}
+
+/* ---------- growth ---------- */
+[data-theme="light"] .growth__pin{background:radial-gradient(60% 55% at 50% 50%,rgba(197,43,74,.16),transparent 70%),var(--bg)}
+[data-theme="light"] .growth__bg{display:none}
+
+/* ---------- services (الكروت الحمراء تبقى زي ما هي) ---------- */
+[data-theme="light"] .svc-card{color:#fff;box-shadow:0 18px 40px rgba(113,23,42,.14)}
+[data-theme="light"] .svc-card .btn{background:#fff;color:var(--maroon-deep);border-color:#fff}
+[data-theme="light"] .svc-card .btn:hover{background:var(--maroon-deep);color:#fff}
+[data-theme="light"] .arrow{border-color:transparent}
+
+/* ---------- why / includes cards ---------- */
+[data-theme="light"] .wcard{background:var(--card);border-color:var(--line);box-shadow:0 14px 40px rgba(113,23,42,.07)}
+[data-theme="light"] .wcard::before{opacity:.16}
+[data-theme="light"] .wcard:hover{border-color:rgba(172,38,65,.3);box-shadow:0 22px 50px rgba(113,23,42,.14)}
+[data-theme="light"] .wcard:hover::before{opacity:.24}
+
+/* ---------- works ---------- */
+[data-theme="light"] .carousel__fade--l{background:linear-gradient(94deg,var(--bg) 20%,transparent 87%)}
+[data-theme="light"] .carousel__fade--r{background:linear-gradient(-94deg,var(--bg) 20%,transparent 87%)}
+[data-theme="light"] .carousel__light{opacity:.22}
+[data-theme="light"] .works__ring circle{stroke:var(--maroon-deep)}
+[data-theme="light"] .slide img{filter:drop-shadow(0 26px 40px rgba(113,23,42,.25))}
+
+/* ---------- journey ---------- */
+[data-theme="light"] .road__track{stroke:rgba(113,23,42,.14)}
+[data-theme="light"] .road__mark{opacity:.1;filter:brightness(0)}
+[data-theme="light"] .road__spot{opacity:.35}
+[data-theme="light"] .step__dot,[data-theme="light"] .mstep__dot{background:#fff;color:var(--maroon-deep)}
+[data-theme="light"] .road-m__line{background:rgba(113,23,42,.14)}
+
+/* ---------- reviews ---------- */
+[data-theme="light"] .rcard{background:linear-gradient(140deg,rgba(172,38,65,.08),rgba(255,255,255,0) 55%),#fff;border-color:var(--line);box-shadow:0 12px 34px rgba(113,23,42,.08)}
+[data-theme="light"] .rcard::before{opacity:.35}
+[data-theme="light"] .rcard:hover{box-shadow:0 22px 50px rgba(113,23,42,.16)}
+[data-theme="light"] .rcard__avatar{color:#fff}
+[data-theme="light"] .rcard__name{color:var(--ink-head)}
+
+/* ---------- CTA ---------- */
+[data-theme="light"] .cta__card{background:#fff;box-shadow:inset 0 4px 91px -40px var(--burg),0 24px 70px rgba(113,23,42,.12)}
+[data-theme="light"] .cta__card::after{box-shadow:inset 0 4px 91px -40px var(--burg)}
+[data-theme="light"] .cta__spot{opacity:.5}
+
+/* ---------- FAQ ---------- */
+[data-theme="light"] .qa{background:linear-gradient(65deg,rgba(172,38,65,.16) .5%,rgba(255,255,255,0) 40%),#fff;border-color:rgba(172,38,65,.35)}
+[data-theme="light"] .qa:hover{box-shadow:0 10px 34px rgba(113,23,42,.12)}
+[data-theme="light"] .qa.is-open{box-shadow:0 14px 44px rgba(113,23,42,.14)}
+[data-theme="light"] .qa__q span{color:var(--ink-head)}
+[data-theme="light"] .qa__icon i{background:var(--maroon-deep)}
+
+/* ---------- inner pages ---------- */
+[data-theme="light"] .phero__card{border-color:rgba(113,23,42,.15);box-shadow:0 30px 80px rgba(113,23,42,.18)}
+[data-theme="light"] .split__media{border-color:var(--line);box-shadow:0 30px 70px rgba(113,23,42,.16)}
+
+/* ---------- footer: يبقى عنابي غامق ---------- */
+[data-theme="light"] .footer__box{background:var(--maroon-deep);color:#fff;box-shadow:inset 0 4px 58px 8px rgba(197,43,74,.55),0 30px 80px rgba(113,23,42,.22)}
+[data-theme="light"] .footer__bar{color:var(--ink)}
+[data-theme="light"] .footer__big{-webkit-text-stroke:1px rgba(255,255,255,.25);background:linear-gradient(180deg,rgba(255,255,255,.18),transparent 85%);-webkit-background-clip:text;background-clip:text}
+
+/* ---------- theme toggle ---------- */
+.theme-btn{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex-shrink:0;border:1px solid rgba(255,255,255,.14);transition:background .3s,border-color .3s,transform .5s var(--ease)}
+.theme-btn:hover{background:rgba(172,38,65,.18);transform:rotate(18deg)}
+.theme-btn svg{width:19px;height:19px}
+.theme-btn .i-sun{display:none}
+[data-theme="light"] .theme-btn{border-color:var(--line)}
+[data-theme="light"] .theme-btn .i-sun{display:block}
+[data-theme="light"] .theme-btn .i-moon{display:none}
+[data-theme="light"] .theme-btn svg *{stroke:var(--ink)}
+.nav .theme-btn{margin-inline-start:8px}
+.mmenu .theme-row{display:flex;align-items:center;justify-content:space-between;padding:6px 4px;font-size:15px;font-weight:600}
+@media (max-width:900px){ .nav .theme-btn{margin-inline-start:auto;width:40px;height:40px} .nav__burger{margin-inline-start:6px} }
+/* تبديل ناعم للألوان */
+html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .45s,color .45s,border-color .45s,box-shadow .45s,fill .45s,stroke .45s!important}

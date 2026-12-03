@@ -29,6 +29,8 @@ const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
     <link rel="preload" href={cairo500} as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" href={preload} as="image" fetchpriority="high" />}
     <script is:inline>
+      // الثيم المحفوظ يتطبق قبل ما الصفحة تترسم (بدون وميض)
+      try { var t = localStorage.getItem('ghamer-theme'); if (t === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name=theme-color]').content = '#f9f1ea'; } } catch (e) {}
       // يخفي العناصر اللي لها أنيميشن دخول لين يجهز السكربت (ومهلة احتياطية 3 ثواني)
       document.documentElement.classList.add('js');
       setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 3000);

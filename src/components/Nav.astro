@@ -45,6 +45,7 @@ const items = [
         </li>
       ))}
     </ul>
+    <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الفاتح/الغامق"><Icon name="moon" /><Icon name="sun" /></button>
     <a class="btn nav__cta" href={home ? '#contact' : '#contact'}>
       <Icon name="phone" />
       تواصل معنا
@@ -68,6 +69,10 @@ const items = [
           {menuServices.map((s) => <a href={serviceHref(s)} aria-current={current === `/services/${s.slug}/` ? 'page' : undefined}>{s.name}</a>)}
         </div>
       </div>
+    </div>
+    <div class="theme-row">
+      <span>الوضع الفاتح / الغامق</span>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الفاتح/الغامق"><Icon name="moon" /><Icon name="sun" /></button>
     </div>
     <div class="mmenu__cta">
       <a class="btn btn--burg" href={site.contact.booking} target="_blank" rel="noopener">احجز اجتماعك</a>
