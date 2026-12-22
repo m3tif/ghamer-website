@@ -12,8 +12,10 @@ export function initNav() {
     if (!pill) return;
     pill.style.opacity = a ? '' : '0';
     if (!a) return;
+    // مكان اللينك بالنسبة للقائمة نفسها (offsetLeft بيغلط مع "خدماتنا" لأن الـ li بتاعها relative)
+    const x = a.getBoundingClientRect().left - pill.parentElement!.getBoundingClientRect().left - pill.parentElement!.clientLeft;
     pill.style.width = a.offsetWidth + 'px';
-    pill.style.transform = `translateX(${a.offsetLeft}px)`;
+    pill.style.transform = `translateX(${x}px)`;
   };
   links.forEach((a) => {
     a.addEventListener('mouseenter', () => move(a));

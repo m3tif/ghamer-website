@@ -2,6 +2,8 @@ import type { ImageMetadata } from 'astro';
 import socialHero from '../assets/services/social-hero.png';
 import socialSide from '../assets/services/social-side.png';
 import brandingHero from '../assets/services/branding-hero.jpg';
+import seoHero from '../assets/services/seo-hero.jpg';
+import seoSide from '../assets/services/seo-side.jpg';
 
 /**
  * كل خدمة = كائن واحد هنا.
@@ -239,11 +241,12 @@ export const services: Service[] = [
     name: 'السيو وتحسين محركات البحث',
     cardTitle: 'تحسين محركات البحث SEO',
     cardText: 'نخلي عملاءك يلقونك أول ما يبحثون عنك في قوقل',
-    hero: { title: 'تحسين محركات البحث SEO', tagline: 'خلّ عمليات البحث تجيب لك عملاء' },
+    hero: { title: 'تحسين محركات البحث SEO', tagline: 'خلّ عمليات البحث تجيب لك عملاء', image: seoHero },
     intro: {
       title: 'عملاؤك يدوّرونك',
       accent: 'خلهم يلقونك',
       body: 'موقعك لو كان مميز وما أحد يلقاه، كأنه مو موجود. هنا يجي دور تحسين محركات البحث (SEO)، اللي يقدّم موقعك في نتائج قوقل ويوصّله للناس اللي يدوّرون على خدماتك ومنتجاتك. في غامر نحلل الكلمات المفتاحية ونحسّن محتوى موقعك وصفحاته.',
+      image: seoSide,
     },
     includes: [
       'نسوي تدقيق فني لموقعك ونحلل أداءه',
