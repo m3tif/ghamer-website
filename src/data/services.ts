@@ -5,6 +5,8 @@ import brandingHero from '../assets/services/branding-hero.jpg';
 import brandingSide from '../assets/services/branding-side.jpg';
 import contentHero from '../assets/services/content-hero.jpg';
 import contentSide from '../assets/services/content-side.jpg';
+import paidHero from '../assets/services/paid-ads-hero.jpg';
+import paidSide from '../assets/services/paid-ads-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -124,11 +126,12 @@ export const services: Service[] = [
     name: 'الحملات الإعلانية الممولة',
     cardTitle: 'الحملات الإعلانية الممولة',
     cardText: 'حملات مدروسة على سناب شات وتيك توك وإنستقرام وقوقل، تركّز على العائد مو بس الوصول',
-    hero: { title: 'الحملات الإعلانية الممولة', tagline: 'من إعلانك تبدأ فرص النمو' },
+    hero: { title: 'الحملات الإعلانية الممولة', tagline: 'من إعلانك تبدأ فرص النمو', image: paidHero },
     intro: {
       title: 'حوّل ميزانيتك التسويقية',
       accent: 'لنتائج حقيقية',
       body: 'الحملة الناجحة تبدأ من فهم جمهورك وتحديد هدفك، مو من زر "ترويج". في غامر نخطط حملاتك وننفذها على المنصات اللي فيها عملاؤك، ونتابع البيانات ونعدّل الاستهداف والإعلانات أول بأول. كذا تشتغل ميزانيتك صح وتوصل للناس اللي يهمهم منتجك.',
+      image: paidSide,
     },
     includes: [
       'نحلل نشاطك ونحدد أهدافك الإعلانية',
