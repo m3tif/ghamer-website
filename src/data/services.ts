@@ -2,6 +2,7 @@ import type { ImageMetadata } from 'astro';
 import socialHero from '../assets/services/social-hero.png';
 import socialSide from '../assets/services/social-side.png';
 import brandingHero from '../assets/services/branding-hero.jpg';
+import brandingSide from '../assets/services/branding-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -72,6 +73,7 @@ export const services: Service[] = [
       title: 'خلّ علامتك تعلق في البال',
       accent: 'من أول نظرة.',
       body: 'هويتك هي أول شي يربط عميلك فيك، وهي اللي تفرّقك عن غيرك في السوق. في غامر نبدأ بفهم مشروعك وقيمه ووش يميّزه، ونبني لك هوية متكاملة تعبّر عنك.',
+      image: brandingSide,
     },
     includes: [
       'ندرس علامتك ونحلل منافسينك',
