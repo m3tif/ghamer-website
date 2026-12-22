@@ -6,6 +6,10 @@ import { Image } from 'astro:assets';
 import mapDark from '../assets/regions-map-dark.webp';
 import mapLight from '../assets/regions-map-light.webp';
 import { mapPins } from '../data/regionsMap';
+import { hotLayers } from '../data/regionsHit';
+// صور الإضاءة لكل دولة (بتظهر لما الماوس ييجي عليها)
+const hotImgs = import.meta.glob<{ default: ImageMetadata }>('../assets/regions/hot-*.webp', { eager: true });
+const hot = Object.entries(hotLayers).map(([c, pos]) => ({ c, pos, src: hotImgs[`../assets/regions/hot-${c}.webp`].default }));
 const names = mapPins.map((p) => p.name.replace('المملكة العربية ', '')).join('، ');
 const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
 ---
@@ -19,6 +23,10 @@ const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
     <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
       <Image class="rg-img rg-img--dark" src={mapDark} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
       <Image class="rg-img rg-img--light" src={mapLight} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
+      {hot.map((h) => (
+        <Image class="rg-hot" data-c={h.c} src={h.src} alt="" loading="lazy" decoding="async"
+          style={`left:${h.pos.l}%;top:${h.pos.t}%;width:${h.pos.w}%;height:${h.pos.h}%`} />
+      ))}
       {mapPins.map((p) => (
         <div class:list={['rg-pin', { 'rg-pin--main': p.main }]} data-c={p.c} style={`left:${p.x}%;top:${p.top}%;height:${(p.y - p.top).toFixed(2)}%`} aria-hidden="true">
           <span class="rg-pin__stick"></span>

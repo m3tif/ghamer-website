@@ -14,6 +14,12 @@
 [data-theme="light"] .rg-img--dark{display:none}
 [data-theme="light"] .rg-img--light{display:block}
 
+/* إضاءة الدولة (ماوس أو الدور) */
+.rg-hot{position:absolute;opacity:0;pointer-events:none;transition:opacity .35s ease;max-width:none}
+.rg-hot.is-hot{opacity:1}
+.rg-wrap.is-pointing{cursor:pointer}
+.rg-label{pointer-events:auto}
+
 /* الدبوس: عمود من سطح الدولة لفوق + نقطة نابضة تحت + الاسم فوق */
 .rg-pin{position:absolute;width:0}
 .rg-pin__stick{position:absolute;left:-1px;top:0;bottom:0;width:2px;border-radius:2px;transform-origin:50% 100%;

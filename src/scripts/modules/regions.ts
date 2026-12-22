@@ -1,23 +1,66 @@
-/* خريطة المناطق: الخريطة تطلع مرة واحدة لما توصلها، وبعدين الدبابيس تقوم،
-   واسم دولة ينوّر بالدور (بس والسكشن ظاهر). كل الحركة transform/opacity = خفيفة. */
+/* خريطة المناطق:
+   - الخريطة تطلع مرة واحدة لما توصلها، والدبابيس تقوم
+   - الماوس على دولة (أو على اسمها) = تنوّر هي واسمها
+   - لو مفيش ماوس عليها، دولة بتنوّر بالدور كل 1.6 ثانية (بس والسكشن ظاهر)
+   كل الحركة opacity/transform = خفيفة */
 import { gsap, $, $$ } from '../core';
+import { hitGrid } from '../../data/regionsHit';
+
+// فك ضغط شبكة الدول (RLE) مرة واحدة
+function decodeGrid() {
+  const cells = new Uint8Array(hitGrid.w * hitGrid.h);
+  let i = 0;
+  for (const run of hitGrid.rle.split(',')) {
+    const code = +run[0], n = +run.slice(1);
+    cells.fill(code, i, i + n); i += n;
+  }
+  return cells;
+}
 
 export function initRegions() {
-  const wrap = $('.rg-wrap');
+  const wrap = $<HTMLElement>('.rg-wrap');
   if (!wrap) return;
   const pins = $$<HTMLElement>('.rg-pin', wrap);
+  const codes = pins.map((p) => p.dataset.c!);
+  const parts = new Map(codes.map((c) => [c, $$(`[data-c="${c}"]`, wrap)]));
+  let active = '';
+  const light = (c: string) => {
+    if (c === active) return;
+    if (active) parts.get(active)?.forEach((el) => el.classList.remove('is-hot'));
+    active = c;
+    if (c) parts.get(c)?.forEach((el) => el.classList.add('is-hot'));
+  };
 
   gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'top 75%', once: true }, defaults: { ease: 'expo.out' } })
     .from($$('.rg-img', wrap), { y: 60, opacity: 0, duration: 1.2 })
     .from($$('.rg-pin__stick', wrap), { scaleY: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out' }, '-=0.6')
     .from($$('.rg-label', wrap), { y: 10, opacity: 0, stagger: 0.07, duration: 0.6, clearProps: 'opacity,transform' }, '<0.25');
 
-  let timer = 0, i = 0;
-  const cycle = () => { pins.forEach((p) => p.classList.remove('is-hot')); pins[i++ % pins.length].classList.add('is-hot'); };
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: wrap, start: 'top bottom', end: 'bottom top',
-      onToggle: (s) => { clearInterval(timer); if (s.isActive) timer = window.setInterval(cycle, 1600); },
-    },
-  });
+  // الدور التلقائي
+  let timer = 0, i = 0, visible = false, pointing = false;
+  const cycle = () => light(codes[i++ % codes.length]);
+  const run = () => { clearInterval(timer); if (visible && !pointing) timer = window.setInterval(cycle, 1600); };
+  gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; run(); } } });
+
+  // الماوس / اللمس
+  const cells = decodeGrid();
+  const codeAt = (e: PointerEvent) => {
+    const pin = (e.target as HTMLElement).closest<HTMLElement>('.rg-pin');
+    if (pin) return pin.dataset.c!;
+    const r = wrap.getBoundingClientRect();
+    const gx = Math.floor((e.clientX - r.left) / r.width * hitGrid.w);
+    const gy = Math.floor((e.clientY - r.top) / r.height * hitGrid.h);
+    if (gx < 0 || gy < 0 || gx >= hitGrid.w || gy >= hitGrid.h) return '';
+    const k = cells[gy * hitGrid.w + gx];
+    return k ? hitGrid.codes[k - 1] : '';
+  };
+  const onMove = (e: PointerEvent) => {
+    const c = codeAt(e);
+    wrap.classList.toggle('is-pointing', !!c);
+    if (c) { pointing = true; clearInterval(timer); light(c); }
+    else if (pointing) { pointing = false; light(''); run(); }
+  };
+  wrap.addEventListener('pointermove', onMove, { passive: true });
+  wrap.addEventListener('pointerdown', onMove, { passive: true });
+  wrap.addEventListener('pointerleave', () => { pointing = false; wrap.classList.remove('is-pointing'); light(''); run(); });
 }
