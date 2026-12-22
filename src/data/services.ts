@@ -11,6 +11,8 @@ import webHero from '../assets/services/web-hero.jpg';
 import webSide from '../assets/services/web-side.jpg';
 import prodHero from '../assets/services/production-hero.jpg';
 import prodSide from '../assets/services/production-side.jpg';
+import infHero from '../assets/services/influencers-hero.jpg';
+import infSide from '../assets/services/influencers-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -250,11 +252,13 @@ export const services: Service[] = [
     hero: {
       title: 'إدارة المؤثرين والمشاهير والشراكات التسويقية',
       tagline: 'وصّل لجمهورك عن طريق ناس يثق فيهم',
+      image: infHero,
     },
     intro: {
       title: 'خلّ اسمك على لسان',
       accent: 'مؤثري جمهورك.',
       body: 'الناس اليوم تصدّق التجربة أكثر من الإعلان. ولما يتكلم عنك مؤثر يثق فيه جمهوره، توصل رسالتك أسرع وأقوى. في غامر نختار لك المؤثرين والمشاهير اللي جمهورهم يشبه عملاءك.',
+      image: infSide,
     },
     includes: [
       'نحدد أهداف حملتك التسويقية',
