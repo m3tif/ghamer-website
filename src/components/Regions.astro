@@ -1,7 +1,14 @@
 ---
-/* سكشن "المناطق اللي خدمناها" — خريطة SVG + نقاط نابضة + أسماء الدول */
+/* سكشن "المناطق اللي خدمناها" — خريطة 3D خفيفة (CSS 3D بدون مكتبات):
+   خريطة مسطحة + طبقات متراصة للدول المميزة (بتعمل التجسيم) + دبابيس واقفة بأسماء الدول.
+   شكل كل دولة متعرّف مرة واحدة في <defs> والطبقات بتستخدمه بـ <use> (حجم الصفحة ما يكبرش).
+   الميلان والتجسيم بيتحكم فيهم JS عن طريق متغيرات CSS: --t --rx --rz */
 import { regionsView as V, regionLands, regionPoints } from '../data/regions';
 const names = regionPoints.map((p) => p.name.replace('المملكة العربية ', '')).join('، ');
+const hl = regionLands.filter((l) => l.hl);
+const LAYERS = 9; // عدد طبقات التجسيم
+const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
+const vb = `0 0 ${V.w} ${V.h}`;
 ---
 <section class="section regions" id="regions">
   <div class="container regions__head">
@@ -10,24 +17,33 @@ const names = regionPoints.map((p) => p.name.replace('المملكة العرب�
   </div>
   <div class="regions__stage">
     <div class="regions__glow" aria-hidden="true"></div>
-    <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
-      <svg class="rg-map" viewBox={`0 0 ${V.w} ${V.h}`} aria-hidden="true">
-        {regionLands.map((l) => <path class:list={['rg-land', { 'rg-hl': l.hl }]} data-c={l.c} d={l.d} />)}
-        {regionPoints.map((p) => <line class="rg-line" data-c={p.c} data-lx={p.lx} data-ly={p.ly} x1={p.x} y1={p.y} x2={p.lx} y2={p.ly} />)}
-        {regionPoints.map((p) => (
-          <g class="rg-dot" data-c={p.c}>
-            <circle class="rg-pulse" cx={p.x} cy={p.y} r="6" />
-            <circle class="rg-core" cx={p.x} cy={p.y} r="4.5" />
-          </g>
+    <div class="rg-scene">
+      <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
+        <svg class="rg-map rg-base" viewBox={vb} aria-hidden="true">
+          <defs>{hl.map((l) => <path id={`rg-${l.c}`} d={l.d} />)}</defs>
+          {regionLands.filter((l) => !l.hl).map((l) => <path class="rg-land" d={l.d} />)}
+          {hl.map((l) => <use class="rg-shadow" href={`#rg-${l.c}`} />)}
+        </svg>
+        {Array.from({ length: LAYERS }, (_, i) => (
+          <svg class:list={['rg-map rg-layer', { 'rg-top': i === LAYERS - 1 }]} viewBox={vb} style={`--i:${i + 1}`} aria-hidden="true">
+            {hl.map((l) => <use class="rg-hl" data-c={l.c} href={`#rg-${l.c}`} />)}
+            {i === LAYERS - 1 && regionPoints.map((p) => (
+              <g class="rg-dot" data-c={p.c}>
+                <circle class="rg-pulse" cx={p.x} cy={p.y} r="6" />
+                <circle class="rg-core" cx={p.x} cy={p.y} r="4.5" />
+              </g>
+            ))}
+          </svg>
         ))}
-      </svg>
-      {regionPoints.map((p) => (
-        <div
-          class:list={['rg-label', `rg-label--${p.dir}`, { 'rg-label--main': p.main }]}
-          data-c={p.c}
-          style={`left:${(p.lx / V.w * 100).toFixed(2)}%;top:${(p.ly / V.h * 100).toFixed(2)}%`}
-        >{p.name}</div>
-      ))}
+        {regionPoints.map((p) => (
+          <div class:list={['rg-pin', { 'rg-pin--main': p.main }]} data-c={p.c} style={`left:${pct(p.x, V.w)};top:${pct(p.y, V.h)};--h:${p.h}`} aria-hidden="true">
+            <div class="rg-pin__bb">
+              <span class="rg-pin__stick"></span>
+              <span class="rg-label">{p.name}</span>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </div>
 </section>

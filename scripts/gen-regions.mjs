@@ -8,12 +8,13 @@ const all = feature(topo, topo.objects.countries).features;
 
 const W = 1000, H = 760;
 const HL = {
-  '682': { c: 'sa', name: 'المملكة العربية السعودية', main: true, dir: 'top', len: 70, at: [44.5, 24] },
-  '414': { c: 'kw', name: 'الكويت', dir: 'top', len: 80, at: [47.6, 29.3] },
-  '784': { c: 'ae', name: 'الإمارات', dir: 'right', len: 70, at: [54.3, 24] },
-  '512': { c: 'om', name: 'عُمان', dir: 'bottom', len: 90, at: [57, 21.5] },
-  '634': { c: 'qa', name: 'قطر', dir: 'top', len: 70, at: [51.2, 25.3] },
-  '818': { c: 'eg', name: 'مصر', dir: 'top', len: 75, at: [30.5, 26.5] },
+  // h = طول عمود الدبوس (px) — متفاوت عشان الأسماء ما تركبش على بعض
+  '682': { c: 'sa', name: 'المملكة العربية السعودية', main: true, h: 105, at: [44.5, 24] },
+  '414': { c: 'kw', name: 'الكويت', h: 70, at: [47.6, 29.3] },
+  '784': { c: 'ae', name: 'الإمارات', h: 95, at: [54.3, 24] },
+  '512': { c: 'om', name: 'عُمان', h: 55, at: [57, 21.5] },
+  '634': { c: 'qa', name: 'قطر', h: 40, at: [51.2, 25.3] },
+  '818': { c: 'eg', name: 'مصر', h: 65, at: [30.5, 26.5] },
 };
 
 // الإطار: من غرب مصر لشرق عُمان
@@ -43,18 +44,16 @@ for (const f of all) {
 }
 lands.sort((a, b) => Number(a.hl) - Number(b.hl));
 
-const points = Object.entries(HL).map(([id, h]) => {
+const points = Object.values(HL).map((h) => {
   const [x, y] = proj(h.at);
-  const lx = h.dir === 'right' ? x + h.len : x;
-  const ly = h.dir === 'right' ? y : h.dir === 'bottom' ? y + h.len : y - h.len;
-  return { c: h.c, name: h.name, main: !!h.main, dir: h.dir, x: +x.toFixed(1), y: +y.toFixed(1), lx: +lx.toFixed(1), ly: +ly.toFixed(1) };
+  return { c: h.c, name: h.name, main: !!h.main, h: h.h, x: +x.toFixed(1), y: +y.toFixed(1) };
 });
 
 const out = `/* خريطة "المناطق اللي خدمناها" — متولّدة تلقائياً من Natural Earth (world-atlas 50m).
    لإضافة دولة: ضيفها في HL في scripts/gen-regions.mjs وشغّل: npm run gen:regions. */
 export const regionsView = { w: ${W}, h: ${H} };
 export const regionLands: { c: string; hl: boolean; d: string }[] = ${JSON.stringify(lands)};
-export const regionPoints: { c: string; name: string; main: boolean; dir: 'top' | 'right' | 'bottom'; x: number; y: number; lx: number; ly: number }[] = ${JSON.stringify(points, null, 1)};
+export const regionPoints: { c: string; name: string; main: boolean; h: number; x: number; y: number }[] = ${JSON.stringify(points, null, 1)};
 `;
 fs.writeFileSync('src/data/regions.ts', out);
 console.log(lands.length, 'lands', (out.length / 1024).toFixed(1) + 'KB');

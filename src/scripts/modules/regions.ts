@@ -1,42 +1,46 @@
-/* خريطة المناطق: تظهر الدول ثم النقاط والخطوط والأسماء، وبعدها دولة "تنوّر" بالدور */
-import { gsap, $, $$ } from '../core';
+/* خريطة المناطق 3D:
+   - مع السكرول: الخريطة تقوم من مسطحة لمايلة والدول تتجسّم والدبابيس تطلع (--t من 0 لـ 1)
+   - مع الماوس: ميلان خفيف (--px/--py)
+   - دولة "تنوّر" بالدور كل 1.6 ثانية */
+import { gsap, $, $$, finePointer } from '../core';
 
 export function initRegions() {
-  const wrap = $('.rg-wrap');
-  if (!wrap) return;
-  const hl = $$<SVGPathElement>('.rg-hl', wrap);
-  const lines = $$<SVGLineElement>('.rg-line', wrap);
-  const dots = $$('.rg-dot', wrap);
-  const labels = $$('.rg-label', wrap);
+  const scene = $<HTMLElement>('.rg-scene');
+  if (!scene) return;
+  const codes = [...new Set($$<HTMLElement>('.rg-pin', scene).map((p) => p.dataset.c!))];
+  const byCode = (c: string) => $$(`[data-c="${c}"]`, scene);
 
-  // الخطوط تبدأ من النقطة وتتمد لحد الاسم
-  lines.forEach((l) => l.setAttribute('x2', l.getAttribute('x1')!) || l.setAttribute('y2', l.getAttribute('y1')!));
+  // التجسيم مربوط بالسكرول
+  const st = { t: 0 };
+  const apply = () => scene.style.setProperty('--t', st.t.toFixed(3));
+  apply();
+  gsap.to(st, {
+    t: 1, ease: 'power2.out', onUpdate: apply,
+    scrollTrigger: { trigger: scene, start: 'top 90%', end: 'top 25%', scrub: 0.6 },
+  });
 
-  const tl = gsap.timeline({ paused: true, defaults: { ease: 'expo.out' } });
-  tl.from($$('.rg-land:not(.rg-hl)', wrap), { opacity: 0, duration: 1 })
-    .from(hl, { opacity: 0, scale: 0.92, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.9 }, '-=0.6')
-    .from(dots, { scale: 0, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.6, ease: 'back.out(3)' }, '-=0.5')
-    .to(lines, {
-      attr: { x2: (_: number, el: SVGLineElement) => el.dataset.lx!, y2: (_: number, el: SVGLineElement) => el.dataset.ly! },
-      stagger: 0.08, duration: 0.7, ease: 'power3.out',
-    }, '-=0.4')
-    .from(labels, { opacity: 0, y: 12, stagger: 0.08, duration: 0.7, clearProps: 'opacity,transform' }, '-=0.6');
+  // ميلان مع الماوس
+  if (finePointer) {
+    const tilt = { px: 0, py: 0 };
+    const set = () => { scene.style.setProperty('--px', tilt.px.toFixed(2)); scene.style.setProperty('--py', tilt.py.toFixed(2)); };
+    const qx = gsap.quickTo(tilt, 'px', { duration: 1.2, ease: 'power3', onUpdate: set });
+    const qy = gsap.quickTo(tilt, 'py', { duration: 1.2, ease: 'power3', onUpdate: set });
+    scene.addEventListener('pointermove', (e) => {
+      const r = scene.getBoundingClientRect();
+      qx(((e.clientX - r.left) / r.width - 0.5) * 10);
+      qy(((e.clientY - r.top) / r.height - 0.5) * -8);
+    }, { passive: true });
+    scene.addEventListener('pointerleave', () => { qx(0); qy(0); });
+  }
 
+  // دولة تنوّر بالدور (بس والسكشن ظاهر)
   let timer = 0, i = 0;
-  const cycle = () => {
-    hl.forEach((p) => p.classList.remove('is-hot'));
-    hl[i++ % hl.length]?.classList.add('is-hot');
-  };
-
+  const clear = () => $$('.is-hot', scene).forEach((el) => el.classList.remove('is-hot'));
+  const cycle = () => { clear(); byCode(codes[i++ % codes.length]).forEach((el) => el.classList.add('is-hot')); };
   gsap.timeline({
     scrollTrigger: {
-      trigger: wrap, start: 'top 80%', end: 'bottom top',
-      onEnter: () => tl.play(),
-      onToggle: (st) => {
-        clearInterval(timer);
-        if (st.isActive) timer = window.setInterval(cycle, 1600);
-        else hl.forEach((p) => p.classList.remove('is-hot'));
-      },
+      trigger: scene, start: 'top 80%', end: 'bottom top',
+      onToggle: (s) => { clearInterval(timer); if (s.isActive) { cycle(); timer = window.setInterval(cycle, 1600); } else clear(); },
     },
   });
 }
