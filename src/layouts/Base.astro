@@ -2,6 +2,8 @@
 import '../styles/index.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/ref/logo.png';
 import { site } from '../data/site';
 import palestine from '../assets/fonts/palestine.woff2?url';
 import cairo500 from '../assets/fonts/cairo-arabic-500-normal.woff2?url';
@@ -33,10 +35,16 @@ const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
       try { var t = localStorage.getItem('ghamer-theme'); if (t === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name=theme-color]').content = '#f9f1ea'; } } catch (e) {}
       // يخفي العناصر اللي لها أنيميشن دخول لين يجهز السكربت (ومهلة احتياطية 3 ثواني)
       document.documentElement.classList.add('js');
-      setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 3000);
+      setTimeout(function () { document.documentElement.classList.add('is-ready'); document.documentElement.classList.remove('show-loader'); }, 3000);
+      // شاشة التحميل تظهر أول زيارة بس في الجلسة
+      try { if (!sessionStorage.getItem('ghamer-loaded')) document.documentElement.classList.add('show-loader'); } catch (e) {}
     </script>
   </head>
   <body>
+    <div class="loader" id="loader" aria-hidden="true">
+      <div class="loader__strips"><span></span><span></span><span></span><span></span><span></span></div>
+      <Image class="loader__logo" src={logo} alt="" height={72} densities={[1, 2]} loading="eager" />
+    </div>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor-light" aria-hidden="true"></div>
     <Nav current={current} />

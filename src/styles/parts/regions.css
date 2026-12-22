@@ -1,0 +1,51 @@
+/* =========================================================
+   REGIONS — "المناطق اللي خدمناها" (خريطة + نقاط نابضة)
+   ========================================================= */
+.regions{overflow:hidden}
+.regions__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.regions__sub{font-size:clamp(16px,1.6vw,24px);line-height:1.4;margin:0;max-width:30ch;color:rgba(255,255,255,.75);font-weight:500}
+
+.regions__stage{position:relative;width:min(1180px,calc(100% - 2*var(--gutter)));margin:clamp(30px,4vw,60px) auto 0}
+.regions__glow{position:absolute;inset:12% 18%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(172,38,65,.45),rgba(172,38,65,.12) 60%,transparent);z-index:0}
+.rg-wrap{position:relative;z-index:1;aspect-ratio:1000/760}
+.rg-map{display:block;width:100%;height:100%;overflow:visible;
+  -webkit-mask-image:radial-gradient(75% 72% at 55% 55%,#000 55%,transparent 100%);mask-image:radial-gradient(75% 72% at 55% 55%,#000 55%,transparent 100%)}
+
+.rg-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.16);stroke-width:.8;stroke-linejoin:round;transition:fill .5s ease}
+.rg-hl{fill:rgba(172,38,65,.55);stroke:rgba(255,120,150,.75);stroke-width:1.1}
+.rg-hl.is-hot,.rg-hl:hover{fill:rgba(224,54,90,.85)}
+
+.rg-line{stroke:rgba(255,255,255,.55);stroke-width:1.4;stroke-dasharray:3 4}
+.rg-core{fill:#fff;filter:drop-shadow(0 0 6px rgba(224,54,90,.95))}
+.rg-pulse{fill:var(--burg-hot);transform-box:fill-box;transform-origin:center;animation:rgPulse 2.4s ease-out infinite}
+.rg-dot:nth-of-type(2n) .rg-pulse{animation-delay:-.8s}
+.rg-dot:nth-of-type(3n) .rg-pulse{animation-delay:-1.6s}
+@keyframes rgPulse{0%{transform:scale(1);opacity:.8}100%{transform:scale(4.2);opacity:0}}
+
+.rg-label{position:absolute;white-space:nowrap;font-weight:700;font-size:clamp(11px,1.25vw,17px);line-height:1.5;
+  padding:.3em .85em;border-radius:999px;background:rgba(20,6,10,.72);border:1px solid rgba(255,255,255,.18);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;pointer-events:none}
+.rg-label--top{transform:translate(-50%,-100%)}
+.rg-label--bottom{transform:translate(-50%,0)}
+.rg-label--right{transform:translate(0,-50%)}
+.rg-label--main{background:var(--burg);border-color:var(--burg-hot);font-size:clamp(12px,1.45vw,20px);box-shadow:0 0 24px rgba(224,54,90,.55)}
+
+@media (max-width:700px){
+  .regions__stage{width:100%}
+  .rg-label--right{transform:translate(-50%,-135%)}
+  .rg-label{font-size:10px;padding:.2em .6em}
+  .rg-label--main{font-size:11px}
+  .regions__sub{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.rg-pulse{animation:none;opacity:0}}
+
+/* ---------- light ---------- */
+[data-theme="light"] .regions__sub{color:var(--muted)}
+[data-theme="light"] .regions__glow{background:radial-gradient(closest-side,rgba(197,43,74,.18),transparent 70%)}
+[data-theme="light"] .rg-land{fill:rgba(113,23,42,.06);stroke:rgba(113,23,42,.2)}
+[data-theme="light"] .rg-hl{fill:rgba(197,43,74,.6);stroke:#71172a}
+[data-theme="light"] .rg-hl.is-hot,[data-theme="light"] .rg-hl:hover{fill:#c52b4a}
+[data-theme="light"] .rg-line{stroke:rgba(113,23,42,.55)}
+[data-theme="light"] .rg-label{background:#fff;color:var(--ink-head);border-color:rgba(113,23,42,.18);box-shadow:0 6px 18px rgba(113,23,42,.12)}
+[data-theme="light"] .rg-label--main{background:#71172a;color:#fff;border-color:#71172a}

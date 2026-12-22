@@ -76,3 +76,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    (سفاري/الآيفون يرسم كل حرف لوحده فيبان خط رفيع غامق بين الحروف) */
 .display,.svc-card__title,.svc-card__num,.wcard h3,.cta__title,.footer__slogan,.footer h5,.step__txt h4,.mstep h4,.nav__drop b{
   text-shadow:.6px 0 0 currentColor,-.6px 0 0 currentColor}
+
+/* ---------- شاشة التحميل (أول زيارة في الجلسة بس) ---------- */
+.loader{display:none}
+.show-loader .loader{display:grid;place-items:center;position:fixed;inset:0;z-index:200;pointer-events:none}
+.loader__strips{position:absolute;inset:0;display:flex}
+.loader__strips span{flex:1;height:100%;background:#000;margin-inline:-1px}
+.loader__strips span:nth-child(2n){background:#0b0204}
+.loader__logo{position:relative;width:auto;height:clamp(46px,6vw,72px);filter:drop-shadow(0 0 22px rgba(224,54,90,.55))}
+[data-theme="light"] .loader__strips span{background:#f9f1ea}
+[data-theme="light"] .loader__strips span:nth-child(2n){background:#f3e6dc}
+[data-theme="light"] .loader__logo{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%)}

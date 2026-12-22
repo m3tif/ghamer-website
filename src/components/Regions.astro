@@ -1,0 +1,33 @@
+---
+/* سكشن "المناطق اللي خدمناها" — خريطة SVG + نقاط نابضة + أسماء الدول */
+import { regionsView as V, regionLands, regionPoints } from '../data/regions';
+const names = regionPoints.map((p) => p.name.replace('المملكة العربية ', '')).join('، ');
+---
+<section class="section regions" id="regions">
+  <div class="container regions__head">
+    <h2 class="display" data-split>المناطق اللي خدمناها</h2>
+    <p class="regions__sub" data-reveal>من شمال المملكة لجنوبها، ومن شرقها لغربها، لين الخليج ومصر.</p>
+  </div>
+  <div class="regions__stage">
+    <div class="regions__glow" aria-hidden="true"></div>
+    <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
+      <svg class="rg-map" viewBox={`0 0 ${V.w} ${V.h}`} aria-hidden="true">
+        {regionLands.map((l) => <path class:list={['rg-land', { 'rg-hl': l.hl }]} data-c={l.c} d={l.d} />)}
+        {regionPoints.map((p) => <line class="rg-line" data-c={p.c} data-lx={p.lx} data-ly={p.ly} x1={p.x} y1={p.y} x2={p.lx} y2={p.ly} />)}
+        {regionPoints.map((p) => (
+          <g class="rg-dot" data-c={p.c}>
+            <circle class="rg-pulse" cx={p.x} cy={p.y} r="6" />
+            <circle class="rg-core" cx={p.x} cy={p.y} r="4.5" />
+          </g>
+        ))}
+      </svg>
+      {regionPoints.map((p) => (
+        <div
+          class:list={['rg-label', `rg-label--${p.dir}`, { 'rg-label--main': p.main }]}
+          data-c={p.c}
+          style={`left:${(p.lx / V.w * 100).toFixed(2)}%;top:${(p.ly / V.h * 100).toFixed(2)}%`}
+        >{p.name}</div>
+      ))}
+    </div>
+  </div>
+</section>

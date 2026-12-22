@@ -16,6 +16,8 @@ import { initRoad } from './modules/road';
 import { initFaq } from './modules/faq';
 import { initPointer } from './modules/pointer';
 import { initTheme } from './modules/theme';
+import { initRegions } from './modules/regions';
+import { initLoader } from './modules/loader';
 
 const root = document.documentElement;
 initLinks();
@@ -32,12 +34,13 @@ function start() {
   setupMarquees();
   $$('[data-split]').forEach((h) => splitWords(h));
   root.classList.add('is-ready');
-  if (reduce) { showAll(); return; }
+  if (reduce) { root.classList.remove('show-loader'); showAll(); return; }
 
-  initIntro(initPointer);
+  initLoader(() => initIntro(initPointer));
   initReveals();
   initGrowth();
   initRoad();
+  initRegions();
   gsap.from('.footer__big', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.footer__big', start: 'top 100%' } });
 
   ScrollTrigger.sort();
