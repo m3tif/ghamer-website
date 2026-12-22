@@ -3,12 +3,13 @@ import { Image } from 'astro:assets';
 import ribbon1 from '../assets/ref/ribbon1.webp';
 import ribbon2 from '../assets/ref/ribbon2.webp';
 import { site } from '../data/site';
-interface Props { title?: string; text?: string; button?: string; id?: string }
+interface Props { title?: string; text?: string; button?: string; id?: string; /** زرار واحد بس (زي صفحات الخدمات في الفيجما) */ single?: boolean }
 const {
   title = 'مشروعك يستاهل يوصل أبعد خلنا نبدأ الرحلة سوا',
   text = 'احجز اجتماعك مع فريق غامر، نجلس معك، نفهم مشروعك، ونرسم لك أول خطوة نحو النمو',
   button = 'احجز اجتماعك',
   id = 'contact',
+  single = false,
 } = Astro.props;
 ---
 
@@ -21,7 +22,7 @@ const {
     <p class="cta__text">{text}</p>
     <div class="cta__btns">
       <a class="btn btn--glass" href={site.contact.booking} target="_blank" rel="noopener">{button}</a>
-      <a class="btn btn--white" href={site.contact.whatsapp} target="_blank" rel="noopener">تواصل عبر واتساب</a>
+      {!single && <a class="btn btn--white" href={site.contact.whatsapp} target="_blank" rel="noopener">تواصل عبر واتساب</a>}
     </div>
   </div>
 </section>

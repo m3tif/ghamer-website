@@ -2,35 +2,35 @@
    CONTACT — فورم "تواصل معنا"
    ========================================================= */
 .contact{position:relative;overflow:hidden}
-.cform{position:relative;width:min(856px,calc(100% - 2*var(--gutter)));margin:0 auto;padding:clamp(48px,7vw,96px) clamp(20px,5.3vw,52px) clamp(40px,5vw,64px);
+.cform{position:relative;width:min(1028px,calc(100% - 2*var(--gutter)));margin:0 auto;padding:clamp(48px,7vw,100px) clamp(20px,4.4vw,63px) clamp(44px,5.5vw,80px);
   border-radius:clamp(24px,3vw,36px);overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#000 0%,#000 30%,rgba(110,18,40,.85) 72%,#8d1d38 100%);
   box-shadow:0 30px 80px rgba(172,38,65,.25)}
-.cform__ribbon{position:absolute;left:-26px;top:-60px;width:clamp(110px,18vw,190px);transform:rotate(-24deg);pointer-events:none;z-index:-1;opacity:.95}
+.cform__ribbon{position:absolute;right:-30px;top:-70px;width:clamp(110px,18vw,200px);transform:scaleX(-1) rotate(-24deg);pointer-events:none;z-index:-1;opacity:.95}
 .cform__ribbon img{width:100%;height:auto}
-.cform__title{text-align:center;font-size:clamp(22px,3vw,34px);font-weight:700;line-height:1.35;margin:0}
-.cform__sub{text-align:center;color:rgba(255,255,255,.7);margin:10px 0 clamp(30px,4vw,48px);font-size:clamp(14px,1.4vw,17px)}
-.cform__form{display:grid;gap:clamp(18px,2.2vw,26px);max-width:752px;margin:0 auto}
-.cform__row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cform__title{text-align:center;font-size:clamp(22px,2.6vw,38px);font-weight:700;line-height:1.35;margin:0}
+.cform__sub{text-align:center;color:rgba(255,255,255,.7);margin:12px 0 clamp(30px,4vw,56px);font-size:clamp(14px,1.4vw,19px)}
+.cform__form{display:grid;gap:clamp(20px,2.4vw,32px);max-width:902px;margin:0 auto}
+.cform__row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .field{display:grid;gap:10px;border:0;padding:0;margin:0;min-width:0}
-.field>span,.field legend{font-size:15px;font-weight:600;padding:0;margin-bottom:10px}
+.field>span,.field legend{font-size:17px;font-weight:600;padding:0;margin-bottom:10px}
 .field legend{margin-bottom:12px}
 .field input,.field textarea{width:100%;font:inherit;font-size:16px;color:#fff;background:#0e0e10;border:1px solid rgba(255,255,255,.12);
-  border-radius:14px;padding:15px 18px;outline:none;transition:border-color .25s ease,box-shadow .25s ease;resize:vertical}
-.field textarea{background:rgba(255,255,255,.06);min-height:110px}
+  border-radius:14px;padding:clamp(15px,1.6vw,22px) 20px;outline:none;font-size:17px;transition:border-color .25s ease,box-shadow .25s ease;resize:vertical}
+.field textarea{background:rgba(255,255,255,.06);min-height:130px}
 .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.4)}
 .field input[dir="ltr"]::placeholder{text-align:right}
 .field input:focus,.field textarea:focus{border-color:var(--burg-hot);box-shadow:0 0 0 3px rgba(224,54,90,.22)}
 .field [aria-invalid="true"]{border-color:#ff6b86}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .chip{position:relative}
 .chip input{position:absolute;opacity:0;inset:0;margin:0}
-.chip span{display:block;padding:11px 22px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);
-  font-size:15px;color:rgba(255,255,255,.75);transition:all .25s ease;user-select:none}
+.chip span{display:block;text-align:center;padding:16px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.03);
+  font-size:16px;color:rgba(255,255,255,.75);transition:all .25s ease;user-select:none}
 .chip:hover span{border-color:rgba(255,255,255,.35);color:#fff}
 .chip input:checked+span{border-color:var(--burg-hot);background:rgba(172,38,65,.35);color:#fff;box-shadow:inset 0 0 0 1px var(--burg-hot)}
 .chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}
-.cform__submit{justify-content:center;width:100%;padding:16px;margin-top:8px;font-size:17px;font-weight:700;color:#fff;border-radius:999px;
+.cform__submit{justify-content:center;width:100%;height:clamp(56px,5.5vw,80px);padding:0 16px;margin-top:12px;font-size:clamp(17px,1.5vw,21px);font-weight:700;color:#fff;border-radius:999px;
   background:linear-gradient(90deg,#e0365a,#b3243f);border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(224,54,90,.35)}
 .cform__submit:hover{box-shadow:0 12px 40px rgba(224,54,90,.6)}
 .cform__error{margin:0;color:#ffb3c1;font-size:14px;text-align:center}
@@ -38,7 +38,8 @@
 
 @media (max-width:640px){
   .cform__row{grid-template-columns:1fr}
-  .chip span{padding:9px 16px;font-size:14px}
+  .chips{grid-template-columns:1fr 1fr}
+  .chip span{padding:12px 8px;font-size:14px}
 }
 
 /* ---------- light ---------- */
