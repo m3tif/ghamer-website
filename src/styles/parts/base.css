@@ -87,3 +87,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 [data-theme="light"] .loader__strips span{background:#f9f1ea}
 [data-theme="light"] .loader__strips span:nth-child(2n){background:#f3e6dc}
 [data-theme="light"] .loader__logo{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%)}
+
+/* ---------- مؤشر الماوس: السهم الأحمر بتاع "شريك نمو" ----------
+   عادي = صغير، وعلى أي حاجة بتتداس = بيكبر. (CSS بس — مفيش JS) */
+@media (pointer:fine){
+  html{--cur:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2224%22 viewBox=%22-4 -4 114 107%22%3E%3Cpath transform=%22translate%28106 0%29 scale%28-1 1%29%22 d=%22M105 5L55 0L1 42L49 50L46 97L100 55Z%22 fill=%22%23e0365a%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 2 2,auto;--cur-hot:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2234%22 viewBox=%22-4 -4 114 107%22%3E%3Cpath transform=%22translate%28106 0%29 scale%28-1 1%29%22 d=%22M105 5L55 0L1 42L49 50L46 97L100 55Z%22 fill=%22%23e0365a%22 stroke=%22%23fff%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 2 3,pointer}
+  [data-theme="light"]{--cur:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2226%22 height=%2224%22 viewBox=%22-4 -4 114 107%22%3E%3Cpath transform=%22translate%28106 0%29 scale%28-1 1%29%22 d=%22M105 5L55 0L1 42L49 50L46 97L100 55Z%22 fill=%22%23c52b4a%22 stroke=%22%233a0f19%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 2 2,auto;--cur-hot:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2234%22 viewBox=%22-4 -4 114 107%22%3E%3Cpath transform=%22translate%28106 0%29 scale%28-1 1%29%22 d=%22M105 5L55 0L1 42L49 50L46 97L100 55Z%22 fill=%22%23c52b4a%22 stroke=%22%233a0f19%22 stroke-width=%225%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 2 3,pointer}
+  html,body{cursor:var(--cur)}
+  :is(a,button,[role="button"],label,summary,select,.rg-wrap.is-pointing,.qa__q){cursor:var(--cur-hot)}
+  .svc-track,.slide{cursor:var(--cur)}
+  input,textarea{cursor:text}
+}
