@@ -3,6 +3,8 @@ import socialHero from '../assets/services/social-hero.png';
 import socialSide from '../assets/services/social-side.png';
 import brandingHero from '../assets/services/branding-hero.jpg';
 import brandingSide from '../assets/services/branding-side.jpg';
+import contentHero from '../assets/services/content-hero.jpg';
+import contentSide from '../assets/services/content-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -95,11 +97,12 @@ export const services: Service[] = [
     name: 'صناعة المحتوى الإبداعي',
     cardTitle: 'صناعة المحتوى الإبداعي',
     cardText: 'أفكار وسكريبتات ونصوص بنبرة تشبه علامتك، توقّف السكرول وتوصل رسالتك',
-    hero: { title: 'صناعة المحتوى الإبداعي', tagline: 'محتوى يشد جمهورك ويخليه يتفاعل' },
+    hero: { title: 'صناعة المحتوى الإبداعي', tagline: 'محتوى يشد جمهورك ويخليه يتفاعل', image: contentHero },
     intro: {
       title: 'أفكار توقّف',
       accent: 'السكــــرول',
       body: 'المحتوى الزين مو بس اللي يلفت النظر. هو اللي يوصّل رسالتك ويبني علاقة حقيقية بينك وبين جمهورك. في غامر نصنع محتواك من الفكرة لين النص الأخير: نصوص الإعلانات وسكريبتات الريلز والمنشورات والكاروسيل، وكلها بنبرة تشبه علامتك وتخدم أهدافك.',
+      image: contentSide,
     },
     includes: [
       'نحط استراتيجية المحتوى ونحدد توجهه',
