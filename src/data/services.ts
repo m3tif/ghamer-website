@@ -7,6 +7,8 @@ import contentHero from '../assets/services/content-hero.jpg';
 import contentSide from '../assets/services/content-side.jpg';
 import paidHero from '../assets/services/paid-ads-hero.jpg';
 import paidSide from '../assets/services/paid-ads-side.jpg';
+import webHero from '../assets/services/web-hero.jpg';
+import webSide from '../assets/services/web-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -156,11 +158,13 @@ export const services: Service[] = [
     hero: {
       title: 'تصميم وتطوير المواقع والمتاجر الإلكترونية',
       tagline: 'واجهة رقمية على قد طموح علامتك',
+      image: webHero,
     },
     intro: {
       title: 'تجربة عميلك تبدأ',
       accent: 'من موقعك',
       body: 'موقعك أو متجرك هو فرعك الرقمي، وفيه يتحول الزائر لعميل أو يطلع وما يرجع. في غامر نصمم ونطوّر مواقع ومتاجر تجمع بين الشكل الحلو وسهولة الاستخدام: تنظيم واضح وتصفح سلس وشراء بدون تعقيد، على الجوال والكمبيوتر.',
+      image: webSide,
     },
     includes: [
       'نحلل احتياجات مشروعك ونحدد متطلبات الموقع أو المتجر',
