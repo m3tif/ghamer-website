@@ -1,14 +1,13 @@
 ---
-/* سكشن "المناطق اللي خدمناها" — خريطة 3D خفيفة (CSS 3D بدون مكتبات):
-   خريطة مسطحة + طبقات متراصة للدول المميزة (بتعمل التجسيم) + دبابيس واقفة بأسماء الدول.
-   شكل كل دولة متعرّف مرة واحدة في <defs> والطبقات بتستخدمه بـ <use> (حجم الصفحة ما يكبرش).
-   الميلان والتجسيم بيتحكم فيهم JS عن طريق متغيرات CSS: --t --rx --rz */
-import { regionsView as V, regionLands, regionPoints } from '../data/regions';
-const names = regionPoints.map((p) => p.name.replace('المملكة العربية ', '')).join('، ');
-const hl = regionLands.filter((l) => l.hl);
-const LAYERS = 9; // عدد طبقات التجسيم
-const pct = (v: number, of: number) => `${(v / of * 100).toFixed(2)}%`;
-const vb = `0 0 ${V.w} ${V.h}`;
+/* سكشن "المناطق اللي خدمناها" — خريطة 3D خفيفة:
+   الخريطة المجسّمة صورة واحدة جاهزة (WebP)، والدبابيس والأسماء HTML فوقها.
+   كده الشكل 3D والصفحة خفيفة (مفيش رسم 3D وقت السكرول). */
+import { Image } from 'astro:assets';
+import mapDark from '../assets/regions-map-dark.webp';
+import mapLight from '../assets/regions-map-light.webp';
+import { mapPins } from '../data/regionsMap';
+const names = mapPins.map((p) => p.name.replace('المملكة العربية ', '')).join('، ');
+const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
 ---
 <section class="section regions" id="regions">
   <div class="container regions__head">
@@ -17,33 +16,16 @@ const vb = `0 0 ${V.w} ${V.h}`;
   </div>
   <div class="regions__stage">
     <div class="regions__glow" aria-hidden="true"></div>
-    <div class="rg-scene">
-      <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
-        <svg class="rg-map rg-base" viewBox={vb} aria-hidden="true">
-          <defs>{hl.map((l) => <path id={`rg-${l.c}`} d={l.d} />)}</defs>
-          {regionLands.filter((l) => !l.hl).map((l) => <path class="rg-land" d={l.d} />)}
-          {hl.map((l) => <use class="rg-shadow" href={`#rg-${l.c}`} />)}
-        </svg>
-        {Array.from({ length: LAYERS }, (_, i) => (
-          <svg class:list={['rg-map rg-layer', { 'rg-top': i === LAYERS - 1 }]} viewBox={vb} style={`--i:${i + 1}`} aria-hidden="true">
-            {hl.map((l) => <use class="rg-hl" data-c={l.c} href={`#rg-${l.c}`} />)}
-            {i === LAYERS - 1 && regionPoints.map((p) => (
-              <g class="rg-dot" data-c={p.c}>
-                <circle class="rg-pulse" cx={p.x} cy={p.y} r="6" />
-                <circle class="rg-core" cx={p.x} cy={p.y} r="4.5" />
-              </g>
-            ))}
-          </svg>
-        ))}
-        {regionPoints.map((p) => (
-          <div class:list={['rg-pin', { 'rg-pin--main': p.main }]} data-c={p.c} style={`left:${pct(p.x, V.w)};top:${pct(p.y, V.h)};--h:${p.h}`} aria-hidden="true">
-            <div class="rg-pin__bb">
-              <span class="rg-pin__stick"></span>
-              <span class="rg-label">{p.name}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
+      <Image class="rg-img rg-img--dark" src={mapDark} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
+      <Image class="rg-img rg-img--light" src={mapLight} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
+      {mapPins.map((p) => (
+        <div class:list={['rg-pin', { 'rg-pin--main': p.main }]} data-c={p.c} style={`left:${p.x}%;top:${p.top}%;height:${(p.y - p.top).toFixed(2)}%`} aria-hidden="true">
+          <span class="rg-pin__stick"></span>
+          <span class="rg-pin__dot"></span>
+          <span class="rg-label">{p.name}</span>
+        </div>
+      ))}
     </div>
   </div>
 </section>

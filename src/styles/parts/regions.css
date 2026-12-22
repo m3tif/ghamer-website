@@ -1,77 +1,49 @@
 /* =========================================================
-   REGIONS — "المناطق اللي خدمناها" (خريطة 3D بـ CSS)
-   المتغيرات (بيحركها regions.ts):
-   --t  : 0 = خريطة مسطحة، 1 = مايلة ومجسّمة
-   --rx : ميلان لورا (درجات)     --rz : لفّة (درجات)
-   --px/--py : ميلان إضافي مع حركة الماوس
-   --dz : سُمك كل طبقة (px)      --n : عدد الطبقات (لازم = LAYERS في Regions.astro)
+   REGIONS — "المناطق اللي خدمناها" (خريطة 3D كصورة + دبابيس HTML)
    ========================================================= */
 .regions{overflow:hidden}
 .regions__head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap}
 .regions__sub{font-size:clamp(16px,1.6vw,24px);line-height:1.4;margin:0;max-width:30ch;color:rgba(255,255,255,.75);font-weight:500}
 
 .regions__stage{position:relative;width:min(1180px,calc(100% - 2*var(--gutter)));margin:clamp(10px,2vw,30px) auto 0}
-.regions__glow{position:absolute;inset:18% 16% 8%;border-radius:50%;pointer-events:none;
-  background:radial-gradient(closest-side,rgba(172,38,65,.45),rgba(172,38,65,.12) 60%,transparent);z-index:0}
+.regions__glow{position:absolute;inset:15% 12% 20%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(172,38,65,.4),rgba(172,38,65,.1) 60%,transparent);z-index:0}
+.rg-wrap{position:relative;z-index:1;aspect-ratio:1923/1292;margin-block:-8% -12%}
+.rg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rg-img--light{display:none}
+[data-theme="light"] .rg-img--dark{display:none}
+[data-theme="light"] .rg-img--light{display:block}
 
-.rg-scene{--t:1;--rx:50;--rz:-12;--px:0;--py:0;--dz:2.2;--n:9;--hs:1;
-  position:relative;z-index:1;perspective:1700px;perspective-origin:50% 20%;margin-block:-6% -9%}
-.rg-wrap{--ax:calc(var(--rx)*var(--t) + var(--py));--az:calc(var(--rz)*var(--t) + var(--px));
-  position:relative;aspect-ratio:1000/760;transform-style:preserve-3d;
-  transform:rotateX(calc(var(--ax)*1deg)) rotateZ(calc(var(--az)*1deg))}
-.rg-map{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
-
-/* الأرض المسطحة */
-.rg-base{-webkit-mask-image:radial-gradient(70% 68% at 55% 55%,#000 55%,transparent 100%);mask-image:radial-gradient(70% 68% at 55% 55%,#000 55%,transparent 100%)}
-.rg-land{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.16);stroke-width:.8;stroke-linejoin:round}
-.rg-shadow{fill:rgba(0,0,0,.6);stroke:rgba(0,0,0,.4);stroke-width:6;stroke-linejoin:round}
-
-/* طبقات التجسيم */
-.rg-layer{transform:translateZ(calc(var(--i)*var(--dz)*var(--t)*1px));pointer-events:none}
-.rg-layer .rg-hl{fill:#5a1121;stroke:#5a1121;stroke-width:1;stroke-linejoin:round;transition:fill .45s ease,stroke .45s ease}
-.rg-layer .rg-hl.is-hot{fill:#86203a;stroke:#86203a}
-.rg-top .rg-hl{fill:#b02c48;stroke:rgba(255,150,172,.85);stroke-width:1.2;pointer-events:auto}
-.rg-top .rg-hl.is-hot,.rg-top .rg-hl:hover{fill:#e0365a}
-
-/* نقط على سطح الدولة */
-.rg-core{fill:#fff;filter:drop-shadow(0 0 6px rgba(224,54,90,.95))}
-.rg-pulse{fill:#fff;opacity:.6;transform-box:fill-box;transform-origin:center;animation:rgPulse 2.4s ease-out infinite}
-.rg-dot:nth-of-type(2n) .rg-pulse{animation-delay:-.8s}
-.rg-dot:nth-of-type(3n) .rg-pulse{animation-delay:-1.6s}
-@keyframes rgPulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(4.2);opacity:0}}
-
-/* الدبابيس: واقفة على سطح الدولة ووشها دايماً للمشاهد */
-.rg-pin{position:absolute;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(var(--n)*var(--dz)*var(--t)*1px))}
-.rg-pin__bb{position:absolute;left:0;top:0;transform-style:preserve-3d;
-  transform:rotateZ(calc(var(--az)*-1deg)) rotateX(calc(var(--ax)*-1deg))}
-.rg-pin__stick{position:absolute;left:-1px;bottom:0;width:2px;height:calc(var(--h)*var(--hs)*var(--t)*1px);border-radius:2px;
-  background:linear-gradient(to top,rgba(255,255,255,.95),rgba(255,255,255,.35))}
-.rg-label{position:absolute;left:0;bottom:calc(var(--h)*var(--hs)*var(--t)*1px + 4px);transform:translateX(-50%);
-  white-space:nowrap;font-weight:700;font-size:clamp(11px,1.2vw,16px);line-height:1.5;padding:.3em .85em;border-radius:999px;
-  background:rgba(22,6,10,.9);border:1px solid rgba(255,255,255,.2);color:#fff;
-  opacity:calc((var(--t) - .7)*3.4);transition:background .4s ease,border-color .4s ease,color .4s ease}
-.rg-pin--main .rg-label{background:var(--burg);border-color:var(--burg-hot);font-size:clamp(12px,1.4vw,19px);box-shadow:0 0 24px rgba(224,54,90,.55)}
-.rg-pin.is-hot .rg-label{background:var(--burg-hot);border-color:#ff8aa3}
+/* الدبوس: عمود من سطح الدولة لفوق + نقطة نابضة تحت + الاسم فوق */
+.rg-pin{position:absolute;width:0}
+.rg-pin__stick{position:absolute;left:-1px;top:0;bottom:0;width:2px;border-radius:2px;transform-origin:50% 100%;
+  background:linear-gradient(to top,rgba(255,255,255,.95),rgba(255,255,255,.3))}
+.rg-pin__dot{position:absolute;left:-5px;bottom:-5px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(224,54,90,.95)}
+.rg-pin__dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;animation:rgPulse 2.4s ease-out infinite}
+.rg-pin:nth-child(2n) .rg-pin__dot::after{animation-delay:-.8s}
+.rg-pin:nth-child(3n) .rg-pin__dot::after{animation-delay:-1.6s}
+@keyframes rgPulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(3.6);opacity:0}}
+.rg-label{position:absolute;left:0;bottom:calc(100% + 4px);transform:translateX(-50%);
+  white-space:nowrap;font-weight:700;font-size:clamp(10px,1.2vw,16px);line-height:1.5;padding:.3em .85em;border-radius:999px;
+  background:rgba(22,6,10,.9);border:1px solid rgba(255,255,255,.2);color:#fff;transition:background .4s ease,border-color .4s ease,color .4s ease}
+.rg-pin--main .rg-label{background:var(--burg);border-color:var(--burg-hot);font-size:clamp(11px,1.4vw,19px);box-shadow:0 0 24px rgba(224,54,90,.55)}
+.rg-pin.is-hot .rg-label{background:var(--burg-hot);border-color:#ff8aa3;color:#fff}
 
 @media (max-width:700px){
   .regions__stage{width:100%}
-  .rg-scene{--rx:44;--rz:-8;--dz:1.3;--hs:.55;margin-block:-4% -8%}
-  .rg-label{font-size:10px;padding:.2em .6em}
-  .rg-pin--main .rg-label{font-size:11px}
+  .rg-label{font-size:9.5px;padding:.2em .55em}
+  .rg-pin--main .rg-label{font-size:10.5px}
   .regions__sub{max-width:none}
+  /* قطر لازقة في الإمارات على الشاشة الصغيرة: اسمها ينزل تحت النقطة */
+  .rg-pin[data-c="qa"] .rg-pin__stick{opacity:0}
+  .rg-pin[data-c="qa"] .rg-label{bottom:auto;top:calc(100% + 9px)}
 }
-@media (prefers-reduced-motion:reduce){.rg-pulse{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.rg-pin__dot::after{animation:none;opacity:0}}
 
 /* ---------- light ---------- */
 [data-theme="light"] .regions__sub{color:var(--muted)}
-[data-theme="light"] .regions__glow{background:radial-gradient(closest-side,rgba(197,43,74,.18),transparent 70%)}
-[data-theme="light"] .rg-land{fill:rgba(113,23,42,.06);stroke:rgba(113,23,42,.2)}
-[data-theme="light"] .rg-shadow{fill:rgba(113,23,42,.22);stroke:rgba(113,23,42,.12)}
-[data-theme="light"] .rg-layer .rg-hl{fill:#8a2238;stroke:#8a2238}
-[data-theme="light"] .rg-layer .rg-hl.is-hot{fill:#a3243f;stroke:#a3243f}
-[data-theme="light"] .rg-top .rg-hl{fill:#d2506a;stroke:#71172a}
-[data-theme="light"] .rg-top .rg-hl.is-hot,[data-theme="light"] .rg-top .rg-hl:hover{fill:#c52b4a}
-[data-theme="light"] .rg-pin__stick{background:linear-gradient(to top,#71172a,rgba(113,23,42,.35))}
+[data-theme="light"] .regions__glow{background:radial-gradient(closest-side,rgba(197,43,74,.16),transparent 70%)}
+[data-theme="light"] .rg-pin__stick{background:linear-gradient(to top,#71172a,rgba(113,23,42,.3))}
 [data-theme="light"] .rg-label{background:#fff;color:var(--ink-head);border-color:rgba(113,23,42,.18);box-shadow:0 6px 18px rgba(113,23,42,.14)}
 [data-theme="light"] .rg-pin--main .rg-label{background:#71172a;color:#fff;border-color:#71172a}
 [data-theme="light"] .rg-pin.is-hot .rg-label{background:#c52b4a;color:#fff;border-color:#c52b4a}
