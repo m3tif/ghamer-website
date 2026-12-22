@@ -1,0 +1,51 @@
+---
+/* فورم التواصل — الموقع static (مفيش سيرفر)، فالإرسال بيفتح واتساب برسالة جاهزة فيها بيانات العميل.
+   لو حبيت بعدين تستقبلها على إيميل: غيّر action للفورم لخدمة زي Formspree وشيل data-wa. */
+import { Image } from 'astro:assets';
+import ribbon from '../assets/ref/ribbon1.webp';
+import { site } from '../data/site';
+const services = ['بناء الهوية', 'إدارة السوشيال ميديا', 'الإعلانات الممولة', 'المتاجر الإلكترونية', 'صناعة المحتوى', 'الإنتاج المرئي', 'السيو', 'المؤثرين'];
+const wa = site.contact.whatsapp.replace(/\?.*$/, '');
+---
+
+<section class="section contact" id="contact">
+  <div class="glow" style="left:-620px;top:0;width:900px;height:460px" aria-hidden="true"></div>
+  <div class="glow" style="right:-640px;top:30%;width:900px;height:460px" aria-hidden="true"></div>
+  <div class="cform" data-reveal>
+    <div class="cform__ribbon" aria-hidden="true"><Image src={ribbon} alt="" width={256} densities={[1, 2]} /></div>
+    <h2 class="cform__title">خل الناس تشوف قصتك مع <span class="accent">غامر</span></h2>
+    <p class="cform__sub">عندك مشروع أو فكرة؟ عطنا بياناتك ونتواصل معك خلال ٢٤ ساعة.</p>
+
+    <form class="cform__form" id="contactForm" data-wa={wa} novalidate>
+      <div class="cform__row">
+        <label class="field">
+          <span>اسمك الكريم</span>
+          <input name="name" type="text" autocomplete="name" placeholder="مثال: سارة العتيبي" required />
+        </label>
+        <label class="field">
+          <span>رقم الجوال / الواتساب</span>
+          <input name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="+966 5X XXX XXXX" required />
+        </label>
+      </div>
+      <label class="field">
+        <span>إيميلك</span>
+        <input name="email" type="email" autocomplete="email" dir="ltr" placeholder="name@company.com" />
+      </label>
+      <fieldset class="field">
+        <legend>وش الخدمة اللي تحتاجها؟</legend>
+        <div class="chips">
+          {services.map((s, i) => (
+            <label class="chip"><input type="checkbox" name="service" value={s} checked={i === 0} /><span>{s}</span></label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="field">
+        <span>نبذة بسيطة عن مشروعك</span>
+        <textarea name="message" rows="4" placeholder="علمنا باختصار عن مشروعك أو وش هدفك..."></textarea>
+      </label>
+      <p class="cform__error" role="alert" hidden></p>
+      <button class="btn cform__submit" type="submit">أرسل طلبك <span aria-hidden="true">←</span></button>
+      <p class="cform__done" role="status" hidden>تمام! فتحنا لك واتساب والرسالة جاهزة — بس اضغط إرسال ✨</p>
+    </form>
+  </div>
+</section>

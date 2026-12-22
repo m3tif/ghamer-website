@@ -2,15 +2,18 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import gmark from '../assets/ref/g-mark.webp';
-interface Props { title: string; text: string; image?: ImageMetadata; alt?: string }
+interface Props { title: string; text?: string; image?: ImageMetadata; alt?: string }
 const { title, text, image, alt = '' } = Astro.props;
+// "\n" في العنوان = سطر جديد
+const esc = (t: string) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+const titleHtml = title.split('\n').map(esc).join('<br>');
 ---
 
 <section class="phero">
   <div class="hero__top-glow" aria-hidden="true"></div>
   <div class="container phero__head">
-    <h1 class="display phero__title" data-split>{title}</h1>
-    <p class="phero__text">{text}</p>
+    <h1 class="display phero__title" data-split set:html={titleHtml} />
+    {text && <p class="phero__text">{text}</p>}
   </div>
   <div class="phero__card">
     {image ? (

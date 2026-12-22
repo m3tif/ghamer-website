@@ -64,3 +64,6 @@
 }
 @media (max-width:420px){ .icards{grid-template-columns:1fr} }
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* هيرو من غير نص جانبي (زي صفحة التواصل): العنوان ياخد العرض كله */
+.phero__head:not(:has(.phero__text)) .phero__title{grid-column:1/-1;max-width:none}

@@ -46,7 +46,7 @@ const items = [
       ))}
     </ul>
     <button class="theme-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الفاتح/الغامق"><Icon name="moon" /><Icon name="sun" /></button>
-    <a class="btn nav__cta" href={home ? '#contact' : '#contact'}>
+    <a class="btn nav__cta" href="/contact/" aria-current={current === '/contact/' ? 'page' : undefined}>
       <Icon name="phone" />
       تواصل معنا
     </a>
@@ -61,6 +61,7 @@ const items = [
       <a href="/about/" aria-current={current === '/about/' ? 'page' : undefined}>عن غامر</a>
       <a href={home ? '#works' : '/#works'}>أعمالنا</a>
       <a href="/blog/" aria-current={current === '/blog/' ? 'page' : undefined}>المدونة</a>
+      <a href="/contact/" aria-current={current === '/contact/' ? 'page' : undefined}>تواصل معنا</a>
     </nav>
     <div class="mmenu__acc" style="margin-top:-18px">
       <button class="mmenu__toggle" type="button" aria-expanded="false" aria-controls="mmSvc">خدماتنا <Icon name="chevron" /></button>

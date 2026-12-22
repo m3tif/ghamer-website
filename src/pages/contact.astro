@@ -1,0 +1,14 @@
+---
+// صفحة "تواصل معنا"
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Faq from '../components/Faq.astro';
+import hero from '../assets/contact/contact-hero.jpg';
+---
+
+<Base title="تواصل معنا" current="/contact/" description="وش طموحك لعلامتك؟ تواصل مع فريق غامر للتسويق — نرد عليك خلال 24 ساعة.">
+  <PageHero title={"وش طموحك لعلامتك؟\nخلّنا نسمعك."} image={hero} alt="فريق غامر في المكتب" />
+  <ContactForm />
+  <Faq />
+</Base>

@@ -6,9 +6,12 @@ export function initNav() {
   if (!wrap) return { setActive: () => {} };
   const pill = $('.nav__pill');
   const links = $$<HTMLAnchorElement>('.nav__links > li > a');
-  let active = links.find((l) => l.classList.contains('is-active')) || links[0];
+  // لو الصفحة مش في القائمة (زي تواصل معنا) الـ pill يختفي لحد ما الماوس ييجي على لينك
+  let active: HTMLAnchorElement | undefined = links.find((l) => l.classList.contains('is-active'));
   const move = (a?: HTMLElement) => {
-    if (!a || !pill) return;
+    if (!pill) return;
+    pill.style.opacity = a ? '' : '0';
+    if (!a) return;
     pill.style.width = a.offsetWidth + 'px';
     pill.style.transform = `translateX(${a.offsetLeft}px)`;
   };

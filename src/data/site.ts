@@ -32,5 +32,6 @@ export const site = {
     { label: 'أعمالنا', href: '/#works' },
     { label: 'رحلتنا معك', href: '/#journey' },
     { label: 'الأسئلة الشائعة', href: '#faq' },
+    { label: 'تواصل معنا', href: '/contact/' },
   ],
 };

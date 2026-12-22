@@ -17,6 +17,7 @@ import { initFaq } from './modules/faq';
 import { initPointer } from './modules/pointer';
 import { initTheme } from './modules/theme';
 import { initRegions } from './modules/regions';
+import { initContactForm } from './modules/contactForm';
 import { initLoader } from './modules/loader';
 
 const root = document.documentElement;
@@ -24,6 +25,7 @@ initLinks();
 initTheme();
 const nav = initNav();
 initFaq();
+initContactForm();
 initServices();
 initCarousel();
 
