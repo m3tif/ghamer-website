@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import socialHero from '../assets/services/social-hero.png';
 import socialSide from '../assets/services/social-side.png';
+import brandingHero from '../assets/services/branding-hero.jpg';
 
 /**
  * كل خدمة = كائن واحد هنا.
@@ -38,7 +39,7 @@ export const services: Service[] = [
     name: 'بناء الهوية التجارية',
     cardTitle: 'بناء الهوية التجارية',
     cardText: 'شعار وألوان ونبرة صوت تعكس شخصية علامتك وتثبت في ذاكرة جمهورك',
-    hero: { title: 'بناء وتطوير الهوية التجارية', tagline: 'هوية تبيّن قوة علامتك' },
+    hero: { title: 'بناء وتطوير الهوية التجارية', tagline: 'هوية تبيّن قوة علامتك', image: brandingHero },
     intro: {
       title: 'خلّ علامتك تعلق في البال',
       accent: 'من أول نظرة.',
