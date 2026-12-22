@@ -21,6 +21,7 @@ const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
   <div class="regions__stage">
     <div class="regions__glow" aria-hidden="true"></div>
     <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
+      <div class="rg-tilt">
       <Image class="rg-img rg-img--dark" src={mapDark} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
       <Image class="rg-img rg-img--light" src={mapLight} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
       {hot.map((h) => (
@@ -34,6 +35,7 @@ const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
           <span class="rg-label">{p.name}</span>
         </div>
       ))}
+      </div>
     </div>
   </div>
 </section>

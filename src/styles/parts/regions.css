@@ -8,7 +8,9 @@
 .regions__stage{position:relative;width:min(1180px,calc(100% - 2*var(--gutter)));margin:clamp(10px,2vw,30px) auto 0}
 .regions__glow{position:absolute;inset:15% 12% 20%;border-radius:50%;pointer-events:none;
   background:radial-gradient(closest-side,rgba(172,38,65,.4),rgba(172,38,65,.1) 60%,transparent);z-index:0}
-.rg-wrap{position:relative;z-index:1;aspect-ratio:1923/1292;margin-block:-8% -12%}
+.rg-wrap{position:relative;z-index:1;aspect-ratio:1923/1292;margin-block:-8% -12%;perspective:1400px}
+/* الحركة: rg-tilt بيتحرك بـ transform بس (طفو + ميلان مع الماوس) = طبقة GPU واحدة */
+.rg-tilt{position:absolute;inset:0;will-change:transform}
 .rg-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .rg-img--light{display:none}
 [data-theme="light"] .rg-img--dark{display:none}

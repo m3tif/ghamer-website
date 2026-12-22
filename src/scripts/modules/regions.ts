@@ -3,7 +3,7 @@
    - الماوس على دولة (أو على اسمها) = تنوّر هي واسمها
    - لو مفيش ماوس عليها، دولة بتنوّر بالدور كل 1.6 ثانية (بس والسكشن ظاهر)
    كل الحركة opacity/transform = خفيفة */
-import { gsap, $, $$ } from '../core';
+import { gsap, $, $$, finePointer } from '../core';
 import { hitGrid } from '../../data/regionsHit';
 
 // فك ضغط شبكة الدول (RLE) مرة واحدة
@@ -36,11 +36,29 @@ export function initRegions() {
     .from($$('.rg-pin__stick', wrap), { scaleY: 0, stagger: 0.07, duration: 0.7, ease: 'power3.out' }, '-=0.6')
     .from($$('.rg-label', wrap), { y: 10, opacity: 0, stagger: 0.07, duration: 0.6, clearProps: 'opacity,transform' }, '<0.25');
 
+  // الحركة: طفو هادي دايماً + ميلان مع الماوس — كله transform واحد على عنصر واحد (طبقة GPU) = خفيف
+  const tilt = $<HTMLElement>('.rg-tilt', wrap)!;
+  const m = { ix: 3, iy: -5, y: 0, mx: 0, my: 0 };
+  const float = gsap.timeline({ repeat: -1, yoyo: true, paused: true, defaults: { ease: 'sine.inOut', duration: 4 } })
+    .to(m, { ix: -2, iy: 5, y: -14 });
+  const tx = gsap.quickTo(m, 'my', { duration: 0.9, ease: 'power3' });
+  const ty = gsap.quickTo(m, 'mx', { duration: 0.9, ease: 'power3' });
+  const render = () => {
+    tilt.style.transform = `translate3d(0,${m.y.toFixed(2)}px,0) rotateX(${(m.ix + m.mx).toFixed(2)}deg) rotateY(${(m.iy + m.my).toFixed(2)}deg)`;
+  };
+  if (finePointer) {
+    wrap.addEventListener('pointermove', (e) => {
+      const r = wrap.getBoundingClientRect();
+      tx(((e.clientX - r.left) / r.width - 0.5) * 12);
+      ty(((e.clientY - r.top) / r.height - 0.5) * -10);
+    }, { passive: true });
+  }
+
   // الدور التلقائي
   let timer = 0, i = 0, visible = false, pointing = false;
   const cycle = () => light(codes[i++ % codes.length]);
   const run = () => { clearInterval(timer); if (visible && !pointing) timer = window.setInterval(cycle, 1600); };
-  gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; run(); } } });
+  gsap.timeline({ scrollTrigger: { trigger: wrap, start: 'top bottom', end: 'bottom top', onToggle: (s) => { visible = s.isActive; run(); if (visible) { float.play(); gsap.ticker.add(render); } else { float.pause(); gsap.ticker.remove(render); } } } });
 
   // الماوس / اللمس
   const cells = decodeGrid();
@@ -62,5 +80,5 @@ export function initRegions() {
   };
   wrap.addEventListener('pointermove', onMove, { passive: true });
   wrap.addEventListener('pointerdown', onMove, { passive: true });
-  wrap.addEventListener('pointerleave', () => { pointing = false; wrap.classList.remove('is-pointing'); light(''); run(); });
+  wrap.addEventListener('pointerleave', () => { tx(0); ty(0); pointing = false; wrap.classList.remove('is-pointing'); light(''); run(); });
 }
