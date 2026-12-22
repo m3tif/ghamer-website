@@ -9,6 +9,8 @@ import paidHero from '../assets/services/paid-ads-hero.jpg';
 import paidSide from '../assets/services/paid-ads-side.jpg';
 import webHero from '../assets/services/web-hero.jpg';
 import webSide from '../assets/services/web-side.jpg';
+import prodHero from '../assets/services/production-hero.jpg';
+import prodSide from '../assets/services/production-side.jpg';
 import seoHero from '../assets/services/seo-hero.jpg';
 import seoSide from '../assets/services/seo-side.jpg';
 
@@ -216,11 +218,12 @@ export const services: Service[] = [
     name: 'الإنتاج المرئي والتصوير التجاري',
     cardTitle: 'الإنتاج المرئي والتصوير التجاري',
     cardText: 'تصوير احترافي، ريلز، موشن جرافيك، وفيديوهات تعريفية بجودة تليق بعلامتك',
-    hero: { title: 'الإنتاج المرئي والتصوير التجاري', tagline: 'صور ومشاهد تبيّن تميّز مشروعك' },
+    hero: { title: 'الإنتاج المرئي والتصوير التجاري', tagline: 'صور ومشاهد تبيّن تميّز مشروعك', image: prodHero },
     intro: {
       title: 'خلّ منتجاتك تحكي',
       accent: 'قصتها بالصورة.',
       body: 'الصورة والفيديو يوصّلون قيمة علامتك أسرع من أي كلام، ويتركون أثر يبقى. في غامر نحوّل فكرتك لمحتوى مرئي احترافي، من الفكرة والسيناريو للتصوير والإخراج لين المونتاج والنسخة النهائية.',
+      image: prodSide,
     },
     includes: [
       'نطوّر الأفكار الإبداعية للمحتوى المرئي',
