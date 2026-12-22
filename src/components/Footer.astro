@@ -24,7 +24,7 @@ const c = site.contact;
       </div>
       <div data-reveal>
         <h5>خدماتنا</h5>
-        <ul>{menuServices.slice(0, 8).map((s) => <li><a href={serviceHref(s)}>{s.name}</a></li>)}</ul>
+        <ul>{menuServices.map((s) => <li><a href={serviceHref(s)}>{s.name}</a></li>)}</ul>
       </div>
       <div class="footer__contact" data-reveal>
         <h5>تواصل معنا</h5>
