@@ -29,7 +29,7 @@ export const site = {
     { label: 'الرئيسية', href: '/' },
     { label: 'عن غامر', href: '/about/' },
     { label: 'خدماتنا', href: '/#services' },
-    { label: 'أعمالنا', href: '/#works' },
+    { label: 'أعمالنا', href: '/works/' },
     { label: 'رحلتنا معك', href: '/#journey' },
     { label: 'الأسئلة الشائعة', href: '#faq' },
     { label: 'تواصل معنا', href: '/contact/' },

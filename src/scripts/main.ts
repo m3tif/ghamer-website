@@ -18,6 +18,7 @@ import { initPointer } from './modules/pointer';
 import { initTheme } from './modules/theme';
 import { initRegions } from './modules/regions';
 import { initContactForm } from './modules/contactForm';
+import { initWorks } from './modules/works';
 import { initLoader } from './modules/loader';
 
 const root = document.documentElement;
@@ -28,6 +29,7 @@ initFaq();
 initContactForm();
 initServices();
 initCarousel();
+initWorks();
 
 // ما ننتظر الخطوط أكثر من 500ms (هي preload أصلاً)
 Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 500))]).then(start);

@@ -87,6 +87,16 @@
 .carousel__stage{position:absolute;inset:0;transform-style:preserve-3d}
 .slide{position:absolute;left:50%;top:50%;height:86%;will-change:transform,opacity,filter;cursor:grab}
 .slide img{height:100%;width:auto;max-width:none;filter:drop-shadow(0 30px 50px rgba(0,0,0,.6))}
+.carousel__stage[hidden]{display:none}
+.works__tabs{display:flex;justify-content:center;margin-top:clamp(30px,4vw,50px)}
+/* شريحة موقع: إطار متصفح والصفحة بتتصفح جواه */
+.slide--site{aspect-ratio:400/520;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#0d0d0f;
+  box-shadow:0 30px 60px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.12)}
+.slide__bar{display:flex;gap:5px;padding:10px 12px;background:#18181b;direction:ltr;flex:none}
+.slide__bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}
+.slide__bar i:nth-child(2){background:#febc2e}.slide__bar i:nth-child(3){background:#28c840}
+.slide__view{position:relative;flex:1;overflow:hidden;display:block}
+.slide--site .slide__shot{display:block;width:100%;height:auto;max-width:none;filter:none}
 .carousel__fade{position:absolute;top:0;bottom:0;width:min(560px,36vw);z-index:5;pointer-events:none}
 .carousel__fade--l{left:0;background:linear-gradient(94deg,#000 20%,transparent 87%)}
 .carousel__fade--r{right:0;background:linear-gradient(-94deg,#000 20%,transparent 87%)}

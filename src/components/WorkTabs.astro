@@ -1,0 +1,13 @@
+---
+/* تبويبات الأعمال (التصاميم / المواقع) — نفس الشكل في الرئيسية وصفحة الأعمال.
+   الـ JS: الزرار عليه data-tab، والمؤشر الأحمر بيتحرك تحت الزرار المختار. */
+import { workTabs } from '../data/works';
+interface Props { id: string; active?: string }
+const { id, active = 'designs' } = Astro.props;
+---
+<div class="wtabs" role="tablist" aria-label="نوع الأعمال" data-tabs={id}>
+  <span class="wtabs__ind" aria-hidden="true"></span>
+  {workTabs.map((t) => (
+    <button class:list={['wtabs__btn', { 'is-active': t.id === active }]} type="button" role="tab" data-tab={t.id} aria-selected={t.id === active ? 'true' : 'false'}>{t.label}</button>
+  ))}
+</div>

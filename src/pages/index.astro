@@ -2,6 +2,8 @@
 import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import WorkTabs from '../components/WorkTabs.astro';
+import { designWorks, uiWorks } from '../data/works';
 import WhyCards from '../components/WhyCards.astro';
 import Clients from '../components/Clients.astro';
 import Reviews from '../components/Reviews.astro';
@@ -13,20 +15,15 @@ import cubes from '../assets/ref/cubes.webp';
 import gmark from '../assets/ref/g-mark.webp';
 import logo from '../assets/ref/logo.png';
 import growthBg from '../assets/ref/growth-bg.webp';
-import work1 from '../assets/ref/work1.webp';
-import work2 from '../assets/ref/work2.webp';
-import work3 from '../assets/ref/work3.webp';
 import { platforms, stats, whyHome, journey } from '../data/content';
 import { services, serviceHref } from '../data/services';
 import { roadPath } from '../data/roadPath';
 
 // صورة الهيرو: نسخ متجاوبة + preload لأسرع ظهور
 const hero = await getImage({ src: heroImg, width: 1323, format: 'webp', quality: 80 });
-const works = [
-  { src: work1, alt: 'أعمال غامر — حملة معتق' },
-  { src: work2, alt: 'أعمال غامر — حملة BearbrickAE' },
-  { src: work3, alt: 'أعمال غامر — حملة طيف' },
-];
+// أعمالنا في الرئيسية: أول 6 من كل نوع (الصور من src/data/works.ts)
+const homeDesigns = designWorks.slice(0, 6);
+const homeSites = uiWorks.slice(0, 6);
 const W = 1440, H = 1760;
 ---
 
@@ -128,20 +125,29 @@ const W = 1440, H = 1760;
       </div>
       <div class="works__intro" data-reveal>
         <p class="lead">كل مشروع له تحدياته، وكل نجاح وراه قصة مختلفة. استكشف تجاربنا مع علامات تجارية من مجالات متنوعة، وشوف كيف حوّلنا التحديات إلى فرص نمو حقيقية</p>
-        <a class="btn btn--burg" href="#contact">شاهد جميع الأعمال</a>
+        <a class="btn btn--burg" href="/works/" data-works-link>شاهد جميع الأعمال</a>
       </div>
     </div>
+    <div class="works__tabs" data-reveal><WorkTabs id="home" /></div>
     <div class="carousel" id="carousel" aria-roledescription="carousel" aria-label="نماذج من أعمالنا">
       <div class="carousel__light carousel__light--l" aria-hidden="true"></div>
       <div class="carousel__light carousel__light--r" aria-hidden="true"></div>
-      <div class="carousel__stage">
-        {works.map((w) => <div class="slide"><Image src={w.src} alt={w.alt} height={520} densities={[1, 1.75]} /></div>)}
+      <div class="carousel__stage" data-set="designs">
+        {homeDesigns.map((w) => <div class="slide"><Image src={w.src} alt={w.label} height={520} densities={[1, 1.75]} /></div>)}
+      </div>
+      <div class="carousel__stage" data-set="ui" hidden>
+        {homeSites.map((w) => (
+          <div class="slide slide--site">
+            <span class="slide__bar" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="slide__view"><Image class="slide__shot" src={w.src} alt={w.label} width={460} densities={[1, 2]} loading="lazy" /></span>
+          </div>
+        ))}
       </div>
       <div class="carousel__fade carousel__fade--l" aria-hidden="true"></div>
       <div class="carousel__fade carousel__fade--r" aria-hidden="true"></div>
     </div>
     <div class="carousel__ui">
-      <div class="dots" role="tablist">{works.map((_, i) => <button aria-label={`العمل ${i + 1}`}></button>)}</div>
+      <div class="dots" role="tablist"></div>
       <div class="arrows">
         <button class="arrow" data-dir="next" aria-label="التالي"><Icon name="next" /></button>
         <button class="arrow" data-dir="prev" aria-label="السابق"><Icon name="prev" /></button>

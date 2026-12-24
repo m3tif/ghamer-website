@@ -1,0 +1,75 @@
+---
+// صفحة "أعمالنا": تبويبين (التصاميم / المواقع والمتاجر) + معرض بحركة + عارض كبير (lightbox)
+import Base from '../layouts/Base.astro';
+import Cta from '../components/Cta.astro';
+import WorkTabs from '../components/WorkTabs.astro';
+import Icon from '../components/Icon.astro';
+import { Image, getImage } from 'astro:assets';
+import gmark from '../assets/ref/g-mark.webp';
+import { designWorks, uiWorks } from '../data/works';
+
+// نسخ كبيرة للعارض
+const big = async (src: ImageMetadata, width: number) => (await getImage({ src, width: Math.min(width, src.width), format: 'webp' })).src;
+const designs = await Promise.all(designWorks.map(async (w) => ({ ...w, full: await big(w.src, 1200) })));
+const sites = await Promise.all(uiWorks.map(async (w) => ({ ...w, full: await big(w.src, 1400) })));
+// توزيع التصاميم على 3 أعمدة (عشان كل عمود يتحرك بسرعة مختلفة مع السكرول)
+const cols = [0, 1, 2].map((c) => designs.map((d, i) => ({ ...d, i })).filter((d) => d.i % 3 === c));
+---
+
+<Base title="أعمالنا" current="/works/" description="شوف أعمال غامر: تصاميم سوشيال ميديا، ومواقع ومتاجر إلكترونية لعلامات تجارية في السعودية والخليج.">
+  <section class="whero">
+    <Image class="whero__mark" src={gmark} alt="" width={640} aria-hidden="true" />
+    <div class="whero__glow" aria-hidden="true"></div>
+    <div class="container whero__in">
+      <h1 class="display whero__title" data-split>أعمالنـــــــا</h1>
+      <p class="lead whero__lead" data-reveal>كل مشروع له تحدياته، وكل نجاح وراه قصة. هذي مختارات من شغلنا مع علامات من مجالات مختلفة.</p>
+      <div class="whero__tabs" data-reveal><WorkTabs id="works" /></div>
+      <div class="whero__count" data-reveal>
+        <span><b>{designs.length}+</b> تصميم</span>
+        <span><b>{sites.length}+</b> موقع ومتجر</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- التصاميم -->
+  <section class="wpanel" data-panel="designs" aria-label="التصاميم">
+    <div class="wgrid">
+      {cols.map((col, c) => (
+        <div class="wgrid__col" data-col={c}>
+          {col.map((d) => (
+            <button class="wpost" type="button" data-lb="designs" data-i={d.i} data-full={d.full} aria-label={`عرض: ${d.label}`}>
+              <Image src={d.src} alt={d.label} widths={[360, 540, 820]} sizes="(max-width: 700px) 50vw, 30vw" loading="lazy" decoding="async" />
+              <span class="wpost__cap"><span>{d.label}</span><i aria-hidden="true">＋</i></span>
+            </button>
+          ))}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- المواقع والمتاجر -->
+  <section class="wpanel" data-panel="ui" aria-label="المواقع والمتاجر" hidden>
+    <div class="wsites">
+      {sites.map((s, i) => (
+        <button class="wsite" type="button" data-lb="ui" data-i={i} data-full={s.full} aria-label={`عرض: ${s.label}`}>
+          <span class="wsite__bar" aria-hidden="true"><i></i><i></i><i></i><em>{s.label}</em></span>
+          <span class="wsite__view"><Image class="wsite__shot" src={s.src} alt={s.label} widths={[420, 640, 900]} sizes="(max-width: 700px) 90vw, 30vw" loading="lazy" decoding="async" /></span>
+          <span class="wsite__cap">{s.label}<small>مرّر عليه عشان تتصفحه</small></span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <Cta title="عجبك شغلنا؟ خلّ مشروعك يكون الجاي" text="احجز اجتماعك مع فريق غامر، ونبدأ نرسم مع بعض شكل علامتك الجاية" />
+
+  <!-- العارض الكبير -->
+  <dialog class="lb" id="lb" aria-label="عرض العمل">
+    <div class="lb__top">
+      <span class="lb__cap"></span><span class="lb__count"></span>
+      <button class="lb__close" type="button" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="lb__stage" data-lenis-prevent><img class="lb__img" alt="" /></div>
+    <button class="lb__nav lb__nav--prev" type="button" aria-label="السابق"><Icon name="prev" /></button>
+    <button class="lb__nav lb__nav--next" type="button" aria-label="التالي"><Icon name="next" /></button>
+  </dialog>
+</Base>

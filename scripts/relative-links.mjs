@@ -10,7 +10,7 @@ for (const file of walk(root)) {
     const depth = relative(root, dirname(file)).split(sep).filter(Boolean).length;
     const up = depth ? '../'.repeat(depth) : './';
     let html = readFileSync(file, 'utf8');
-    html = html.replace(/(href|src|srcset|content)="\/(?!\/)([^"]*)"/g, (m, attr, rest) => {
+    html = html.replace(/(href|src|srcset|content|data-full)="\/(?!\/)([^"]*)"/g, (m, attr, rest) => {
       if (attr === 'content' && !rest.startsWith('build')) return m;
       let target = rest.split('#')[0];
       const hash = rest.includes('#') ? '#' + rest.split('#').slice(1).join('#') : '';
