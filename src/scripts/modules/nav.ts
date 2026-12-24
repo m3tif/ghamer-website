@@ -17,24 +17,29 @@ export function initNav() {
     pill.style.width = a.offsetWidth + 'px';
     pill.style.transform = `translateX(${x}px)`;
   };
+  /* dropdown: تحت "خدماتنا" — يفتح بالماوس أو بالضغط، ويقفل بالضغط برّه أو Esc */
+  const li = $('.has-drop');
+  const btn = li ? $<HTMLAnchorElement>('[data-drop]', li) : null;
+  // مكان الـ pill وهو "مرتاح": على "خدماتنا" طول ما قايمتها مفتوحة، وإلا على الصفحة الحالية
+  const rest = () => move(li?.classList.contains('is-open') ? btn! : active);
+
   links.forEach((a) => {
     a.addEventListener('mouseenter', () => move(a));
-    a.addEventListener('mouseleave', () => move(active));
+    a.addEventListener('mouseleave', rest);
   });
   const setActive = (a?: HTMLAnchorElement) => {
     if (!a) return;
     links.forEach((l) => l.classList.toggle('is-active', l === a));
-    active = a; move(a);
+    active = a; rest();
   };
-  requestAnimationFrame(() => move(active));
-  addEventListener('resize', () => move(active));
+  requestAnimationFrame(rest);
+  addEventListener('resize', rest);
 
-  /* dropdown: تحت "خدماتنا" — يفتح بالماوس أو بالضغط، ويقفل بالضغط برّه أو Esc */
-  const li = $('.has-drop');
-  const btn = li ? $<HTMLAnchorElement>('[data-drop]', li) : null;
   if (li && btn) {
     let t: number | undefined;
-    const set = (open: boolean) => { clearTimeout(t); li.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); };
+    const set = (open: boolean) => {
+      clearTimeout(t); li.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', String(open)); rest();
+    };
     let byHover = false; // لو فتحت بالماوس، أول ضغطة ما تقفلها
     li.addEventListener('mouseenter', () => { if (!li.classList.contains('is-open')) byHover = true; set(true); });
     li.addEventListener('mouseleave', () => { byHover = false; t = window.setTimeout(() => set(false), 180); });
@@ -74,5 +79,5 @@ export function initNav() {
     const sec = document.getElementById(l.dataset.sec!);
     if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: (s) => s.isActive && setActive(l) });
   });
-  return { setActive, move: () => move(active) };
+  return { setActive, move: rest };
 }
