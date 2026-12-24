@@ -3,7 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WorkTabs from '../components/WorkTabs.astro';
-import { designWorks, uiWorks } from '../data/works';
+import { homeDesignGroups, uiWorks } from '../data/works';
 import WhyCards from '../components/WhyCards.astro';
 import Clients from '../components/Clients.astro';
 import Reviews from '../components/Reviews.astro';
@@ -21,8 +21,8 @@ import { roadPath } from '../data/roadPath';
 
 // صورة الهيرو: نسخ متجاوبة + preload لأسرع ظهور
 const hero = await getImage({ src: heroImg, width: 1323, format: 'webp', quality: 80 });
-// أعمالنا في الرئيسية: أول 6 من كل نوع (الصور من src/data/works.ts)
-const homeDesigns = designWorks.slice(0, 6);
+// أعمالنا في الرئيسية: التصاميم = مجموعات الكروت المروّحة، والمواقع = أول 6 (src/data/works.ts)
+const homeDesigns = homeDesignGroups;
 const homeSites = uiWorks.slice(0, 6);
 const W = 1440, H = 1760;
 ---
@@ -133,7 +133,7 @@ const W = 1440, H = 1760;
       <div class="carousel__light carousel__light--l" aria-hidden="true"></div>
       <div class="carousel__light carousel__light--r" aria-hidden="true"></div>
       <div class="carousel__stage" data-set="designs">
-        {homeDesigns.map((w) => <div class="slide"><Image src={w.src} alt={w.label} height={520} densities={[1, 1.75]} /></div>)}
+        {homeDesigns.map((w) => <div class="slide"><Image src={w.src} alt={w.label} height={560} densities={[1, 1.75]} /></div>)}
       </div>
       <div class="carousel__stage" data-set="ui" hidden>
         {homeSites.map((w) => (

@@ -7,6 +7,8 @@
 import type { ImageMetadata } from 'astro';
 
 const designFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/works/designs/*.{jpg,jpeg,png,webp}', { eager: true });
+// الرئيسية (تبويب التصاميم): مجموعات كروت مروّحة جاهزة — src/assets/works/home/ (PNG شفاف)
+const homeFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/works/home/*.{png,webp}', { eager: true });
 const uiFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/works/ui/*.{jpg,jpeg,png,webp}', { eager: true });
 
 const designLabels: Record<string, string> = {
@@ -28,6 +30,7 @@ const build = (files: Record<string, { default: ImageMetadata }>, labels: Record
     });
 
 export const designWorks = build(designFiles, designLabels, 'تصميم سوشيال ميديا');
+export const homeDesignGroups = build(homeFiles, {}, 'نماذج من تصاميمنا');
 export const uiWorks = build(uiFiles, uiLabels, 'موقع / متجر إلكتروني');
 
 // التبويبات (نفس الترتيب في الرئيسية وصفحة الأعمال)
