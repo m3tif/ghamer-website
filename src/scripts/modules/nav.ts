@@ -23,9 +23,16 @@ export function initNav() {
   // مكان الـ pill وهو "مرتاح": على "خدماتنا" طول ما قايمتها مفتوحة، وإلا على الصفحة الحالية
   const rest = () => move(li?.classList.contains('is-open') ? btn! : active);
 
+  // لو قايمة الخدمات مفتوحة والماوس عدّى على لينك تاني في طريقه للقايمة، ما نحركش الـ pill
+  // إلا لو فضل عليه شوية (يعني فعلاً قاصده) — كده الـ pill ما "ينطّش" لوحده
+  let hovered: HTMLElement | null = null, hoverT: number | undefined;
   links.forEach((a) => {
-    a.addEventListener('mouseenter', () => move(a));
-    a.addEventListener('mouseleave', rest);
+    a.addEventListener('mouseenter', () => {
+      hovered = a; clearTimeout(hoverT);
+      if (li?.classList.contains('is-open') && a !== btn) hoverT = window.setTimeout(() => hovered === a && move(a), 220);
+      else move(a);
+    });
+    a.addEventListener('mouseleave', () => { hovered = null; clearTimeout(hoverT); rest(); });
   });
   const setActive = (a?: HTMLAnchorElement) => {
     if (!a) return;
