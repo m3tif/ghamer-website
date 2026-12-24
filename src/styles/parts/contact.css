@@ -6,7 +6,7 @@
   border-radius:clamp(24px,3vw,36px);overflow:hidden;isolation:isolate;
   background:linear-gradient(180deg,#000 0%,#000 30%,rgba(110,18,40,.85) 72%,#8d1d38 100%);
   box-shadow:0 30px 80px rgba(172,38,65,.25)}
-.cform__ribbon{position:absolute;right:-30px;top:-70px;width:clamp(110px,18vw,200px);transform:scaleX(-1) rotate(-24deg);pointer-events:none;z-index:-1;opacity:.95}
+.cform__ribbon{position:absolute;right:0;top:0;width:clamp(120px,17vw,240px);pointer-events:none;z-index:-1;opacity:.95}
 .cform__ribbon img{width:100%;height:auto}
 .cform__title{text-align:center;font-size:clamp(22px,2.6vw,38px);font-weight:700;line-height:1.35;margin:0}
 .cform__sub{text-align:center;color:rgba(255,255,255,.7);margin:12px 0 clamp(30px,4vw,56px);font-size:clamp(14px,1.4vw,19px)}
@@ -38,6 +38,8 @@
 
 @media (max-width:640px){
   .cform__row{grid-template-columns:1fr}
+  .cform__ribbon{width:84px}
+  .cform{padding-top:64px}
   .chips{grid-template-columns:1fr 1fr}
   .chip span{padding:12px 8px;font-size:14px}
 }

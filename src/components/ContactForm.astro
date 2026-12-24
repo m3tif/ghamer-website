@@ -2,7 +2,7 @@
 /* فورم التواصل — الموقع static (مفيش سيرفر)، فالإرسال بيفتح واتساب برسالة جاهزة فيها بيانات العميل.
    لو حبيت بعدين تستقبلها على إيميل: غيّر action للفورم لخدمة زي Formspree وشيل data-wa. */
 import { Image } from 'astro:assets';
-import ribbon from '../assets/ref/ribbon1.webp';
+import ribbon from '../assets/ref/ribbon2.webp'; // نسخة الريبون المقصوصة على مقاس الركن اللي فوق يمين
 import { site } from '../data/site';
 // أسماء مختصرة لنفس الخدمات الـ 8 (بنفس ترتيب src/data/services.ts)
 const services = ['إدارة السوشيال ميديا', 'بناء الهوية', 'صناعة المحتوى', 'الإعلانات الممولة', 'المواقع والمتاجر', 'السيو', 'الإنتاج المرئي', 'المؤثرين'];
@@ -13,7 +13,7 @@ const wa = site.contact.whatsapp.replace(/\?.*$/, '');
   <div class="glow" style="left:-620px;top:0;width:900px;height:460px" aria-hidden="true"></div>
   <div class="glow" style="right:-640px;top:30%;width:900px;height:460px" aria-hidden="true"></div>
   <div class="cform" data-reveal>
-    <div class="cform__ribbon" aria-hidden="true"><Image src={ribbon} alt="" width={256} densities={[1, 2]} /></div>
+    <div class="cform__ribbon" aria-hidden="true"><Image src={ribbon} alt="" width={240} densities={[1, 2]} /></div>
     <h2 class="cform__title">خل الناس تشوف قصتك مع <span class="accent">غامر</span></h2>
     <p class="cform__sub">عندك مشروع أو فكرة؟ عطنا بياناتك ونتواصل معك خلال ٢٤ ساعة.</p>
 
