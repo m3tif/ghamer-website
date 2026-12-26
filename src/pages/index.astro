@@ -27,15 +27,15 @@ const W = 1440, H = 1760;
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
     <div class="hero__top-glow" aria-hidden="true"></div>
-    <Image class="hero__mark" src={gmark} alt="" width={509} densities={[1, 2]} aria-hidden="true" />
+    <Image quality={90} class="hero__mark" src={gmark} alt="" width={509} densities={[1, 2]} aria-hidden="true" />
     <div class="container hero__head">
-      <div class="hero__cubes" aria-hidden="true"><Image src={cubes} alt="" width={436} densities={[1]} loading="eager" /></div>
+      <div class="hero__cubes" aria-hidden="true"><Image quality={90} src={cubes} alt="" width={436} densities={[1, 2]} loading="eager" /></div>
       <h1 class="display hero__title" data-split>غامر بعلامتــك لآفــــــــاق <span class="accent">أبعد</span></h1>
     </div>
     <div class="hero__card">
       <!-- فيديو الهيرو: شغال لوحده ومتكرر (من غير صوت). الـ JS بيختار نسخة الموبايل/الكمبيوتر ويوقفه لما يبعد عن الشاشة -->
       <video class="hero__img hero__video" muted loop playsinline preload="none" poster="/intro/poster.jpg"
-        data-src-lg="/intro/ghamer-hero-720.mp4" data-src-sm="/intro/ghamer-hero-480.mp4" aria-hidden="true"></video>
+        data-src-lg="/intro/ghamer-hero-1080.mp4" data-src-sm="/intro/ghamer-hero-720.mp4" aria-hidden="true"></video>
       <div class="hero__shade"></div>
       <div class="hero__sweep" aria-hidden="true"></div>
     </div>
@@ -44,7 +44,7 @@ const W = 1440, H = 1760;
       <div class="marquee" style="--dur:28s">
         <div class="marquee__track">
           <div class="marquee__group">
-            {[...platforms, ...platforms].map((p) => <Image src={p.logo} alt={p.name} height={92} densities={[1, 2]} />)}
+            {[...platforms, ...platforms].map((p) => <Image quality={90} src={p.logo} alt={p.name} height={92} densities={[1, 2, 3]} />)}
           </div>
         </div>
       </div>
@@ -71,7 +71,7 @@ const W = 1440, H = 1760;
   <!-- ================= GROWTH PARTNER ================= -->
   <section class="growth" id="about">
     <div class="growth__pin">
-      <div class="growth__bg" aria-hidden="true"><Image src={growthBg} alt="" widths={[720, 1080, 1454]} sizes="100vw" /></div>
+      <div class="growth__bg" aria-hidden="true"><Image quality={90} src={growthBg} alt="" widths={[720, 1080, 1454]} sizes="100vw" /></div>
       <div class="growth__center">
         <h2 class="display growth__title" data-split>شريـــــك نمو<br />مو مجرد <span class="accent">وكالة</span></h2>
         <div class="growth__icon-wrap"><div class="growth__zoom"><svg class="growth__icon" viewBox="0 0 106 99" aria-hidden="true"><path fill="#ac2641" d="M105 5L55 0L1 42L49 50L46 97L100 55Z" /></svg></div></div>
@@ -129,13 +129,13 @@ const W = 1440, H = 1760;
       <div class="carousel__light carousel__light--l" aria-hidden="true"></div>
       <div class="carousel__light carousel__light--r" aria-hidden="true"></div>
       <div class="carousel__stage" data-set="designs">
-        {homeDesigns.map((w) => <div class="slide"><Image src={w.src} alt={w.label} height={560} densities={[1, 1.75]} /></div>)}
+        {homeDesigns.map((w) => <div class="slide"><Image quality={90} src={w.src} alt={w.label} height={560} densities={[1, 2]} /></div>)}
       </div>
       <div class="carousel__stage" data-set="ui" hidden>
         {homeSites.map((w) => (
           <div class="slide slide--site">
             <span class="slide__bar" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="slide__view"><Image class="slide__shot" src={w.src} alt={w.label} width={460} densities={[1, 2]} loading="lazy" /></span>
+            <span class="slide__view"><Image quality={90} class="slide__shot" src={w.src} alt={w.label} width={460} densities={[1, 2, 3]} loading="lazy" /></span>
           </div>
         ))}
       </div>
@@ -158,7 +158,7 @@ const W = 1440, H = 1760;
       <p class="lead" data-reveal>في غامر، ما نبدأ بالتنفيذ على طول؛ نبدأ بفهم مشروعك وطموحك، ثم نرسم لك رحلة تسويقية بخطوات واضحة. من التخطيط والإبداع إلى التنفيذ وقياس النتائج، نكون معك في كل مرحلة.</p>
     </div>
     <div class="road__stage" id="roadStage">
-      <Image class="road__mark" src={gmark} alt="" width={840} aria-hidden="true" />
+      <Image quality={90} class="road__mark" src={gmark} alt="" width={840} aria-hidden="true" />
       <div class="road__spot" aria-hidden="true"></div>
       <svg class="road__svg" viewBox="0 0 876 1626" aria-hidden="true">
         <path class="road__track" d={roadPath} />

@@ -17,9 +17,9 @@ const titleHtml = title.split('\n').map(esc).join('<br>');
   </div>
   <div class="phero__card">
     {image ? (
-      <Image src={image} alt={alt} widths={[640, 960, 1345, 1800]} sizes="(max-width: 1440px) 94vw, 1345px" loading="eager" fetchpriority="high" />
+      <Image quality={90} src={image} alt={alt} widths={[640, 960, 1345, 1800]} sizes="(max-width: 1440px) 94vw, 1345px" loading="eager" fetchpriority="high" />
     ) : (
-      <div class="phero__ph" aria-hidden="true"><Image src={gmark} alt="" height={430} densities={[1, 2]} /></div>
+      <div class="phero__ph" aria-hidden="true"><Image quality={90} src={gmark} alt="" height={430} densities={[1, 2]} /></div>
     )}
     <div class="hero__shade"></div>
   </div>

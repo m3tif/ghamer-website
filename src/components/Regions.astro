@@ -22,10 +22,10 @@ const sizes = '(max-width: 700px) 100vw, min(1180px, 92vw)';
     <div class="regions__glow" aria-hidden="true"></div>
     <div class="rg-wrap" role="img" aria-label={`خريطة الدول اللي خدمناها: ${names}`}>
       <div class="rg-tilt">
-      <Image class="rg-img rg-img--dark" src={mapDark} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
-      <Image class="rg-img rg-img--light" src={mapLight} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
+      <Image quality={90} class="rg-img rg-img--dark" src={mapDark} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
+      <Image quality={90} class="rg-img rg-img--light" src={mapLight} alt="" widths={[640, 1000, 1400, 1923]} sizes={sizes} loading="lazy" decoding="async" />
       {hot.map((h) => (
-        <Image class="rg-hot" data-c={h.c} src={h.src} alt="" loading="lazy" decoding="async"
+        <Image quality={90} class="rg-hot" data-c={h.c} src={h.src} alt="" loading="lazy" decoding="async"
           style={`left:${h.pos.l}%;top:${h.pos.t}%;width:${h.pos.w}%;height:${h.pos.h}%`} />
       ))}
       {mapPins.map((p) => (

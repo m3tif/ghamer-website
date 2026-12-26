@@ -43,7 +43,7 @@ const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
   <body>
     <div class="loader" id="loader" aria-hidden="true">
       <div class="loader__strips"><span></span><span></span><span></span><span></span><span></span></div>
-      <Image class="loader__logo" src={logo} alt="" height={72} densities={[1, 2]} loading="eager" />
+      <Image quality={90} class="loader__logo" src={logo} alt="" height={72} densities={[1, 2, 3]} loading="eager" />
     </div>
     <div class="grain" aria-hidden="true"></div>
     <div class="cursor-light" aria-hidden="true"></div>

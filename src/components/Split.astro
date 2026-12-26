@@ -15,9 +15,9 @@ const { title, accent, body, image, alt = '' } = Astro.props;
     </div>
     <div class="split__media">
       {image ? (
-        <Image src={image} alt={alt} widths={[400, 600, 940]} sizes="(max-width: 900px) 90vw, 470px" />
+        <Image quality={90} src={image} alt={alt} widths={[480, 720, 1000]} sizes="(max-width: 900px) 92vw, 440px" />
       ) : (
-        <div class="split__ph" aria-hidden="true"><Image src={gmark} alt="" width={210} densities={[1, 2]} /></div>
+        <div class="split__ph" aria-hidden="true"><Image quality={90} src={gmark} alt="" width={210} densities={[1, 2]} /></div>
       )}
     </div>
   </div>

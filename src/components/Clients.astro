@@ -8,7 +8,7 @@ import { clients } from '../data/content';
   <div class="marquee marquee--rev" style="--dur:30s">
     <div class="marquee__track">
       <div class="marquee__group">
-        {clients.map((c) => <Image class:list={{ 'is-wide': c.wide }} src={c.logo} alt={c.name} height={c.wide ? 50 : 90} densities={[1, 2]} />)}
+        {clients.map((c) => <Image quality={90} class:list={{ 'is-wide': c.wide }} src={c.logo} alt={c.name} height={c.wide ? 50 : 90} densities={[1, 2, 3]} />)}
       </div>
     </div>
   </div>
