@@ -19,7 +19,7 @@ import { initTheme } from './modules/theme';
 import { initRegions } from './modules/regions';
 import { initContactForm } from './modules/contactForm';
 import { initWorks } from './modules/works';
-import { initVideoIntro } from './modules/videoIntro';
+import { initHeroVideo } from './modules/heroVideo';
 import { initLoader } from './modules/loader';
 
 const root = document.documentElement;
@@ -31,6 +31,7 @@ initContactForm();
 initServices();
 initCarousel();
 initWorks();
+initHeroVideo();
 
 // ما ننتظر الخطوط أكثر من 500ms (هي preload أصلاً)
 Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 500))]).then(start);
@@ -41,8 +42,7 @@ function start() {
   root.classList.add('is-ready');
   if (reduce) { root.classList.remove('show-loader'); showAll(); return; }
 
-  // في الرئيسية: الهيرو يدخل بعد ما فيديو الدخول يخلص (لو موجود)
-  initLoader(() => { if (!initVideoIntro(() => initIntro(initPointer))) initIntro(initPointer); });
+  initLoader(() => initIntro(initPointer));
   initReveals();
   initGrowth();
   initRoad();
