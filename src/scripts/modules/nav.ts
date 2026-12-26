@@ -80,11 +80,7 @@ export function initNav() {
   });
   document.addEventListener('menu:close', () => setOpen(false));
 
-  /* scroll state + active section on home */
+  /* شكل القائمة بعد السكرول. الـ pill بيفضل على الصفحة اللي إنت فيها (مش بيتنقل مع السكاشن) */
   ScrollTrigger.create({ start: 60, end: 'max', onToggle: (s) => wrap.classList.toggle('is-scrolled', s.isActive) });
-  links.filter((l) => l.dataset.sec).forEach((l) => {
-    const sec = document.getElementById(l.dataset.sec!);
-    if (sec) ScrollTrigger.create({ trigger: sec, start: 'top 45%', end: 'bottom 45%', onToggle: (s) => s.isActive && setActive(l) });
-  });
   return { setActive, move: rest };
 }

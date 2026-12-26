@@ -8,9 +8,9 @@ import { menuServices, serviceHref } from '../data/services';
 const { current = '/' } = Astro.props as { current?: string };
 const home = current === '/';
 const items = [
-  { label: 'الرئيسية', href: home ? '#top' : '/', sec: 'hero', active: home },
+  { label: 'الرئيسية', href: home ? '#top' : '/', active: home },
   { label: 'عن غامر', href: '/about/', active: current === '/about/' },
-  { label: 'خدماتنا', href: home ? '#services' : '/#services', sec: 'services', drop: true, active: current.startsWith('/services/') },
+  { label: 'خدماتنا', href: home ? '#services' : '/#services', drop: true, active: current.startsWith('/services/') },
   { label: 'أعمالنا', href: '/works/', active: current === '/works/' },
   { label: 'المدونة', href: '/blog/', active: current === '/blog/' },
 ];
@@ -26,7 +26,7 @@ const items = [
       <span class="nav__pill" aria-hidden="true"></span>
       {items.map((i) => (
         <li class:list={{ 'has-drop': i.drop }}>
-          <a href={i.href} class:list={{ 'is-active': i.active }} data-sec={home ? i.sec : undefined} data-drop={i.drop ? '' : undefined} aria-haspopup={i.drop ? 'true' : undefined} aria-expanded={i.drop ? 'false' : undefined} aria-current={i.active ? 'page' : undefined}>
+          <a href={i.href} class:list={{ 'is-active': i.active }} data-drop={i.drop ? '' : undefined} aria-haspopup={i.drop ? 'true' : undefined} aria-expanded={i.drop ? 'false' : undefined} aria-current={i.active ? 'page' : undefined}>
             {i.label}{i.drop && <Icon name="chevron" />}
           </a>
           {i.drop && (
