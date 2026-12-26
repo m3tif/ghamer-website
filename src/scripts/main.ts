@@ -19,6 +19,7 @@ import { initTheme } from './modules/theme';
 import { initRegions } from './modules/regions';
 import { initContactForm } from './modules/contactForm';
 import { initWorks } from './modules/works';
+import { initVideoIntro } from './modules/videoIntro';
 import { initLoader } from './modules/loader';
 
 const root = document.documentElement;
@@ -40,7 +41,8 @@ function start() {
   root.classList.add('is-ready');
   if (reduce) { root.classList.remove('show-loader'); showAll(); return; }
 
-  initLoader(() => initIntro(initPointer));
+  // في الرئيسية: الهيرو يدخل بعد ما فيديو الدخول يخلص (لو موجود)
+  initLoader(() => { if (!initVideoIntro(() => initIntro(initPointer))) initIntro(initPointer); });
   initReveals();
   initGrowth();
   initRoad();

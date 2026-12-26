@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import WorkTabs from '../components/WorkTabs.astro';
+import VideoIntro from '../components/VideoIntro.astro';
 import { homeDesignGroups, uiWorks } from '../data/works';
 import WhyCards from '../components/WhyCards.astro';
 import Clients from '../components/Clients.astro';
@@ -27,8 +28,9 @@ const homeSites = uiWorks.slice(0, 6);
 const W = 1440, H = 1760;
 ---
 
-<Base current="/" preload={hero.src}>
+<Base current="/" preload="/intro/poster.jpg">
   <!-- ================= HERO ================= -->
+  <VideoIntro />
   <section class="hero" id="hero">
     <div class="hero__top-glow" aria-hidden="true"></div>
     <Image class="hero__mark" src={gmark} alt="" width={509} densities={[1, 2]} aria-hidden="true" />
