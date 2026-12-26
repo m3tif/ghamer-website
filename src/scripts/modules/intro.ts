@@ -13,7 +13,6 @@ export function initIntro(onDone: () => void) {
       .from('.hero__cubes', { x: -160, y: 50, rotation: -30, scale: 0.7, opacity: 0, duration: 1.2 }, '<')
       .fromTo('.hero__card', { clipPath: 'inset(40% 38% 40% 38% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut' }, '-=1')
       .from('.hero__img', { scale: 1.25, duration: 1.6 }, '<0.15')
-      .from('.hero__text', { y: 18, opacity: 0, duration: 0.8 }, '-=0.8')
       .to('.hero__sweep', { xPercent: 120, duration: 1.2, ease: 'power2.inOut' }, '-=0.8')
       .add(() => { gsap.set('.hero__card', { clearProps: 'clipPath' }); floatCubes(); });
     gsap.to('.hero__img', { yPercent: 7, ease: 'none', scrollTrigger: { trigger: '.hero__card', start: 'top 20%', end: 'bottom top', scrub: true } });
