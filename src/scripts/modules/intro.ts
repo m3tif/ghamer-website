@@ -13,7 +13,6 @@ export function initIntro(onDone: () => void) {
       .from('.hero__cubes', { x: -160, y: 50, rotation: -30, scale: 0.7, opacity: 0, duration: 1.2 }, '<')
       .fromTo('.hero__card', { clipPath: 'inset(40% 38% 40% 38% round 80px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', duration: 1.1, ease: 'expo.inOut' }, '-=1')
       .from('.hero__img', { scale: 1.25, duration: 1.6 }, '<0.15')
-      .from('.hero__logo-wrap', { opacity: 0, scale: 0.88, duration: 0.9 }, '-=1.1')
       .from('.hero__text', { y: 18, opacity: 0, duration: 0.8 }, '-=0.8')
       .to('.hero__sweep', { xPercent: 120, duration: 1.2, ease: 'power2.inOut' }, '-=0.8')
       .add(() => { gsap.set('.hero__card', { clearProps: 'clipPath' }); floatCubes(); });
@@ -36,10 +35,8 @@ function floatCubes() {
   if (!finePointer) return;
   const cx = gsap.quickTo('.hero__cubes', 'x', { duration: 1.2, ease: 'power3' });
   const cy = gsap.quickTo('.hero__cubes', 'y', { duration: 1.2, ease: 'power3' });
-  const lx = gsap.quickTo('.hero__logo-wrap', 'x', { duration: 1.4, ease: 'power3' });
-  const ly = gsap.quickTo('.hero__logo-wrap', 'y', { duration: 1.4, ease: 'power3' });
   addEventListener('pointermove', (e) => {
     const nx = e.clientX / innerWidth - 0.5, ny = e.clientY / innerHeight - 0.5;
-    cx(nx * 40); cy(ny * 30); lx(nx * -14); ly(ny * -10);
+    cx(nx * 40); cy(ny * 30);
   }, { passive: true });
 }
