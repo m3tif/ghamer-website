@@ -1,12 +1,14 @@
-/* مشغّل فيديو خفيف للموبايل: بيفك H.264 بكارت الشاشة (WebCodecs) ويرسم على canvas.
-   ليه؟ الآيفون في توفير البطارية بيمنع <video> يشتغل لوحده، وده مش ممنوع، وبيبدأ أول ما أول جزء يحمّل.
+/* مشغّل فيديو خفيف للموبايل — بيشتغل في Worker (مسار لوحده) عشان ما ياخدش من سلاسة حركة الصفحة.
+   بيفك H.264 بكارت الشاشة (WebCodecs) ويرسم على canvas. بيتنادى من heroVideo.ts
+   ليه مش <video>؟ الآيفون في توفير البطارية بيمنعه يشتغل لوحده.
    الملف بيتعمل بـ scripts/pack-hero.py */
 interface Head { w: number; h: number; fps: number; codec: string; desc: string; sizes: number[]; keys: number[] }
 const AHEAD = 5; // فريمات مجهزة مقدماً
 
-export const canPlayFrames = () => 'VideoDecoder' in window && 'EncodedVideoChunk' in window && !!window.ReadableStream;
+const raf_ = (f: (t: number) => void) => ('requestAnimationFrame' in self ? requestAnimationFrame(f) : (setTimeout(() => f(performance.now()), 16) as unknown as number));
+const caf_ = (id: number) => ('cancelAnimationFrame' in self ? cancelAnimationFrame(id) : clearTimeout(id));
 
-export async function createFramePlayer(canvas: HTMLCanvasElement, url: string) {
+async function createFramePlayer(canvas: OffscreenCanvas, url: string) {
   const res = await fetch(url);
   if (!res.ok || !res.body) throw new Error('hero fetch');
   const reader = res.body.getReader();
@@ -35,7 +37,7 @@ export async function createFramePlayer(canvas: HTMLCanvasElement, url: string) 
   const chunks: Uint8Array[] = [];
   const frames: VideoFrame[] = [];
   const step = 1e6 / head.fps;
-  const ctx = canvas.getContext('2d', { alpha: false })!;
+  const ctx = canvas.getContext('2d', { alpha: false }) as OffscreenCanvasRenderingContext2D;
   canvas.width = head.w; canvas.height = head.h;
 
   let decoder: VideoDecoder;
@@ -74,7 +76,7 @@ export async function createFramePlayer(canvas: HTMLCanvasElement, url: string) 
   }
   const tick = (now: number) => {
     if (!running) return;
-    raf = requestAnimationFrame(tick);
+    raf = raf_(tick);
     const dt = Math.min(now - last, 100); last = now;
     pos += (dt / 1000) * head.fps;
     const want = Math.floor(pos + 0.25); // هامش عشان ما يحصلش تكرار/نط فريم مع شاشات 30 و60
@@ -104,10 +106,25 @@ export async function createFramePlayer(canvas: HTMLCanvasElement, url: string) 
       if (running) return;
       running = true; last = performance.now();
       if (decoder.state === 'closed') reopen();
-      raf = requestAnimationFrame(tick);
+      raf = raf_(tick);
     },
-    pause() { running = false; cancelAnimationFrame(raf); },
-    destroy() { running = false; cancelAnimationFrame(raf); reader.cancel().catch(() => {}); frames.splice(0).forEach((f) => f.close()); if (decoder.state !== 'closed') decoder.close(); },
-    get frame() { return drawn; },
+    pause() { running = false; caf_(raf); },
+    destroy() { running = false; caf_(raf); reader.cancel().catch(() => {}); frames.splice(0).forEach((f) => f.close()); if (decoder.state !== 'closed') decoder.close(); },
   };
 }
+
+let player: Awaited<ReturnType<typeof createFramePlayer>> | undefined;
+let want = false;
+self.onmessage = async ({ data }: MessageEvent) => {
+  if (data.canvas) {
+    try {
+      player = await createFramePlayer(data.canvas, data.url);
+      if (want) player.play();
+      await player.first;
+      self.postMessage('first');
+    } catch { self.postMessage('fail'); }
+    return;
+  }
+  want = data.play;
+  want ? player?.play() : player?.pause();
+};

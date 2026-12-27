@@ -1,10 +1,11 @@
 /* فيديو الهيرو في الرئيسية: يشتغل لوحده ويتعاد، نسخة أصغر للموبايل، ويقف لما يبعد عن الشاشة.
    1) حركة فتح الإطار تتم على صورة ثابتة (أول لقطة في الفيديو)، وبعدها الفيديو يكمّل منها.
    2) الآيفون في وضع توفير البطارية بيمنع أي فيديو يشتغل لوحده، فنشغّل مكانه نسخة WebP متحركة من نفس الفيديو (الصور المتحركة مش ممنوعة).
-      (ده للأجهزة القديمة بس — الموبايلات الحديثة بتشتغل بـ framePlayer.ts: أخف وأنعم ومش محتاج إذن تشغيل)
+      (ده للأجهزة القديمة بس — الموبايلات الحديثة بتشتغل بـ framePlayer.worker.ts: أخف وأنعم ومش محتاج إذن تشغيل)
    3) لو "تقليل الحركة" مفعّل تفضل الصورة الثابتة، ويشتغل لو الزائر ضغط على الفيديو. */
 import { $, reduce } from '../core';
-import { canPlayFrames, createFramePlayer } from './framePlayer';
+
+const canPlayFrames = () => 'VideoDecoder' in window && 'OffscreenCanvas' in window && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
 
 // حركة فتح الإطار بدأت (intro.ts)
 let heroOpen = false;
@@ -25,10 +26,18 @@ async function initCanvas(canvas: HTMLCanvasElement) {
   let visible = true;
   let sync = () => {};
   onHero(() => sync());
-  const player = await createFramePlayer(canvas, canvas.dataset.src!);
-  sync = () => { if (heroOpen && visible && !document.hidden) player.play(); else player.pause(); };
-  const slow = new Promise<never>((_, no) => setTimeout(() => no(new Error('timeout')), 12000));
-  try { await Promise.race([player.first, slow]); } catch (e) { player.destroy(); throw e; }
+  const worker = new Worker(new URL('./framePlayer.worker.ts', import.meta.url), { type: 'module' });
+  sync = () => worker.postMessage({ play: heroOpen && visible && !document.hidden });
+  try {
+    await new Promise<void>((ok, no) => {
+      worker.onmessage = (e) => (e.data === 'first' ? ok() : no(new Error(e.data)));
+      worker.onerror = no;
+      setTimeout(() => no(new Error('timeout')), 12000);
+      const off = canvas.transferControlToOffscreen();
+      worker.postMessage({ canvas: off, url: new URL(canvas.dataset.src!, location.href).href }, [off]);
+      sync();
+    });
+  } catch (e) { worker.terminate(); sync = () => {}; throw e; }
   canvas.classList.add('is-on');
   $('.hero__still')?.classList.add('is-cut');
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(canvas.parentElement!);
