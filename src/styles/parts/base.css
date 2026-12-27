@@ -88,7 +88,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .loader__logo{position:relative;width:auto;height:clamp(46px,6vw,72px);filter:drop-shadow(0 0 22px rgba(224,54,90,.55))}
 [data-theme="light"] .loader__strips span{background:#f9f1ea}
 [data-theme="light"] .loader__strips span:nth-child(2n){background:#f3e6dc}
-[data-theme="light"] .loader__logo{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%)}
+[data-theme="light"] .loader__logo{filter:url(#tint-maroon)}
 
 /* ---------- مؤشر الماوس: السهم الأحمر بتاع "شريك نمو" ----------
    عادي = صغير، وعلى أي حاجة بتتداس = بيكبر. (CSS بس — مفيش JS) */

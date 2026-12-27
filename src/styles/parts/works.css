@@ -102,7 +102,7 @@
 [data-theme="light"] .wtabs__btn{color:var(--muted)}
 [data-theme="light"] .wtabs__btn.is-active{color:#fff}
 [data-theme="light"] .whero__glow{background:radial-gradient(closest-side,rgba(197,43,74,.18),transparent)}
-[data-theme="light"] .whero__mark{opacity:.05;filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg)}
+[data-theme="light"] .whero__mark{opacity:.05;filter:url(#tint-maroon)}
 [data-theme="light"] .wpost{box-shadow:0 20px 50px rgba(113,23,42,.16)}
 [data-theme="light"] .wsite{background:#fff;box-shadow:0 24px 60px rgba(113,23,42,.14),0 0 0 1px rgba(113,23,42,.1)}
 [data-theme="light"] .wsite__bar{background:#f3e9e3;border-color:rgba(113,23,42,.08)}

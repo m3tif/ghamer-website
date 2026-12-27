@@ -8,8 +8,8 @@ import { site } from '../data/site';
 import palestine from '../assets/fonts/palestine.woff2?url';
 import cairo500 from '../assets/fonts/cairo-arabic-500-normal.woff2?url';
 
-interface Props { title?: string; description?: string; current?: string; preload?: string }
-const { title, description = site.description, current = '/', preload } = Astro.props;
+interface Props { title?: string; description?: string; current?: string; preload?: string; jsonLd?: object[] }
+const { title, description = site.description, current = '/', preload, jsonLd = [] } = Astro.props;
 const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
 const path = Astro.url.pathname.replace(/index\.html$/, '');
 const is404 = path.includes('404');
@@ -57,6 +57,7 @@ const orgLd = {
       <meta property="og:url" content={canonical} />
     </>}
     {!is404 && current === '/' && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -84,6 +85,7 @@ const orgLd = {
     <div class="cursor-light" aria-hidden="true"></div>
     <Nav current={current} />
     <main id="top">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint-maroon" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.443  0 0 0 0 0.090  0 0 0 0 0.165  0 0 0 1 0" /></filter></svg>
       <slot />
     </main>
     <Footer />

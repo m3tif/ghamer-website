@@ -13,9 +13,24 @@ export function getStaticPaths() {
 }
 const { service } = Astro.props as { service: Service };
 const { hero, intro, includes = [], cta } = service;
+import { site } from '../../data/site';
+const clean = (t = '') => t.replace(/\s+/g, ' ').replace(/ـ+/g, '').trim();
+const cut = (t: string, n = 158) => (t.length <= n ? t : t.slice(0, t.lastIndexOf(' ', n)) + '…');
+const seoDesc = cut(clean(`${hero!.title} في السعودية مع شركة غامر للتسويق. ${hero!.tagline}. ${intro?.body ?? ''}`));
+const pageUrl = new URL(`/services/${service.slug}/`, site.url).href;
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Service', name: hero!.title, serviceType: service.name, description: seoDesc, url: pageUrl,
+    provider: { '@type': 'MarketingAgency', name: 'غامر للتسويق', url: site.url },
+    areaServed: { '@type': 'Country', name: 'السعودية' },
+    ...(includes.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: hero!.title, itemListElement: includes.map((i) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: clean(i) } })) } } : {}) },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: site.url + '/' },
+    { '@type': 'ListItem', position: 2, name: 'خدماتنا', item: site.url + '/#services' },
+    { '@type': 'ListItem', position: 3, name: hero!.title, item: pageUrl } ] },
+];
 ---
 
-<Base title={service.name} current={`/services/${service.slug}/`} description={`${hero!.title} — ${hero!.tagline}`}>
+<Base title={service.name} current={`/services/${service.slug}/`} description={seoDesc} jsonLd={ld}>
   <PageHero title={hero!.title} text={hero!.tagline} image={hero!.image} alt={hero!.title} />
   {intro && <Split {...intro} alt={service.name} />}
 

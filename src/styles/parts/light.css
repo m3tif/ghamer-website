@@ -27,9 +27,9 @@
 /* اللوجوهات البيضاء تصير عنابي على الخلفية الفاتحة */
 [data-theme="light"] .nav__logo img,
 [data-theme="light"] .platforms .marquee__group img,
-[data-theme="light"] .clients .marquee__group img{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%)}
+[data-theme="light"] .clients .marquee__group img{filter:url(#tint-maroon)}
 [data-theme="light"] .platforms .marquee__group img,[data-theme="light"] .clients .marquee__group img{opacity:.7}
-[data-theme="light"] .platforms .marquee__group img:hover{filter:brightness(0) saturate(100%) invert(13%) sepia(48%) saturate(3600%) hue-rotate(332deg) brightness(88%) drop-shadow(0 0 12px rgba(172,38,65,.35))}
+[data-theme="light"] .platforms .marquee__group img:hover{filter:url(#tint-maroon) drop-shadow(0 0 12px rgba(172,38,65,.35))}
 
 /* buttons */
 [data-theme="light"] .btn--white{background:var(--maroon-deep);color:#fff;border-color:var(--maroon-deep)}
