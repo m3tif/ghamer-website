@@ -55,6 +55,8 @@
 /* الصورة فوق الفيديو أثناء حركة الفتح، وتختفي أول ما الفيديو يشتغل (heroVideo.ts) */
 .hero__still{transition:opacity .35s ease}
 .hero__still.is-off{opacity:0}
+.hero__canvas{display:none}
+.hero__canvas.is-on{display:block}
 .hero__still.is-cut{visibility:hidden}
 .hero__loop:not([src]){display:none}
 @media (max-width:800px){
@@ -65,3 +67,5 @@
 
 /* نفس الصورة خلفية للإطار عشان ما يبانش فاضي لحظة تبديل النسخة المتحركة */
 .hero__card{background-size:cover;background-position:60% 50%}
+
+@media (max-width:800px){.hero__sweep{mix-blend-mode:normal}}

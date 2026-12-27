@@ -105,4 +105,4 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 body{-webkit-user-select:none;user-select:none}
 input,textarea,a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"] *,a[href^="mailto:"] *{-webkit-user-select:text;user-select:text}
 img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
-.hero__video,.hero__still,.hero__loop{pointer-events:none}
+.hero__video,.hero__canvas,.hero__still,.hero__loop{pointer-events:none}
