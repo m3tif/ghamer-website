@@ -1,0 +1,39 @@
+---
+/* سكشن "كم تقدر تغامر؟" (آخر الرئيسية): إعلان حقيقي يتغيّر كل ما الزائر يسحب السهم.
+   المنطق في src/scripts/modules/dare.ts — الصور (48 لقطة) في public/dare/ */
+import { site } from '../data/site';
+const levels = ['عادي', 'جريء', 'مبدع', 'غامر'];
+---
+<section class="section dare" id="contact" aria-labelledby="dare-title">
+  <div class="container dare__head">
+    <h2 class="display" id="dare-title" data-split>كم تقدر <span class="accent">تغامر؟</span></h2>
+    <p class="lead">نفس المنتج ونفس الإعلان. اسحب السهم، وشوف وش يصير لما تزيد المغامرة</p>
+  </div>
+  <div class="dare__card" data-dare>
+    <div class="dare__clip" aria-hidden="true">
+      <div class="dare__bg"></div>
+      <div class="dare__ad dare__ad--0"><span>حذاء مريح للمشي. متوفّر الآن.</span></div>
+      <div class="dare__ad dare__ad--1"><span>خفيف لدرجة</span> <span>تنسى إنك لابسه</span></div>
+      <div class="dare__ad dare__ad--2"><span>الطريق</span> <span>يعرفك</span></div>
+      <div class="dare__ad dare__ad--3"><span>لا تمشي</span> <span class="dare__lg">غامــــــر</span><span class="dare__sm">غامــر</span></div>
+    </div>
+    <div class="dare__shoe" aria-hidden="true">
+      <img src="/dare/d/00.webp" alt="" width="960" height="720" loading="lazy" decoding="async" />
+      <canvas width="960" height="720"></canvas>
+    </div>
+    <div class="dare__bar">
+      <div class="dare__track">
+        <div class="dare__line" aria-hidden="true"><i></i></div>
+        {levels.map((l, i) => <button type="button" class="dare__lv" data-lv={i} tabindex="-1" style={`--i:${i}`}>{l}</button>)}
+        <button type="button" class="dare__knob" role="slider" aria-label="مستوى المغامرة" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="عادي">
+          <svg viewBox="-8 -8 122 113" aria-hidden="true"><path d="M105 5L55 0L1 42L49 50L46 97L100 55Z" transform="translate(106 0) scale(-1 1)" /></svg>
+        </button>
+      </div>
+      <div class="dare__btns">
+        <a class="btn btn--dark" href={site.contact.booking} target="_blank" rel="noopener">احجز اجتماعك</a>
+        <a class="btn btn--white" href={site.contact.whatsapp} target="_blank" rel="noopener">تواصل عبر واتساب</a>
+      </div>
+    </div>
+    <a class="dare__credit" href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe" target="_blank" rel="noopener">مجسّم الحذاء: Shopify، برخصة CC BY 4.0 (معدّل)</a>
+  </div>
+</section>

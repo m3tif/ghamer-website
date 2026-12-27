@@ -67,6 +67,8 @@ const orgLd = {
     <link rel="preload" href={cairo500} as="font" type="font/woff2" crossorigin />
     {preload && <link rel="preload" href={preload} as="image" fetchpriority="high" />}
     <script is:inline>
+      // الروابط القديمة /index.html تبان نظيفة
+      if (/\/index\.html$/.test(location.pathname) && location.protocol !== 'file:') history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
       // الثيم المحفوظ يتطبق قبل ما الصفحة تترسم (بدون وميض)
       try { var t = localStorage.getItem('ghamer-theme'); if (t === 'light') { document.documentElement.dataset.theme = 'light'; document.querySelector('meta[name=theme-color]').content = '#f9f1ea'; } } catch (e) {}
       // يخفي العناصر اللي لها أنيميشن دخول لين يجهز السكربت (ومهلة احتياطية 3 ثواني)

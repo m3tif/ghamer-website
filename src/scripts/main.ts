@@ -20,6 +20,7 @@ import { initRegions } from './modules/regions';
 import { initContactForm } from './modules/contactForm';
 import { initWorks } from './modules/works';
 import { initHeroVideo } from './modules/heroVideo';
+import { initDare } from './modules/dare';
 import { initProtect } from './modules/protect';
 import { initLoader } from './modules/loader';
 
@@ -34,6 +35,7 @@ initCarousel();
 initWorks();
 initHeroVideo();
 initProtect();
+initDare();
 
 // ما ننتظر الخطوط أكثر من 500ms (هي preload أصلاً)
 Promise.race([document.fonts?.ready ?? Promise.resolve(), new Promise((r) => setTimeout(r, 500))]).then(start);

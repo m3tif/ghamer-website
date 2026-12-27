@@ -1,0 +1,57 @@
+/* ---------- كم تقدر تغامر؟ (Dare.astro) ---------- */
+.dare{overflow-x:clip}
+.dare__head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px 40px;flex-wrap:wrap}
+.dare__head .lead{max-width:22em;font-size:clamp(17px,1.7vw,24px);line-height:1.5}
+.dare__card{--ink:#33191f;--p:0;position:relative;width:min(1284px,calc(100% - 2*clamp(12px,5.8vw,84px)));height:clamp(470px,84svh,680px);margin:clamp(24px,3vw,44px) auto 0;color:var(--ink);user-select:none;-webkit-user-select:none}
+.dare__clip{position:absolute;inset:0;border-radius:clamp(30px,4.900vw,71px);overflow:hidden;background:#d6d3cf;isolation:isolate;container-type:size}
+.dare__bg{position:absolute;inset:0;background:radial-gradient(75% 90% at 50% 46%,var(--c1,#e9e7e4),var(--c2,#c4c0bb))}
+.dare__ad{position:absolute;inset-inline:0;top:9cqh;text-align:center;color:#fff;visibility:hidden;white-space:nowrap}
+.dare__ad span{display:inline-block;will-change:transform}
+.dare__ad--0{top:13cqh;font-size:clamp(17px,2cqw,26px);font-weight:500;color:#5a5450}
+.dare__ad--1{font-size:min(6.600cqw,13cqh);font-weight:800;line-height:1.35}
+.dare__ad--2{font-family:"Palestine","Cairo",serif;font-size:min(15cqw,29cqh);line-height:1.1}
+.dare__ad--3{font-family:"Palestine","Cairo",serif;font-size:min(27cqw,47cqh);line-height:1;top:7cqh}
+.dare__ad--3 span:first-child{display:block;font-size:.27em;line-height:1.2}
+.dare .dare__sm{display:none}
+.dare__ad--2 span+span{margin-inline-start:.12em}
+.dare__ad--2,.dare__ad--3{text-shadow:.6px 0 0 currentColor,-.6px 0 0 currentColor}
+.dare__shoe{position:absolute;left:50%;bottom:40px;height:98%;aspect-ratio:4/3;pointer-events:none;will-change:transform;z-index:2;transform:translateX(-50%)}
+.dare__shoe img,.dare__shoe canvas{position:absolute;inset:0;width:100%;height:100%;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.dare__shoe.is-live img{visibility:hidden}
+.dare__bar{position:absolute;inset-inline:clamp(20px,3.6vw,52px);bottom:clamp(20px,2.4vw,32px);z-index:3;display:flex;align-items:center;gap:clamp(20px,3vw,44px)}
+.dare__track{position:relative;flex:1;height:78px;touch-action:pan-y;cursor:grab;--pad:30px}
+.dare__track.is-drag{cursor:grabbing}
+.dare__line{position:absolute;inset-inline:var(--pad);top:27px;height:3px;border-radius:3px;background:color-mix(in srgb,var(--ink) 28%,transparent)}
+.dare__line i{position:absolute;inset:0;border-radius:3px;background:var(--ink);transform:scaleX(var(--p));transform-origin:100% 50%}
+.dare__lv{position:absolute;top:46px;right:calc(var(--pad) + (100% - 2*var(--pad))*var(--i)/3);transform:translateX(50%);min-height:32px;padding:0 10px;color:var(--ink);opacity:.62;font-size:clamp(14px,1.25vw,17px);transition:opacity .3s}
+.dare__lv::before{content:"";position:absolute;left:50%;top:-24px;width:11px;height:11px;margin:0 -5.500px;border-radius:50%;background:var(--ink)}
+.dare__lv.is-on{opacity:1;font-weight:700}
+.dare__knob{position:absolute;left:0;top:28px;width:60px;height:60px;margin:-30px;border-radius:50%;z-index:2;cursor:inherit;will-change:transform}
+.dare__knob svg{display:block;width:100%;overflow:visible}
+.dare__knob path{fill:#e0365a;stroke:#fff;stroke-width:6;stroke-linejoin:round;transition:fill .3s}
+.dare__card.is-hot .dare__knob path{fill:#1a0308}
+.dare__knob::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--ink);opacity:0;animation:dareping 2s ease-out infinite}
+.dare__track.is-used .dare__knob::after{animation:none}
+@keyframes dareping{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.4);opacity:0}}
+.dare__btns{display:flex;gap:10px}
+.dare__btns .btn{height:44px;border-color:transparent}
+.dare__credit{position:absolute;top:calc(100% + 10px);inset-inline-start:clamp(24px,4vw,60px);font-size:12px;color:rgba(255,255,255,.45)}
+[data-theme="light"] .dare__credit{color:var(--muted)}
+.dare__credit:hover{text-decoration:underline}
+@media (max-width:900px){
+  .dare__card{width:calc(100% - 24px);height:auto}
+  .dare__clip{position:relative;inset:auto;height:clamp(520px,150vw,640px)}
+  .dare__shoe{bottom:auto;height:auto;width:132%;top:clamp(120px,40vw,176px)}
+  .dare__shoe img,.dare__shoe canvas{-webkit-mask-image:none;mask-image:none}
+  .dare__ad{top:32px;white-space:normal}
+  .dare__ad--0{top:46px;font-size:18px}
+  .dare__ad--1{font-size:11cqw}.dare__ad--1 span,.dare__ad--2 span{display:block}
+  .dare__ad--2{font-size:25cqw;line-height:1}
+  .dare .dare__lg{display:none}.dare .dare__sm{display:block}.dare__ad--2 span+span{margin:0}
+  .dare__ad--3{font-size:41cqw}.dare__ad--3 span:first-child{font-size:.32em}
+  .dare__bar{flex-direction:column;align-items:stretch;gap:12px;inset-inline:16px;bottom:18px}
+  .dare__btns .btn{flex:1;padding:0 12px}
+  .dare__track{flex:none}
+}
+@media (prefers-reduced-motion:reduce){.dare__knob::after{animation:none}}

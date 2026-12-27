@@ -146,3 +146,8 @@ html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:
 [data-theme="light"] .rcard__who{border-top-color:var(--line)}
 [data-theme="light"] .slide--site{background:#fff;box-shadow:0 26px 50px rgba(113,23,42,.22),0 0 0 1px rgba(113,23,42,.1)}
 [data-theme="light"] .slide__bar{background:#f3e9e3}
+
+/* كم تقدر تغامر؟ : الأزرار ثابتة في الوضعين لأن الكارت ملوّن */
+[data-theme="light"] .dare__btns .btn--dark{background:#000;color:#fff}
+[data-theme="light"] .dare__btns .btn--dark:hover,[data-theme="light"] .dare__btns .btn--white{background:#fff;color:#000}
+[data-theme="light"] .nav .nav__cta,[data-theme="light"] .nav .nav__cta:hover{color:#fff}
