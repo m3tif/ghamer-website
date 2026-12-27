@@ -11,6 +11,7 @@ export function initHeroVideo() {
   const small = matchMedia('(max-width: 800px)').matches || (navigator as any).connection?.saveData;
   let visible = false;
   let allowed = !reduce;
+  let ready = reduce; // الفيديو يستنى حركة فتح الإطار تخلص
   const load = () => {
     if (v.src) return;
     v.muted = true;
@@ -19,7 +20,13 @@ export function initHeroVideo() {
     v.addEventListener('loadedmetadata', () => { v.currentTime = START; }, { once: true });
     v.src = (small ? v.dataset.srcSm : v.dataset.srcLg)!;
   };
-  const play = () => { if (allowed && visible && !document.hidden && v.paused) { load(); v.play().catch(() => {}); } };
+  const play = () => { if (ready && allowed && visible && !document.hidden && v.paused) { load(); v.play().catch(() => {}); } };
+
+  v.addEventListener('playing', () => v.classList.add('is-on'));
+  const go = () => { ready = true; play(); };
+  addEventListener('ghamer:hero', go, { once: true });
+  setTimeout(go, 8000); // احتياطي
+  if (!reduce) load();
 
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : v.pause(); }, { threshold: 0.05 }).observe(v);
   document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : play()));
