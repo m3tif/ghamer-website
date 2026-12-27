@@ -11,6 +11,25 @@ import cairo500 from '../assets/fonts/cairo-arabic-500-normal.woff2?url';
 interface Props { title?: string; description?: string; current?: string; preload?: string }
 const { title, description = site.description, current = '/', preload } = Astro.props;
 const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
+const path = Astro.url.pathname.replace(/index\.html$/, '');
+const is404 = path.includes('404');
+const canonical = new URL(path, site.url).href;
+const ogImage = new URL('/og.jpg', site.url).href;
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'MarketingAgency',
+  name: 'غامر للتسويق',
+  alternateName: 'GHAMER',
+  url: site.url,
+  logo: new URL('/icon-512.png', site.url).href,
+  image: ogImage,
+  description: site.description,
+  telephone: site.contact.phone.replace(/\s/g, ''),
+  email: site.contact.email,
+  address: { '@type': 'PostalAddress', addressLocality: 'بريدة', addressRegion: 'القصيم', addressCountry: 'SA' },
+  areaServed: ['SA', 'AE', 'KW', 'QA', 'BH', 'OM'],
+  sameAs: site.socials.filter((s) => !s.href.includes('wa.me')).map((s) => s.href),
+};
 ---
 
 <!doctype html>
@@ -25,6 +44,19 @@ const fullTitle = title ? `${title} | غامر للتسويق` : site.title;
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="ar_SA" />
+    <meta property="og:site_name" content="غامر للتسويق" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {is404 ? <meta name="robots" content="noindex" /> : <>
+      <link rel="canonical" href={canonical} />
+      <meta property="og:url" content={canonical} />
+    </>}
+    {!is404 && current === '/' && <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
