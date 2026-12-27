@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* كلمات العناوين: مساحة إضافية فوق/تحت لأن حروف Palestine أطول من السطر (سفاري يقص الحروف خارج الصندوق) */
 .w{display:inline-block;padding:.18em .04em .32em;margin:-.18em -.04em -.32em}
 /* سفاري: الصور المتحركة تطلع برا الإطار الدائري — هذا يجبره يقص صح */
-.hero__card,.phero__card,.split__media,.svc-card,.cta__card,.wcard,.footer__box,.qa{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+.phero__card,.split__media,.svc-card,.cta__card,.wcard,.footer__box,.qa{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
 
 /* ---------- global light ---------- */
 /* توهج بدون filter:blur (أخف بكثير على المعالج والجوال) */
@@ -100,3 +100,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .svc-track,.slide{cursor:var(--cur)}
   input,textarea{cursor:text}
 }
+
+/* حماية المحتوى من النسخ والحفظ (مع scripts/modules/protect.ts) */
+body{-webkit-user-select:none;user-select:none}
+input,textarea,a[href^="tel:"],a[href^="mailto:"],a[href^="tel:"] *,a[href^="mailto:"] *{-webkit-user-select:text;user-select:text}
+img,video{-webkit-touch-callout:none;-webkit-user-drag:none}
+.hero__video{pointer-events:none}
