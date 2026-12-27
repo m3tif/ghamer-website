@@ -52,13 +52,13 @@
   .platforms .marquee__group img{height:38px}
 }
 
-/* الصورة فوق الفيديو أثناء حركة الفتح، وتختفي أول ما الفيديو يشتغل (heroVideo.ts) */
-.hero__still{transition:opacity .35s ease}
-.hero__still.is-off{opacity:0}
+/* البدائل (heroVideo.ts): canvas للموبايل، و still/loop لو الفيديو ممنوع. مخفيين لحد ما نحتاجهم */
 .hero__canvas{display:none}
-.hero__canvas.is-on{display:block}
+.hero__card.use-canvas .hero__canvas{display:block}
+.hero__card.use-canvas .hero__video{display:none}
+.hero__card.use-canvas{background:#87112f}
+.hero__still:not([src]),.hero__loop:not([src]){display:none}
 .hero__still.is-cut{visibility:hidden}
-.hero__loop:not([src]){display:none}
 @media (max-width:800px){
   /* الآيفون بيرسم الفيديو في طبقة لوحده، فالزوايا المدوّرة متحطوطة على الفيديو نفسه كمان */
   .hero__card .hero__video{left:0;top:0;width:100%;height:100%;border-radius:inherit;will-change:auto}
@@ -66,7 +66,5 @@
   .hero__video{clip-path:inset(0 round clamp(27px,calc(9vw - 1px),43px))}
 }
 
-/* نفس الصورة خلفية للإطار عشان ما يبانش فاضي لحظة تبديل النسخة المتحركة */
-.hero__card{background-size:cover;background-position:60% 50%}
 
 @media (max-width:800px){.hero__sweep{mix-blend-mode:normal}}
