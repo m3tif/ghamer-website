@@ -51,13 +51,16 @@ function initNative() {
   const loop = $<HTMLImageElement>('.hero__loop');
   if (!v || !still || !loop) return;
   const small = matchMedia('(max-width: 800px)').matches || (navigator as any).connection?.saveData;
+  // شاشات اللابتوب العادية تاخد نسخة 1440 (أخف في الفك)، والشاشات الكبيرة/Retina تاخد 1080p
+  const wide = innerWidth * devicePixelRatio > 1700;
+  const source = (small ? v.dataset.srcSm : wide ? v.dataset.srcLg : v.dataset.srcMd)!;
   let visible = false;
   let allowed = !reduce;
   let motion = false; // شغالين بالنسخة المتحركة بدل الفيديو
 
   v.muted = true;
   if (reduce) still.src = still.dataset.poster!;
-  else { v.src = (small ? v.dataset.srcSm : v.dataset.srcLg)!; v.preload = 'auto'; }
+  else { v.src = source; v.preload = 'auto'; }
 
   // المتصفح رفض الفيديو: نبدّل للنسخة المتحركة على جزئين عشان تبدأ فوراً:
   // motion-a (أول 5 ثواني، خفيف) يشتغل مرة، وتحته motion-b (من الثانية 5 ويلف على طول) يكمّل بعده.
@@ -86,7 +89,7 @@ function initNative() {
   const denied = (e: any) => { if (e?.name === 'NotAllowedError') useMotion(); };
   const play = () => {
     if (!allowed || !visible || document.hidden || motion || !v.paused) return;
-    if (!v.src) v.src = (small ? v.dataset.srcSm : v.dataset.srcLg)!;
+    if (!v.src) v.src = source;
     v.play().then(() => { if (reduce) still.classList.add('is-cut'); }).catch(denied);
   };
 
