@@ -34,9 +34,9 @@ const W = 1440, H = 1760;
     </div>
     <div class="hero__card">
       <!-- فيديو الهيرو: شغال لوحده ومتكرر (من غير صوت). الـ JS بيختار نسخة الموبايل/الكمبيوتر ويوقفه لما يبعد عن الشاشة -->
-      <img class="hero__img hero__still" src="/intro/poster.jpg" alt="" width="1920" height="1080" fetchpriority="high" />
       <video class="hero__img hero__video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
-        data-src-lg="/intro/ghamer-hero-1080.mp4" data-src-sm="/intro/ghamer-hero-720.mp4" aria-hidden="true"></video>
+        data-src-lg="/intro/hero-1080.mp4" data-src-sm="/intro/hero-720.mp4" aria-hidden="true"></video>
+      <img class="hero__img hero__still" src="/intro/poster.jpg" data-motion="/intro/hero-motion.webp" alt="" width="1920" height="1080" fetchpriority="high" />
       <div class="hero__shade"></div>
       <div class="hero__sweep" aria-hidden="true"></div>
     </div>
