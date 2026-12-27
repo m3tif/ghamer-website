@@ -55,8 +55,13 @@
 /* الصورة فوق الفيديو أثناء حركة الفتح، وتختفي أول ما الفيديو يشتغل (heroVideo.ts) */
 .hero__still{transition:opacity .35s ease}
 .hero__still.is-off{opacity:0}
+.hero__still.is-cut{visibility:hidden}
+.hero__loop:not([src]){display:none}
 @media (max-width:800px){
   /* الآيفون بيرسم الفيديو في طبقة لوحده، فالزوايا المدوّرة متحطوطة على الفيديو نفسه كمان */
   .hero__card .hero__img{left:0;top:0;width:100%;height:100%;border-radius:inherit;will-change:auto}
   .hero__video{clip-path:inset(0 round clamp(27px,calc(9vw - 1px),43px))}
 }
+
+/* نفس الصورة خلفية للإطار عشان ما يبانش فاضي لحظة تبديل النسخة المتحركة */
+.hero__card{background-size:cover;background-position:60% 50%}

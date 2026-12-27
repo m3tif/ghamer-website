@@ -32,11 +32,12 @@ const W = 1440, H = 1760;
       <div class="hero__cubes" aria-hidden="true"><Image quality={90} src={cubes} alt="" width={436} densities={[1, 2]} loading="eager" /></div>
       <h1 class="display hero__title" data-split>غامر بعلامتــك لآفــــــــاق <span class="accent">أبعد</span></h1>
     </div>
-    <div class="hero__card">
+    <div class="hero__card" style="background-image:url(/intro/poster.jpg)">
       <!-- فيديو الهيرو: شغال لوحده ومتكرر (من غير صوت). الـ JS بيختار نسخة الموبايل/الكمبيوتر ويوقفه لما يبعد عن الشاشة -->
       <video class="hero__img hero__video" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback controlslist="nodownload noremoteplayback"
         data-src-lg="/intro/hero-1080.mp4" data-src-sm="/intro/hero-720.mp4" aria-hidden="true"></video>
-      <img class="hero__img hero__still" src="/intro/poster.jpg" data-motion="/intro/hero-motion.webp" alt="" width="1920" height="1080" fetchpriority="high" />
+      <img class="hero__img hero__loop" data-motion="/intro/motion-b.webp" alt="" aria-hidden="true" />
+      <img class="hero__img hero__still" src="/intro/poster.jpg" data-motion="/intro/motion-a.webp" alt="" width="1920" height="1080" fetchpriority="high" />
       <div class="hero__shade"></div>
       <div class="hero__sweep" aria-hidden="true"></div>
     </div>

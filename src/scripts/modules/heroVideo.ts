@@ -7,11 +7,13 @@ import { $, reduce } from '../core';
 export function initHeroVideo() {
   const v = $<HTMLVideoElement>('.hero__video');
   const still = $<HTMLImageElement>('.hero__still');
-  if (!v || !still) return;
+  const loop = $<HTMLImageElement>('.hero__loop');
+  if (!v || !still || !loop) return;
   const small = matchMedia('(max-width: 800px)').matches || (navigator as any).connection?.saveData;
   let visible = false;
   let allowed = !reduce;
   let ready = reduce; // الفيديو يستنى حركة فتح الإطار تخلص
+  let started = false; // الفيديو بدأ فعلاً (مش مجرد تجهيز)
   let motion = false; // شغالين بالنسخة المتحركة بدل الفيديو
 
   const load = () => {
@@ -21,34 +23,54 @@ export function initHeroVideo() {
     v.preload = 'auto';
     v.src = (small ? v.dataset.srcSm : v.dataset.srcLg)!;
   };
+  // المتصفح رفض الفيديو: نبدّل للنسخة المتحركة على جزئين عشان تبدأ فوراً:
+  // motion-a (أول 5 ثواني، خفيف) يشتغل مرة، وتحته motion-b (من الثانية 5 ويلف على طول) يكمّل بعده.
   const useMotion = () => {
     if (motion) return;
     motion = true;
-    const src = still.dataset.motion!;
-    const im = new Image();
-    im.onload = () => {
-      if (!v.paused) return; // الفيديو اشتغل في الوقت ده
-      still.src = src;
-      v.removeAttribute('src');
-      v.load();
-    };
-    im.onerror = () => { motion = false; };
-    im.src = src;
+    v.pause();
+    v.removeAttribute('src');
+    v.load();
+    const get = (src: string) => new Promise<void>((ok, no) => {
+      const im = new Image();
+      im.onload = () => ok();
+      im.onerror = no;
+      im.src = src;
+    });
+    const a = still.dataset.motion!, b = loop.dataset.motion!;
+    get(a).then(() => {
+      still.src = a;
+      const end = new Promise((r) => setTimeout(r, 5000));
+      return Promise.all([get(b), end]);
+    }).then(() => {
+      loop.onload = () => requestAnimationFrame(() => requestAnimationFrame(() => still.classList.add('is-cut')));
+      loop.src = b;
+    }).catch(() => {});
   };
+  const denied = (e: any) => { if (e?.name === 'NotAllowedError') useMotion(); };
+  const show = () => { if (started && !motion) still.classList.add('is-off'); };
+
   const play = () => {
-    if (!ready || !allowed || !visible || document.hidden || !v.paused) return;
-    if (motion && still.src.endsWith(still.dataset.motion!)) return;
+    if (!ready || !allowed || !visible || document.hidden || motion) return;
+    started = true;
+    if (!v.paused) { show(); return; }
     load();
-    v.play().catch((e) => { if (e?.name === 'NotAllowedError') useMotion(); });
+    v.play().then(show).catch(denied);
   };
 
-  v.addEventListener('playing', () => still.classList.add('is-off'));
+  v.addEventListener('playing', show);
   const go = () => { ready = true; play(); };
   addEventListener('ghamer:hero', go, { once: true });
-  setTimeout(go, 8000); // احتياطي
-  if (!reduce) load();
+  setTimeout(go, 6000); // احتياطي
 
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? play() : v.pause(); }, { threshold: 0.05 }).observe(v);
+  // تجهيز من أول ما الصفحة تفتح: نشغّل ونوقف عند أول لقطة، فيبقى جاهز أول ما الإطار يفتح.
+  // ولو التشغيل ممنوع نعرف من بدري ونحمّل النسخة المتحركة أثناء حركة الفتح.
+  if (!reduce) {
+    load();
+    v.play().then(() => { if (started) { show(); return; } v.pause(); v.currentTime = 0; }).catch(denied);
+  }
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) play(); else if (started) v.pause(); }, { threshold: 0.05 }).observe(v);
   document.addEventListener('visibilitychange', () => (document.hidden ? v.pause() : play()));
   addEventListener('pageshow', play);
   ['touchend', 'click', 'keydown'].forEach((t) => addEventListener(t, play, { passive: true }));
