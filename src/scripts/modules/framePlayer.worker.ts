@@ -3,7 +3,7 @@
    ليه مش <video>؟ الآيفون في توفير البطارية بيمنعه يشتغل لوحده.
    الملف بيتعمل بـ scripts/pack-hero.py */
 interface Head { w: number; h: number; fps: number; codec: string; desc: string; sizes: number[]; keys: number[] }
-const AHEAD = 5; // فريمات مجهزة مقدماً
+const AHEAD = 6; // فريمات مجهزة مقدماً
 
 const raf_ = (f: (t: number) => void) => ('requestAnimationFrame' in self ? requestAnimationFrame(f) : (setTimeout(() => f(performance.now()), 16) as unknown as number));
 const caf_ = (id: number) => ('cancelAnimationFrame' in self ? cancelAnimationFrame(id) : clearTimeout(id));

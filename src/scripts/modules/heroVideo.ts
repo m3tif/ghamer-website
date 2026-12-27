@@ -7,6 +7,19 @@ import { $, reduce } from '../core';
 
 const canPlayFrames = () => 'VideoDecoder' in window && 'OffscreenCanvas' in window && 'transferControlToOffscreen' in HTMLCanvasElement.prototype;
 
+// سرعة الشاشة الفعلية: توفير البطارية في الآيفون بينزّلها لـ 30، فنشغّل نسخة 30 فريم بدل 60
+const isSlowScreen = () => new Promise<boolean>((ok) => {
+  const t: number[] = [];
+  const tick = (n: number) => {
+    t.push(n);
+    if (t.length < 12) { requestAnimationFrame(tick); return; }
+    const d = t.slice(1).map((x, i) => x - t[i]).sort((a, b) => a - b);
+    ok(d[5] > 25);
+  };
+  requestAnimationFrame(tick);
+  setTimeout(() => ok(true), 1000);
+});
+
 // حركة فتح الإطار بدأت (intro.ts)
 let heroOpen = false;
 function onHero(fn: () => void) {
@@ -28,6 +41,7 @@ async function initCanvas(canvas: HTMLCanvasElement) {
   let visible = true;
   let sync = () => {};
   onHero(() => sync());
+  const src = ((await isSlowScreen()) ? canvas.dataset.srcLow : canvas.dataset.src)!;
   const worker = new Worker(new URL('./framePlayer.worker.ts', import.meta.url), { type: 'module' });
   sync = () => worker.postMessage({ play: heroOpen && visible && !document.hidden });
   try {
@@ -36,7 +50,7 @@ async function initCanvas(canvas: HTMLCanvasElement) {
       worker.onerror = no;
       setTimeout(() => no(new Error('timeout')), 12000);
       const off = canvas.transferControlToOffscreen();
-      worker.postMessage({ canvas: off, url: new URL(canvas.dataset.src!, location.href).href }, [off]);
+      worker.postMessage({ canvas: off, url: new URL(src, location.href).href }, [off]);
       sync();
     });
   } catch (e) { worker.terminate(); card.classList.remove('use-canvas'); sync = () => {}; throw e; }

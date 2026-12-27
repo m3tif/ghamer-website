@@ -1,6 +1,6 @@
 """يحوّل mp4 (H.264 من غير B-frames) لملف hero.bin اللي بيقراه src/scripts/modules/framePlayer.worker.ts
    python3 scripts/pack-hero.py in.mp4 public/intro/hero-m.bin
-   in.mp4: ffmpeg -i src.mp4 -an -vf scale=960:-2 -c:v libx264 -profile:v main -bf 0 -g 60 -crf 27 in.mp4"""
+   in.mp4: ffmpeg -i src.mp4 -an -vf scale=1120:-2 -c:v libx264 -profile:v main -bf 0 -g 60 -crf 23 in.mp4"""
 import sys, json, base64, struct, subprocess
 src, out = sys.argv[1:3]
 data = open(src, 'rb').read()
