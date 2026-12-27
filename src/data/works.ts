@@ -13,11 +13,11 @@ const uiFiles = import.meta.glob<{ default: ImageMetadata }>('../assets/works/ui
 
 const designLabels: Record<string, string> = {
   '01': 'BearbrickAE', '02': 'طيف للعبايات', '03': 'Lilies & Co', '04': 'Healthy Day', '05': 'طيف للعبايات',
-  '06': 'برنت 100', '07': 'Healthy Day', '08': 'طيف للعبايات', '09': 'سدف عبايات', '10': 'طيف للعبايات',
-  '11': 'طيف للعبايات', '12': 'برنت 100', '13': 'BearbrickAE', '14': 'Healthy Day', '15': 'طيف للعبايات',
+  '06': 'Print Tech', '07': 'Healthy Day', '08': 'طيف للعبايات', '09': 'سدف عبايات', '10': 'طيف للعبايات',
+  '11': 'طيف للعبايات', '12': 'Print Tech', '13': 'BearbrickAE', '14': 'Healthy Day', '15': 'طيف للعبايات',
 };
 const uiLabels: Record<string, string> = {
-  '01': 'متجر روعة', '02': 'متجر عود', '03': 'متجر A29', '04': 'متجر سدف', '05': 'متجر ظل', '06': 'متجر BearbrickAE',
+  '01': 'متجر ROVA', '02': 'متجر عود', '03': 'متجر A29', '04': 'متجر سدف', '05': 'متجر طلة', '06': 'متجر BearbrickAE',
 };
 
 export interface Work { key: string; src: ImageMetadata; label: string }
